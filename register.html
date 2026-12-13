@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Create Account</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f8f3;
+  color: #183b2d;
+}
+header {
+  background: #087b55;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  max-width: 500px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #00000010;
+}
+h2 { color: #087b55; text-align: center; }
+label {
+  display: block;
+  margin-top: 16px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  background: #087b55;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 22px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #087b55;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ROSHAN ❤️</h1>
+  <p>روشنی ہر انسان کے لیے</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>نیا اکاؤنٹ بنائیں</h2>
+
+    <form onsubmit="event.preventDefault(); alert('یہ صرف ڈیمو ہے۔ آپ کا اکاؤنٹ ابھی نہیں بنایا گیا۔');">
+      <label>پورا نام</label>
+      <input type="text" placeholder="اپنا نام لکھیں" required>
+
+      <label>ای میل</label>
+      <input type="email" placeholder="اپنی ای میل لکھیں" required>
+
+      <label>پاس ورڈ</label>
+      <input type="password" placeholder="پاس ورڈ لکھیں" required minlength="8">
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <a class="back" href="index.html">واپس ہوم پیج پر جائیں</a>
+  </div>
+</div>
+
+</body>
+</html>

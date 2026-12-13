@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | رابطہ کریں</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7faf8;
+  color: #183b2d;
+}
+header {
+  background: #087b55;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000010;
+}
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+button {
+  background: #087b55;
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: #087b55;
+}
+p { line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ROSHAN ❤️</h1>
+  <p>روشنی ہر انسان کے لیے</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>ہم سے رابطہ کریں</h2>
+    <p>اپنا پیغام لکھیں۔ ہمیں آپ کی رائے سن کر خوشی ہوگی۔</p>
+
+    <form onsubmit="event.preventDefault(); alert('شکریہ! یہ صرف ڈیمو فارم ہے۔ ابھی پیغام محفوظ یا ارسال نہیں ہوا۔');">
+      <label>آپ کا نام</label>
+      <input type="text" placeholder="اپنا نام لکھیں" required>
+
+      <label>ای میل</label>
+      <input type="email" placeholder="اپنی ای میل لکھیں" required>
+
+      <label>آپ کا پیغام</label>
+      <textarea rows="5" placeholder="اپنا پیغام لکھیں" required></textarea>
+
+      <button type="submit">پیغام بھیجیں</button>
+    </form>
+
+    <a class="back" href="index.html">واپس ہوم پیج پر جائیں</a>
+  </div>
+</div>
+
+</body>
+</html>
