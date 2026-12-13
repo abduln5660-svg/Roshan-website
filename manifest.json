@@ -1,0 +1,12 @@
+
+{
+  "name": "ROSHAN - روشنی ہر انسان کے لیے",
+  "short_name": "ROSHAN",
+  "description": "تعلیم، روزگار، خواتین اور بچوں کی مدد کے لیے ایک پلیٹ فارم",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#08783e",
+  "orientation": "portrait",
+  "icons": []
+}

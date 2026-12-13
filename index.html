@@ -126,6 +126,10 @@ footer{
 
 }
 </style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#08783e">
+
 </head>
 
 <body>
@@ -228,6 +232,20 @@ style="width:220px; max-width:80%; height:auto; display:block; margin:10px auto;
  <p>روشنی ہر انسان کے لیے</p>
  <p>© 2026 ROSHAN</p>
 </footer>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function () {
+                console.log("ROSHAN Service Worker Registered");
+            })
+            .catch(function (error) {
+                console.log("Service Worker Error:", error);
+            });
+    });
+}
+</script>
 
 </body>
 </html>
