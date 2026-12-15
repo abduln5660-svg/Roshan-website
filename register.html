@@ -79,7 +79,7 @@ button {
   <div class="card">
     <h2>نیا اکاؤنٹ بنائیں</h2>
 
-    <form onsubmit="event.preventDefault(); alert('یہ صرف ڈیمو ہے۔ آپ کا اکاؤنٹ ابھی نہیں بنایا گیا۔');">
+    <form id="registerForm"></form>
       <label>پورا نام</label>
       <input type="text" placeholder="اپنا نام لکھیں" required>
 
@@ -95,6 +95,46 @@ button {
     <a class="back" href="index.html">واپس ہوم پیج پر جائیں</a>
   </div>
 </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+    authDomain: "roshan-2a0e3.firebaseapp.com",
+    projectId: "roshan-2a0e3",
+    storageBucket: "roshan-2a0e3.firebasestorage.app",
+    messagingSenderId: "802734149044",
+    appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+    measurementId: "G-BLY8LW8BJT"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const name = form.querySelector('input[type="text"]').value.trim();
+    const email = form.querySelector('input[type="email"]').value.trim();
+    const password = form.querySelector('input[type="password"]').value;
+
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: name });
+      alert("ROSHAN میں آپ کا اکاؤنٹ بن گیا ہے!");
+      window.location.href = "login.html";
+    } catch (error) {
+      alert("اکاؤنٹ نہیں بنا: " + error.message);
+    }
+  });
+</script>
 
 </body>
 </html>
