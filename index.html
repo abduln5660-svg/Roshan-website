@@ -2,253 +2,283 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
- <title>ROSHAN - Education, Jobs & Humanitarian Support</title>
+<title>ROSHAN | روشن</title>
 
-<meta name="description" content="ROSHAN is a platform dedicated to education, employment opportunities, women and children support, and humanitarian assistance. Our mission is to bring hope and opportunities to everyone.">
+<meta name="description" content="ROSHAN is a platform dedicated to education, employment opportunities, women and children support, and humanitarian assistance.">
 
 <meta name="keywords" content="ROSHAN, Education, Jobs, Women Support, Children Support, Humanitarian Help">
+
+<meta name="google-site-verification" content="g5BFA1SMS-AlEjO7chM2npZg6MQADBqmqO2SOloKF8I">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROSHAN | روشن</title>
-<meta name="google-site-verification" content="g5BFA1SMS-AlEjO7chM2npZg6MQADBqmqO2SOloKF8I" />
+<meta name="theme-color" content="#08783e">
+
+<link rel="manifest" href="manifest.json">
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f7faf8;
- color:#183b2d;
+* {
+  box-sizing: border-box;
 }
-header{
- background:#087b55;
- color:white;
- padding:18px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
-}
-.logo{font-size:28px;font-weight:bold}
-nav a{
- color:white;text-decoration:none;
- margin:8px;font-size:14px;
-}
-.hero{
- text-align:center;
- padding:75px 18px;
- background:linear-gradient(135deg,#dff5e8,#f6fff9);
-}
-.hero h1{font-size:38px;color:#087b55}
-.hero p{font-size:19px;line-height:1.9}
-.btn{
- display:inline-block;
- background:#087b55;color:white;
- padding:14px 25px;
- border-radius:9px;
- text-decoration:none;
- margin:8px;
-}
-.btn.light{background:white;color:#087b55}
-.container{
- max-width:1100px;margin:auto;padding:40px 18px;
-}
-.heading{text-align:center;margin-bottom:30px}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
-}
-.card{
- background:white;padding:25px;
- border-radius:14px;
- text-align:center;
- box-shadow:0 3px 15px #0000000c;
-}
-.card .emoji{font-size:40px}
-.card h3{color:#087b55}
-.card p{line-height:1.8;color:#52665b}
-.card a{color:#087b55;font-weight:bold}
-.mission{
- background:#e6f5eb;
- text-align:center;
- padding:40px 20px;
- line-height:2;
-}
-footer{
- background:#075c42;color:white;
- text-align:center;padding:30px;
-}
-@media(max-width:600px){
- header{justify-content:center;gap:12px}
- nav{text-align:center}
- .hero h1{font-size:29px}
-}/* Mobile Responsive Design */
 
-@media (max-width: 600px) {
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7faf8;
+  color: #183b2d;
+}
 
-  body {
-    width: 100%;
-    margin: 0;
+header {
+  background: #087b55;
+  color: white;
+  padding: 22px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 18px;
+  background: linear-gradient(135deg,#dff5e8,#f6fff9);
+}
+
+.hero h1 {
+  font-size: 38px;
+  color: #087b55;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.btn {
+  display: inline-block;
+  background: #087b55;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 9px;
+  text-decoration: none;
+  margin: 8px;
+}
+
+.btn.light {
+  background: white;
+  color: #087b55;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 18px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 3px 15px #0000000c;
+}
+
+.card .emoji {
+  font-size: 40px;
+}
+
+.card h3 {
+  color: #087b55;
+}
+
+.card p {
+  line-height: 1.8;
+  color: #52665b;
+}
+
+.card a {
+  color: #087b55;
+  font-weight: bold;
+}
+
+.mission {
+  background: #e6f5eb;
+  text-align: center;
+  padding: 40px 20px;
+  line-height: 2;
+}
+
+footer {
+  background: #075c42;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+@media(max-width:600px) {
+  .logo {
+    font-size: 30px;
   }
 
-  header {
-    padding: 15px 10px;
+  .hero h1 {
+    font-size: 29px;
   }
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  nav a {
-    font-size: 14px;
+  .hero p {
+    font-size: 17px;
   }
 
   .container {
-    width: 100%;
-    padding: 15px;
+    padding: 20px 15px;
   }
 
-  .card {
-    width: 100%;
-    margin-bottom: 15px;
+  .cards {
+    grid-template-columns: 1fr;
   }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  h2 {
-    font-size: 21px;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
 }
 </style>
-
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#08783e">
-
 </head>
 
 <body>
 
-<header><img src="Roshan-logo.png"
-alt="ROSHAN Logo"
-style="width:220px; max-width:80%; height:auto; display:block; margin:10px auto;">
- <div class="logo">ROSHAN ❤️</div>
- <nav>
-  <a href="#home">ہوم</a>
-  <a href="#services">سہولیات</a>
-  <a href="#about">ہمارا مقصد</a><a href="contact.html">رابطہ کریں</a>
-<a href="about.html">ہمارے بارے میں</a><a href="news.html">خبریں اور اپڈیٹس</a>  <a href="register.html">نیا <a href="login.html">Login / لاگ اِن</a>اکاؤنٹ بنائیں</a>
- </nav>
+<header>
+  <div class="logo">ROSHAN ❤️</div>
+
+  <nav>
+    <a href="login.html" class="btn">Login / لاگ اِن</a>
+    <a href="register.html" class="btn light">Create an account / اکاؤنٹ بنائیں</a>
+  </nav>
 </header>
 
 <section class="hero" id="home">
- <h1>روشنی ہر انسان کے لیے</h1>
- <p>
-  تعلیم، روزگار اور انسانی مدد کا ایک عالمی پلیٹ فارم۔
-  <br>
-  آئیں مل کر ایک بہتر دنیا بنائیں۔
- </p>
- <a href="#services" class="btn">سہولیات دیکھیں</a>
- <a href="education.html class="btn light">ہمارا مقصد</a>
+  <h1>روشنی ہر انسان کے لیے</h1>
+
+  <p>
+    تعلیم، روزگار اور انسانی مدد کا ایک عالمی پلیٹ فارم۔
+    <br>
+    آئیں مل کر ایک بہتر دنیا بنائیں۔
+  </p>
+
+  <a href="#services" class="btn">سہولیات دیکھیں</a>
+  <a href="about.html" class="btn light">ہمارا مقصد</a>
 </section>
 
 <section class="container" id="services">
- <div class="heading">
-  <h2>ہماری سہولیات</h2>
-  <p>ہر انسان کے لیے ایک نیا موقع</p>
- </div>
 
- <div class="cards">
-
-  <div class="card">
-   <div class="emoji">📚</div>
-   <h3>مفت تعلیم</h3>
-   <p>بچوں اور بڑوں کے لیے تعلیمی رہنمائی اور مفت سیکھنے کے مواقع۔</p>
-   <a href="education.html">مزید جانیں</a>/
+  <div class="heading">
+    <h2>ہماری سہولیات</h2>
+    <p>ہر انسان کے لیے ایک نیا موقع</p>
   </div>
 
-<div class="card">
-    <div class="emoji">📚</div>
-    <h3>مفت آن لائن کورسز</h3>
-    <p>کمپیوٹر، انگلش، گرافک ڈیزائننگ اور فری لانسنگ سیکھیں۔</p>
-    <a href="courses.html">کورسز دیکھیں</a>
-</div>
+  <div class="cards">
 
-  <div class="card">
-   <div class="emoji">💼</div>
-   <h3>روزگار</h3>
-   <p>نوکریوں اور نئے ہنر سیکھنے کے مواقع تلاش کریں۔</p>
-   <a href="jobs.html">مزید جانیں</a>
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>مفت تعلیم</h3>
+      <p>بچوں اور بڑوں کے لیے تعلیمی رہنمائی اور مفت سیکھنے کے مواقع۔</p>
+      <a href="education.html">مزید جانیں</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>مفت آن لائن کورسز</h3>
+      <p>کمپیوٹر، انگلش، گرافک ڈیزائننگ اور فری لانسنگ سیکھیں۔</p>
+      <a href="courses.html">کورسز دیکھیں</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💼</div>
+      <h3>روزگار</h3>
+      <p>نوکریوں اور نئے ہنر سیکھنے کے مواقع تلاش کریں۔</p>
+      <a href="jobs.html">مزید جانیں</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👩</div>
+      <h3>خواتین کی مدد</h3>
+      <p>خواتین کے لیے تعلیم، ہنر اور محفوظ روزگار کی رہنمائی۔</p>
+      <a href="women.html">مزید جانیں</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👧</div>
+      <h3>بچوں کا مستقبل</h3>
+      <p>بچوں کے لیے محفوظ تعلیم اور والدین کی رہنمائی۔</p>
+      <a href="children.html">مزید جانیں</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">❤️</div>
+      <h3>انسانی مدد</h3>
+      <p>ضرورت مند افراد کو مستند فلاحی اداروں سے جوڑنا۔</p>
+      <a href="help.html">مزید جانیں</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>رضاکار بنیں</h3>
+      <p>اپنا وقت اور ہنر دوسروں کی مدد کے لیے استعمال کریں۔</p>
+      <a href="volunteer.html">مزید جانیں</a>
+    </div>
+
   </div>
-
-  <div class="card">
-   <div class="emoji">👩</div>
-   <h3>خواتین کی مدد</h3>
-   <p>خواتین کے لیے تعلیم، ہنر اور محفوظ روزگار کی رہنمائی۔</p>
-   <a href="women.html">مزید جانیں</a>
-  </div>
-
-  <div class="card">
-   <div class="emoji">👧</div>
-   <h3>بچوں کا مستقبل</h3>
-   <p>بچوں کے لیے محفوظ تعلیم اور والدین کی رہنمائی۔</p>
-   <a href="children.html">مزید جانیں</a>
-  </div>
-
-  <div class="card">
-   <div class="emoji">❤️</div>
-   <h3>انسانی مدد</h3>
-   <p>ضرورت مند افراد کو مستند فلاحی اداروں سے جوڑنا۔</p>
-   <a href="help.html">مزید جانیں</a>
-  </div>
-
-  <div class="card">
-   <div class="emoji">🤝</div>
-   <h3>رضاکار بنیں</h3>
-   <p>اپنا وقت اور ہنر دوسروں کی مدد کے لیے استعمال کریں۔</p>
-   <a href="volunteer.html">مزید جانیں</a>
-  </div>
-
- </div>
 </section>
 
 <section class="mission" id="about">
- <h2>ہمارا مقصد ❤️</h2>
- <p>
-  ROSHAN کا مقصد دنیا کے ہر انسان تک تعلیم،
-  روزگار اور مدد کے مواقع پہنچانا ہے۔
-  <br>
-  ہم مل کر امید کی ایک نئی روشنی پیدا کریں گے۔
- </p>
+  <h2>ہمارا مقصد ❤️</h2>
+
+  <p>
+    ROSHAN کا مقصد دنیا کے ہر انسان تک تعلیم،
+    روزگار اور مدد کے مواقع پہنچانا ہے۔
+    <br>
+    ہم مل کر امید کی ایک نئی روشنی پیدا کریں گے۔
+  </p>
 </section>
 
 <footer>
- <h2>ROSHAN 🌍</h2>
- <p>روشنی ہر انسان کے لیے</p>
- <p>© 2026 ROSHAN</p>
+  <h2>ROSHAN 🌍</h2>
+  <p>روشنی ہر انسان کے لیے</p>
+  <p>© 2026 ROSHAN</p>
 </footer>
 
 <script>
 if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./service-worker.js")
-            .then(function () {
-                console.log("ROSHAN Service Worker Registered");
-            })
-            .catch(function (error) {
-                console.log("Service Worker Error:", error);
-            });
-    });
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function () {
+        console.log("ROSHAN Service Worker Registered");
+      })
+      .catch(function (error) {
+        console.log("Service Worker Error:", error);
+      });
+  });
 }
 </script>
 
