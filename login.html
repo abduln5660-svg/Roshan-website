@@ -2,51 +2,54 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<title>ROSHAN Login - Sign In to Your Account</title>
-
-<meta name="description" content="Log in to ROSHAN to access your account and explore education, employment opportunities, and community support services.">
-
-<meta name="keywords" content="ROSHAN Login, Sign In, User Login, ROSHAN Account, Online Login">  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ROSHAN | Login</title>
 
+<meta name="description" content="Log in to ROSHAN to access your account and community services.">
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f0f8f3;
   color: #183b2d;
 }
+
 header {
   background: #087b55;
   color: white;
   text-align: center;
   padding: 20px;
 }
+
 .container {
   max-width: 500px;
   margin: 35px auto;
   padding: 20px;
 }
+
 .card {
   background: white;
   padding: 28px;
   border-radius: 14px;
   box-shadow: 0 3px 15px #00000010;
 }
+
 h2 {
   color: #087b55;
   text-align: center;
 }
+
 label {
   display: block;
   margin-top: 16px;
   font-weight: bold;
 }
+
 input {
   width: 100%;
   padding: 13px;
@@ -55,6 +58,7 @@ input {
   border-radius: 7px;
   font-size: 16px;
 }
+
 button {
   width: 100%;
   background: #087b55;
@@ -66,11 +70,21 @@ button {
   font-size: 16px;
   cursor: pointer;
 }
+
+button:disabled {
+  opacity: 0.6;
+}
+
 .back {
   display: block;
   text-align: center;
   margin-top: 20px;
   color: #087b55;
+}
+
+#loginMessage {
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
@@ -84,24 +98,102 @@ button {
 
 <div class="container">
   <div class="card">
+
     <h2>اپنے اکاؤنٹ میں داخل ہوں</h2>
 
-    <form onsubmit="event.preventDefault(); alert('یہ صرف ڈیمو ہے۔ ابھی لاگ اِن نہیں ہو سکتا۔');">
+    <form id="loginForm">
 
       <label>ای میل</label>
-      <input type="email" placeholder="اپنی ای میل لکھیں" required>
+      <input type="email"
+        placeholder="اپنی ای میل لکھیں"
+        required>
 
       <label>پاس ورڈ</label>
-      <input type="password" placeholder="اپنا پاس ورڈ لکھیں" required>
+      <input type="password"
+        placeholder="اپنا پاس ورڈ لکھیں"
+        required>
+
+      <p id="loginMessage"></p>
 
       <button type="submit">Login</button>
 
     </form>
 
-    <a class="back" href="register.html">نیا اکاؤنٹ بنائیں</a>
-    <a class="back" href="index.html">واپس ہوم پیج پر جائیں</a>
+    <a class="back" href="register.html">
+      نیا اکاؤنٹ بنائیں
+    </a>
+
+    <a class="back" href="index.html">
+      واپس ہوم پیج پر جائیں
+    </a>
+
   </div>
 </div>
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+  authDomain: "roshan-2a0e3.firebaseapp.com",
+  projectId: "roshan-2a0e3",
+  storageBucket: "roshan-2a0e3.firebasestorage.app",
+  messagingSenderId: "802734149044",
+  appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+  measurementId: "G-BLY8LW8BJT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("loginMessage");
+const button = form.querySelector('button[type="submit"]');
+
+form.addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  const email = form.querySelector('input[type="email"]').value.trim();
+  const password = form.querySelector('input[type="password"]').value;
+
+  message.textContent = "لاگ اِن ہو رہا ہے...";
+  button.disabled = true;
+
+  try {
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    message.textContent = "مبارک ہو! آپ لاگ اِن ہوگئے ہیں۔";
+
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 2000);
+
+  } catch (error) {
+
+    console.error(error);
+
+    message.textContent =
+      "خرابی: " + error.code + " - " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
