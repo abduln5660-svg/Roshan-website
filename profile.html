@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROSHAN - My Profile</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f7f4;
+      margin: 0;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .profile-box {
+      background: white;
+      max-width: 480px;
+      margin: 20px auto;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px #00000015;
+    }
+
+    h1 { color: #16834a; }
+
+    .info {
+      background: #f1f7f4;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      background: #16834a;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin: 8px;
+      font-size: 16px;
+    }
+
+    #message { color: #c62828; }
+  </style>
+</head>
+
+<body>
+
+<div class="profile-box">
+  <h1>ROSHAN</h1>
+  <h2>میری پروفائل</h2>
+
+  <p>اپنے اکاؤنٹ کی معلومات دیکھیں</p>
+
+  <div class="info">
+    <h3>آپ کی معلومات</h3>
+    <p id="profileName">لوڈ ہو رہا ہے...</p>
+    <p id="profileEmail"></p>
+    <p id="profileId"></p>
+  </div>
+
+  <button onclick="location.href='dashboard.html'">
+    Dashboard پر واپس جائیں
+  </button>
+
+  <p id="message"></p>
+</div>
+
+<script type="module">
+  import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+  import {
+    getAuth,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+    authDomain: "roshan-2a0e3.firebaseapp.com",
+    projectId: "roshan-2a0e3",
+    storageBucket: "roshan-2a0e3.firebasestorage.app",
+    messagingSenderId: "802734149044",
+    appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+    measurementId: "G-BLY8LW8BJT"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById("profileName").textContent =
+        "نام: " + (user.displayName || "صارف");
+
+      document.getElementById("profileEmail").textContent =
+        "Email: " + user.email;
+
+      document.getElementById("profileId").textContent =
+        "User ID: " + user.uid;
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+</script>
+
+</body>
+</html>
