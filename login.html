@@ -2,196 +2,163 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROSHAN - Login</title>
 
-<title>ROSHAN | Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f7f4;
+      margin: 0;
+      padding: 40px 15px;
+      text-align: center;
+    }
 
-<meta name="description" content="Log in to ROSHAN to access your account and community services.">
+    .login-box {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000015;
+    }
 
-<style>
-* { box-sizing: border-box; }
+    h1 { color: #16834a; }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f0f8f3;
-  color: #183b2d;
-}
+    input {
+      width: 90%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
 
-header {
-  background: #087b55;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
+    button {
+      background: #16834a;
+      color: white;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
 
-.container {
-  max-width: 500px;
-  margin: 35px auto;
-  padding: 20px;
-}
+    a {
+      color: #16834a;
+      text-decoration: none;
+    }
 
-.card {
-  background: white;
-  padding: 28px;
-  border-radius: 14px;
-  box-shadow: 0 3px 15px #00000010;
-}
-
-h2 {
-  color: #087b55;
-  text-align: center;
-}
-
-label {
-  display: block;
-  margin-top: 16px;
-  font-weight: bold;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin-top: 7px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  background: #087b55;
-  color: white;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  margin-top: 22px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.6;
-}
-
-.back {
-  display: block;
-  text-align: center;
-  margin-top: 20px;
-  color: #087b55;
-}
-
-#loginMessage {
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-</style>
+    #loginMessage {
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <h1>ROSHAN ❤️</h1>
+<div class="login-box">
+
+  <h1>ROSHAN</h1>
+  <h2>اپنے اکاؤنٹ میں لاگ اِن کریں</h2>
+
   <p>روشنی ہر انسان کے لیے</p>
-</header>
 
-<div class="container">
-  <div class="card">
+  <form id="loginForm">
 
-    <h2>اپنے اکاؤنٹ میں داخل ہوں</h2>
+    <input
+      type="email"
+      id="email"
+      placeholder="اپنا Email درج کریں"
+      required
+    >
 
-    <form id="loginForm">
+    <input
+      type="password"
+      id="password"
+      placeholder="اپنا Password درج کریں"
+      required
+    >
 
-      <label>ای میل</label>
-      <input type="email"
-        placeholder="اپنی ای میل لکھیں"
-        required>
+    <button type="submit" id="loginBtn">
+      Login
+    </button>
 
-      <label>پاس ورڈ</label>
-      <input type="password"
-        placeholder="اپنا پاس ورڈ لکھیں"
-        required>
+  </form>
 
-      <p id="loginMessage"></p>
+  <p id="loginMessage"></p>
 
-      <button type="submit">Login</button>
+  <p>
+    کیا آپ کا اکاؤنٹ نہیں ہے؟
+    <a href="register.html">Create Account</a>
+  </p>
 
-    </form>
+  <p>
+    <a href="index.html">Home Page</a>
+  </p>
 
-    <a class="back" href="register.html">
-      نیا اکاؤنٹ بنائیں
-    </a>
-
-    <a class="back" href="index.html">
-      واپس ہوم پیج پر جائیں
-    </a>
-
-  </div>
 </div>
 
 <script type="module">
 
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
-import {
-  getAuth,
-  signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
-  authDomain: "roshan-2a0e3.firebaseapp.com",
-  projectId: "roshan-2a0e3",
-  storageBucket: "roshan-2a0e3.firebasestorage.app",
-  messagingSenderId: "802734149044",
-  appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
-  measurementId: "G-BLY8LW8BJT"
-};
+  const firebaseConfig = {
+    apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+    authDomain: "roshan-2a0e3.firebaseapp.com",
+    projectId: "roshan-2a0e3",
+    storageBucket: "roshan-2a0e3.firebasestorage.app",
+    messagingSenderId: "802734149044",
+    appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+    measurementId: "G-BLY8LW8BJT"
+  };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
 
-const form = document.getElementById("loginForm");
-const message = document.getElementById("loginMessage");
-const button = form.querySelector('button[type="submit"]');
+  const loginForm = document.getElementById("loginForm");
+  const loginMessage = document.getElementById("loginMessage");
+  const loginBtn = document.getElementById("loginBtn");
 
-form.addEventListener("submit", async (e) => {
+  loginForm.addEventListener("submit", async (event) => {
 
-  e.preventDefault();
+    event.preventDefault();
 
-  const email = form.querySelector('input[type="email"]').value.trim();
-  const password = form.querySelector('input[type="password"]').value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-  message.textContent = "لاگ اِن ہو رہا ہے...";
-  button.disabled = true;
+    loginBtn.disabled = true;
+    loginMessage.textContent = "Login ہو رہا ہے...";
 
-  try {
+    try {
 
-    await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, email, password);
 
-    message.textContent = "مبارک ہو! آپ لاگ اِن ہوگئے ہیں۔";
+      loginMessage.textContent =
+        "مبارک ہو! آپ کامیابی سے Login ہوگئے ہیں۔";
 
-    setTimeout(() => {
-      window.location.href = "index.html";
-    }, 2000);
+      window.location.href = "dashboard.html";
 
-  } catch (error) {
+    } catch (error) {
 
-    console.error(error);
+      loginMessage.textContent =
+        "Login میں خرابی: " + error.code;
 
-    message.textContent =
-      "خرابی: " + error.code + " - " + error.message;
+      loginBtn.disabled = false;
 
-  } finally {
+    }
 
-    button.disabled = false;
-
-  }
-
-});
+  });
 
 </script>
 
