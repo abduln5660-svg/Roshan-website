@@ -2,14 +2,11 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<title>ROSHAN Register - Join Our Community</title>
-
-<meta name="description" content="Register with ROSHAN to connect with educational resources, employment opportunities, community support, and humanitarian services.">
-
-<meta name="keywords" content="ROSHAN Register, Create Account, Join ROSHAN, Online Registration, Community Support">  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ROSHAN | Create Account</title>
+<meta name="description" content="Register with ROSHAN for education, employment and community support.">
+
 <style>
 * { box-sizing: border-box; }
 body {
@@ -60,14 +57,20 @@ button {
   font-size: 16px;
   cursor: pointer;
 }
+button:disabled { opacity: 0.6; }
 .back {
   display: block;
   text-align: center;
   margin-top: 20px;
   color: #087b55;
 }
+#registerMessage {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -79,7 +82,7 @@ button {
   <div class="card">
     <h2>نیا اکاؤنٹ بنائیں</h2>
 
-    <form id="registerForm"></form>
+    <form id="registerForm">
       <label>پورا نام</label>
       <input type="text" placeholder="اپنا نام لکھیں" required>
 
@@ -89,6 +92,8 @@ button {
       <label>پاس ورڈ</label>
       <input type="password" placeholder="پاس ورڈ لکھیں" required minlength="8">
 
+      <p id="registerMessage"></p>
+
       <button type="submit">Create Account</button>
     </form>
 
@@ -97,43 +102,61 @@ button {
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    updateProfile
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
-    authDomain: "roshan-2a0e3.firebaseapp.com",
-    projectId: "roshan-2a0e3",
-    storageBucket: "roshan-2a0e3.firebasestorage.app",
-    messagingSenderId: "802734149044",
-    appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
-    measurementId: "G-BLY8LW8BJT"
-  };
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+  authDomain: "roshan-2a0e3.firebaseapp.com",
+  projectId: "roshan-2a0e3",
+  storageBucket: "roshan-2a0e3.firebasestorage.app",
+  messagingSenderId: "802734149044",
+  appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+  measurementId: "G-BLY8LW8BJT"
+};
 
-  document.getElementById("registerForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-    const form = e.target;
-    const name = form.querySelector('input[type="text"]').value.trim();
-    const email = form.querySelector('input[type="email"]').value.trim();
-    const password = form.querySelector('input[type="password"]').value;
+const form = document.getElementById("registerForm");
+const message = document.getElementById("registerMessage");
+const button = form.querySelector('button[type="submit"]');
 
-    try {
-      const result = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(result.user, { displayName: name });
-      alert("ROSHAN میں آپ کا اکاؤنٹ بن گیا ہے!");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = form.querySelector('input[type="text"]').value.trim();
+  const email = form.querySelector('input[type="email"]').value.trim();
+  const password = form.querySelector('input[type="password"]').value;
+
+  message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";
+  button.disabled = true;
+
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    message.textContent = "مبارک ہو! آپ کا اکاؤنٹ بن گیا ہے۔";
+
+    setTimeout(() => {
       window.location.href = "login.html";
-    } catch (error) {
-      alert("اکاؤنٹ نہیں بنا: " + error.message);
-    }
-  });
+    }, 2000);
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "خرابی: " + error.code + " - " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 </script>
 
 </body>
