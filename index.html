@@ -1,18 +1,17 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ROSHAN ❤️ - Light for Every Human Being</title>
+<title>ROSHAN  - Light for Every Human Being</title>
 
 <meta name="description" content="ROSHAN is a global platform for education, employment, women and children support, and humanitarian assistance.">
 
 <meta name="keywords" content="ROSHAN, education, jobs, humanitarian support, women, children">
 
 <link rel="manifest" href="manifest.json">
-
 <meta name="theme-color" content="#087d5b">
 
 <style>
@@ -28,7 +27,6 @@ body {
     background: #e9fff2;
 }
 
-/* TOP SECTION */
 .top-section {
     background: #087d5b;
     padding: 38px 20px 55px;
@@ -53,7 +51,7 @@ body {
     font-size: 21px;
     padding: 25px 15px;
     border-radius: 17px;
-    margin-bottom: 43px;
+    margin-bottom: 25px;
     font-weight: 500;
 }
 
@@ -68,18 +66,17 @@ body {
     border: 2px solid #b8e8d7;
 }
 
-/* HERO SECTION */
 .hero {
     background: #e9fff2;
     text-align: center;
-    padding: 125px 22px 80px;
+    padding: 100px 22px 80px;
 }
 
 .hero h1 {
     color: #087d5b;
     font-size: 38px;
     line-height: 1.4;
-    margin-bottom: 45px;
+    margin-bottom: 35px;
 }
 
 .hero p {
@@ -94,15 +91,15 @@ body {
     justify-content: center;
     gap: 18px;
     flex-wrap: wrap;
-    margin-top: 55px;
+    margin-top: 40px;
 }
 
 .hero-buttons a {
     display: inline-block;
     text-decoration: none;
-    padding: 20px 32px;
+    padding: 18px 28px;
     border-radius: 15px;
-    font-size: 19px;
+    font-size: 18px;
 }
 
 .goal-btn {
@@ -115,7 +112,12 @@ body {
     color: white;
 }
 
-/* SERVICES */
+/* MEMBERS SERVICES */
+
+#membersServices {
+    display: none;
+}
+
 section.content {
     padding: 65px 20px;
     text-align: center;
@@ -173,37 +175,22 @@ footer {
     line-height: 2;
 }
 
-/* MOBILE DESIGN */
 @media (max-width: 600px) {
-    .top-section {
-        padding: 38px 20px 35px;
-    }
-
     .logo {
         font-size: 38px;
-        margin-bottom: 85px;
-    }
-
-    .top-buttons a {
-        font-size: 21px;
-        padding: 25px 10px;
-        margin-bottom: 43px;
+        margin-bottom: 65px;
     }
 
     .hero {
-        padding: 125px 22px 65px;
+        padding: 90px 22px 65px;
     }
 
     .hero h1 {
-        font-size: 36px;
+        font-size: 34px;
     }
 
     .hero p {
-        font-size: 21px;
-    }
-
-    .hero-buttons a {
-        padding: 19px 28px;
+        font-size: 20px;
     }
 }
 </style>
@@ -222,7 +209,7 @@ footer {
         </a>
 
         <a href="login.html" class="login-btn">
-            Login account
+            Login
         </a>
 
     </div>
@@ -233,7 +220,7 @@ footer {
 
     <div class="hero">
 
-        <h1>Light for every human being</h1>
+        <h1>Light for Every Human Being</h1>
 
         <p>
             A global platform for education,<br>
@@ -241,79 +228,81 @@ footer {
             assistance.
         </p>
 
-        <p>Let's build a better world together.</p>
+        <p>Let's Build a Better World Together.</p>
 
         <div class="hero-buttons">
 
             <a href="#about" class="goal-btn">
-                Our goal
-            </a>
-
-            <a href="#services" class="services-btn">
-                View amenities
+                Our Goal
             </a>
 
         </div>
 
     </div>
 
-    <section class="content" id="services">
+    <!-- SERVICES: ONLY FOR LOGGED-IN USERS -->
 
-        <h2>Our Services</h2>
+    <div id="membersServices">
 
-        <div class="cards">
+        <section class="content" id="services">
 
-            <div class="card">
-                <h3>Education</h3>
-                <p>Explore educational opportunities and learning resources.</p>
-                <a href="education.html">Explore</a>
+            <h2>Our Services</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Education</h3>
+                    <p>Explore educational opportunities and learning resources.</p>
+                    <a href="education.html">Explore</a>
+                </div>
+
+                <div class="card">
+                    <h3>Online Courses</h3>
+                    <p>Discover courses and improve your skills.</p>
+                    <a href="courses.html">Explore</a>
+                </div>
+
+                <div class="card">
+                    <h3>Jobs</h3>
+                    <p>Find employment opportunities and build your future.</p>
+                    <a href="jobs.html">Explore</a>
+                </div>
+
+                <div class="card">
+                    <h3>Women Support</h3>
+                    <p>Support opportunities for women and their development.</p>
+                    <a href="women.html">Explore</a>
+                </div>
+
+                <div class="card">
+                    <h3>Children Support</h3>
+                    <p>Help children access care, support, and education.</p>
+                    <a href="children.html">Explore</a>
+                </div>
+
+                <div class="card">
+                    <h3>Humanitarian Help</h3>
+                    <p>Discover ways to support people in need.</p>
+                    <a href="help.html">Explore</a>
+                </div>
+
+                <div class="card">
+                    <h3>Volunteer</h3>
+                    <p>Join our community and make a positive difference.</p>
+                    <a href="volunteer.html">Join Us</a>
+                </div>
+
+                <div class="card">
+                    <h3>Contact Us</h3>
+                    <p>Contact the ROSHAN team for information and support.</p>
+                    <a href="contact.html">Contact</a>
+                </div>
+
             </div>
 
-            <div class="card">
-                <h3>Online Courses</h3>
-                <p>Discover courses and improve your skills.</p>
-                <a href="courses.html">Explore</a>
-            </div>
+        </section>
 
-            <div class="card">
-                <h3>Jobs</h3>
-                <p>Find employment opportunities and build your future.</p>
-                <a href="jobs.html">Explore</a>
-            </div>
-
-            <div class="card">
-                <h3>Women Support</h3>
-                <p>Support opportunities for women and their development.</p>
-                <a href="women.html">Explore</a>
-            </div>
-
-            <div class="card">
-                <h3>Children Support</h3>
-                <p>Help children access care, support, and education.</p>
-                <a href="children.html">Explore</a>
-            </div>
-
-            <div class="card">
-                <h3>Humanitarian Help</h3>
-                <p>Discover ways to support people in need.</p>
-                <a href="help.html">Explore</a>
-            </div>
-
-            <div class="card">
-                <h3>Volunteer</h3>
-                <p>Join our community and make a positive difference.</p>
-                <a href="volunteer.html">Join Us</a>
-            </div>
-
-            <div class="card">
-                <h3>Contact Us</h3>
-                <p>Contact the ROSHAN team for information and support.</p>
-                <a href="contact.html">Contact</a>
-            </div>
-
-        </div>
-
-    </section>
+    </div>
 
     <section class="content" id="about">
 
@@ -345,10 +334,50 @@ footer {
 </main>
 
 <footer>
-    <h2>ROSHAN ❤️</h2>
-    <p>Light for every human being</p>
-    <p>© 2026 ROSHAN. All rights reserved.</p>
+    <h2>ROSHAN </h2>
+    <p>Light for Every Human Being</p>
+    <p>© 2026 ROSHAN. All Rights Reserved.</p>
 </footer>
+
+<!-- FIREBASE LOGIN CHECK -->
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+    authDomain: "roshan-2a0e3.firebaseapp.com",
+    projectId: "roshan-2a0e3",
+    storageBucket: "roshan-2a0e3.firebasestorage.app",
+    messagingSenderId: "802734149044",
+    appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+    measurementId: "G-BLY8LW8BJT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const services = document.getElementById("membersServices");
+
+onAuthStateChanged(auth, (user) => {
+
+    if (user) {
+        services.style.display = "block";
+    } else {
+        services.style.display = "none";
+    }
+
+});
+
+</script>
+
+<!-- PWA SERVICE WORKER -->
 
 <script>
 if ("serviceWorker" in navigator) {
@@ -360,4 +389,3 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
-```
