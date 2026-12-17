@@ -2,69 +2,82 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROSHAN - Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN - Login</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f7f4;
-      margin: 0;
-      padding: 40px 15px;
-      text-align: center;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    .login-box {
-      background: white;
-      max-width: 400px;
-      margin: auto;
-      padding: 30px 20px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000015;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f7f4;
+  margin: 0;
+  padding: 40px 15px;
+  text-align: center;
+}
 
-    h1 { color: #16834a; }
+.login-box {
+  background: white;
+  max-width: 500px;
+  margin: auto;
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000015;
+}
 
-    input {
-      width: 90%;
-      padding: 13px;
-      margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 16px;
-      box-sizing: border-box;
-    }
+h1 { color: #16834a; }
 
-    button {
-      background: #16834a;
-      color: white;
-      border: none;
-      padding: 13px 30px;
-      border-radius: 7px;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 15px;
-    }
+input {
+  width: 90%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  direction: ltr;
+}
 
-    a {
-      color: #16834a;
-      text-decoration: none;
-    }
+button {
+  background: #16834a;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 15px;
+}
 
-    #loginMessage {
-      margin-top: 15px;
-      overflow-wrap: anywhere;
-    }
-  </style>
+button:disabled { opacity: 0.6; }
+
+.forgot {
+  display: block;
+  margin-top: 20px;
+  color: #16834a;
+  cursor: pointer;
+  background: none;
+  padding: 8px;
+}
+
+a {
+  color: #16834a;
+  text-decoration: none;
+}
+
+#loginMessage {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+</style>
 </head>
 
 <body>
 
 <div class="login-box">
 
-  <h1>ROSHAN</h1>
-  <h2>اپنے اکاؤنٹ میں لاگ اِن کریں</h2>
+  <h1>ROSHAN ❤️</h1>
+  <h2>اپنے اکاؤنٹ میں لاگ اِن ہوں</h2>
 
   <p>روشنی ہر انسان کے لیے</p>
 
@@ -90,6 +103,10 @@
 
   </form>
 
+  <button type="button" class="forgot" id="forgotBtn">
+    Forgot Password? پاس ورڈ بھول گئے؟
+  </button>
+
   <p id="loginMessage"></p>
 
   <p>
@@ -105,60 +122,96 @@
 
 <script type="module">
 
-  import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
-  import {
-    getAuth,
-    signInWithEmailAndPassword
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
-    authDomain: "roshan-2a0e3.firebaseapp.com",
-    projectId: "roshan-2a0e3",
-    storageBucket: "roshan-2a0e3.firebasestorage.app",
-    messagingSenderId: "802734149044",
-    appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
-    measurementId: "G-BLY8LW8BJT"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+  authDomain: "roshan-2a0e3.firebaseapp.com",
+  projectId: "roshan-2a0e3",
+  storageBucket: "roshan-2a0e3.firebasestorage.app",
+  messagingSenderId: "802734149044",
+  appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+  measurementId: "G-BLY8LW8BJT"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-  const loginForm = document.getElementById("loginForm");
-  const loginMessage = document.getElementById("loginMessage");
-  const loginBtn = document.getElementById("loginBtn");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginBtn = document.getElementById("loginBtn");
+const forgotBtn = document.getElementById("forgotBtn");
 
-  loginForm.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async (event) => {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-    loginBtn.disabled = true;
-    loginMessage.textContent = "Login ہو رہا ہے...";
+  loginBtn.disabled = true;
+  loginMessage.textContent = "Login ہو رہا ہے...";
 
-    try {
+  try {
 
-      await signInWithEmailAndPassword(auth, email, password);
+    await signInWithEmailAndPassword(auth, email, password);
 
-      loginMessage.textContent =
-        "مبارک ہو! آپ کامیابی سے Login ہوگئے ہیں۔";
+    loginMessage.textContent =
+      "مبارک ہو! آپ کامیابی سے Login ہوگئے ہیں۔";
 
-      window.location.href = "dashboard.html";
+    window.location.href = "dashboard.html";
 
-    } catch (error) {
+  } catch (error) {
 
-      loginMessage.textContent =
-        "Login میں خرابی: " + error.code;
+    loginMessage.textContent =
+      "Login میں خرابی: " + error.code;
 
-      loginBtn.disabled = false;
+    loginBtn.disabled = false;
 
-    }
+  }
 
-  });
+});
+
+forgotBtn.addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    loginMessage.textContent =
+      "پہلے اپنا Email درج کریں۔";
+    return;
+  }
+
+  forgotBtn.disabled = true;
+  loginMessage.textContent =
+    "Password Reset Email بھیجی جا رہی ہے...";
+
+  try {
+
+    await sendPasswordResetEmail(auth, email);
+
+    loginMessage.textContent =
+      "Password Reset کا لنک آپ کی Email پر بھیج دیا گیا ہے۔ اپنا Inbox چیک کریں۔";
+
+  } catch (error) {
+
+    loginMessage.textContent =
+      "خرابی: " + error.code;
+
+  } finally {
+
+    forgotBtn.disabled = false;
+
+  }
+
+});
 
 </script>
 
