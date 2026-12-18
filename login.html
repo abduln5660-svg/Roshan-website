@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,7 +53,7 @@ button:disabled { opacity: 0.6; }
 
 .forgot {
   display: block;
-  margin-top: 20px;
+  margin: 20px auto 0;
   color: #16834a;
   cursor: pointer;
   background: none;
@@ -77,23 +77,23 @@ a {
 <div class="login-box">
 
   <h1>ROSHAN ❤️</h1>
-  <h2>اپنے اکاؤنٹ میں لاگ اِن ہوں</h2>
+  <h2>Login to Your Account</h2>
 
-  <p>روشنی ہر انسان کے لیے</p>
+  <p>Brightening Lives, Creating Opportunities</p>
 
   <form id="loginForm">
 
     <input
       type="email"
       id="email"
-      placeholder="اپنا Email درج کریں"
+      placeholder="Enter Your Email"
       required
     >
 
     <input
       type="password"
       id="password"
-      placeholder="اپنا Password درج کریں"
+      placeholder="Enter Your Password"
       required
     >
 
@@ -104,13 +104,13 @@ a {
   </form>
 
   <button type="button" class="forgot" id="forgotBtn">
-    Forgot Password? پاس ورڈ بھول گئے؟
+    Forgot Password?
   </button>
 
   <p id="loginMessage"></p>
 
   <p>
-    کیا آپ کا اکاؤنٹ نہیں ہے؟
+    Don't have an account?
     <a href="register.html">Create Account</a>
   </p>
 
@@ -157,21 +157,21 @@ loginForm.addEventListener("submit", async (event) => {
   const password = document.getElementById("password").value;
 
   loginBtn.disabled = true;
-  loginMessage.textContent = "Login ہو رہا ہے...";
+  loginMessage.textContent = "Logging in...";
 
   try {
 
     await signInWithEmailAndPassword(auth, email, password);
 
     loginMessage.textContent =
-      "مبارک ہو! آپ کامیابی سے Login ہوگئے ہیں۔";
+      "Login successful! Redirecting to Dashboard...";
 
     window.location.href = "dashboard.html";
 
   } catch (error) {
 
     loginMessage.textContent =
-      "Login میں خرابی: " + error.code;
+      "Login Error: " + error.code;
 
     loginBtn.disabled = false;
 
@@ -185,25 +185,25 @@ forgotBtn.addEventListener("click", async () => {
 
   if (!email) {
     loginMessage.textContent =
-      "پہلے اپنا Email درج کریں۔";
+      "Please enter your email address first.";
     return;
   }
 
   forgotBtn.disabled = true;
   loginMessage.textContent =
-    "Password Reset Email بھیجی جا رہی ہے...";
+    "Sending Password Reset Email...";
 
   try {
 
     await sendPasswordResetEmail(auth, email);
 
     loginMessage.textContent =
-      "Password Reset کا لنک آپ کی Email پر بھیج دیا گیا ہے۔ اپنا Inbox چیک کریں۔";
+      "Password reset link sent! Please check your email inbox.";
 
   } catch (error) {
 
     loginMessage.textContent =
-      "خرابی: " + error.code;
+      "Error: " + error.code;
 
   } finally {
 
