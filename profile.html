@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,162 +9,188 @@
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f6f4;
-  color:#26332b;
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f2;color:#26332b;
 }
 header{
-  background:#087b50;
-  color:white;
-  padding:17px;
-  text-align:center;
+ background:#087b50;color:white;
+ padding:18px;text-align:center;
 }
-.container{
-  max-width:650px;
-  margin:25px auto;
-  padding:15px;
-}
+.container{max-width:650px;margin:22px auto;padding:14px}
 .card{
-  background:white;
-  border-radius:14px;
-  overflow:hidden;
-  box-shadow:0 3px 14px #00000012;
-  margin-bottom:18px;
+ background:white;border-radius:15px;
+ padding:20px;margin-bottom:20px;
+ box-shadow:0 3px 14px #00000010;
 }
 .cover{
-  height:180px;
-  background:linear-gradient(120deg,#087b50,#38b879);
-  background-size:cover;
-  background-position:center;
+ height:160px;border-radius:12px;
+ background:linear-gradient(120deg,#087b50,#38b879);
+ background-size:cover;background-position:center;
 }
-.profile-area{
-  text-align:center;
-  padding:0 20px 22px;
-}
+.profile-area{text-align:center;padding:15px}
 .avatar{
-  width:115px;
-  height:115px;
-  border-radius:50%;
-  border:5px solid white;
-  margin-top:-58px;
-  object-fit:cover;
-  background:#e5eee8;
+ width:110px;height:110px;border-radius:50%;
+ object-fit:cover;border:4px solid white;
+ margin-top:-65px;background:#e5eee8;
 }
-h2{margin:8px 0}
-p{color:#64736a;line-height:1.5}
-button{
-  background:#087b50;
-  color:white;
-  border:0;
-  padding:11px 16px;
-  border-radius:7px;
-  cursor:pointer;
-  margin:5px;
-}
-button.secondary{background:#52645a}
+h2,h3{margin-top:10px}
+p{line-height:1.5;color:#637168}
 input,textarea{
-  width:100%;
-  padding:12px;
-  margin:7px 0 14px;
-  border:1px solid #ccd7cf;
-  border-radius:7px;
-  font-size:15px;
+ width:100%;padding:13px;margin:8px 0 14px;
+ border:1px solid #ccd7cf;border-radius:8px;
+ font-size:16px;
 }
-label{font-weight:bold}
-.section{padding:20px}
-.status{font-size:14px;color:#087b50;min-height:20px}
-nav{text-align:center;padding:15px}
-nav a{color:#087b50;margin:8px;text-decoration:none;font-weight:bold}
-.hidden{display:none}
+textarea{resize:vertical}
+button{
+ background:#087b50;color:white;border:0;
+ padding:12px 17px;border-radius:8px;
+ cursor:pointer;margin:5px 3px;
+ font-size:15px;
+}
+.secondary{background:#52645a}
+.status{color:#087b50;font-size:14px}
+.post{
+ border-top:1px solid #e4e9e5;
+ padding:17px 0;
+}
+.post-head{
+ display:flex;align-items:center;gap:10px;
+ margin-bottom:12px;
+}
+.post-avatar{
+ width:42px;height:42px;border-radius:50%;
+ object-fit:cover;background:#e5eee8;
+}
+.post-name{font-weight:bold;color:#087b50}
+.post-time{font-size:12px;color:#89948d}
+.post-text{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ margin:12px 0;
+ color:#26332b;
+}
+.post-media{
+ width:100%;max-height:420px;
+ object-fit:contain;border-radius:10px;
+ background:#111;margin-top:10px;
+}
+.delete-btn{background:#b83232;font-size:13px}
+nav{text-align:center;padding:12px}
+nav a{
+ color:#087b50;margin:8px;
+ text-decoration:none;font-weight:bold;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h2>ROSHAN - My Profile</h2>
+<h2>ROSHAN ❤️ Community</h2>
 </header>
 
 <div class="container">
 
 <div class="card">
-  <div class="cover" id="coverPhoto"></div>
+ <div class="cover" id="coverPhoto"></div>
 
-  <div class="profile-area">
-    <img id="profilePhoto" class="avatar"
-    src="https://placehold.co/120x120?text=Profile" alt="Profile photo">
+ <div class="profile-area">
+  <img id="profilePhoto" class="avatar"
+  src="https://placehold.co/120x120?text=Profile"
+  alt="Profile">
 
-    <h2 id="displayName">Loading...</h2>
-    <p id="userEmail"></p>
+  <h2 id="displayName">Loading...</h2>
+  <p id="userEmail"></p>
 
-    <button onclick="document.getElementById('profileInput').click()">
-      Upload Profile Picture
-    </button>
+  <button onclick="document.getElementById('profileInput').click()">
+   Upload Profile Picture
+  </button>
 
-    <button class="secondary"
-    onclick="document.getElementById('coverInput').click()">
-      Upload Cover Photo
-    </button>
+  <button class="secondary"
+  onclick="document.getElementById('coverInput').click()">
+   Upload Cover Photo
+  </button>
 
-    <input type="file" id="profileInput" accept="image/*" hidden>
-    <input type="file" id="coverInput" accept="image/*" hidden>
-    <p class="status" id="uploadStatus"></p>
-  </div>
+  <input type="file" id="profileInput" accept="image/*" hidden>
+  <input type="file" id="coverInput" accept="image/*" hidden>
+  <p class="status" id="uploadStatus"></p>
+ </div>
 </div>
 
-<div class="card section">
-  <h3>Edit Your Profile</h3>
+<div class="card">
+ <h3>Edit Your Profile</h3>
 
-  <label>Full Name</label>
-  <input type="text" id="nameInput" placeholder="Enter your name">
+ <label>Full Name</label>
+ <input id="nameInput" placeholder="Your name">
 
-  <label>About Me</label>
-  <textarea id="bioInput" rows="4"
-  placeholder="Write something about yourself"></textarea>
+ <label>About Me</label>
+ <textarea id="bioInput" rows="3"
+ placeholder="Write something about yourself"></textarea>
 
-  <button id="saveButton">Save Profile</button>
-  <p class="status" id="saveStatus"></p>
+ <button id="saveButton">Save Profile</button>
+ <p class="status" id="saveStatus"></p>
 </div>
 
-<div class="card section">
-  <h3>My Posts & Photos</h3>
-  <p>Your posts and photos section will be available in a future update.</p>
+<!-- CREATE POST -->
+
+<div class="card">
+ <h3>Create a Post</h3>
+
+ <textarea id="postText" rows="4"
+ placeholder="What's on your mind? Write a post or letter..."></textarea>
+
+ <label>Choose Photo or Video (Optional)</label>
+ <input type="file" id="postFile"
+ accept="image/*,video/*">
+
+ <p class="status" id="postStatus">
+ Share your thoughts, photos and videos with the ROSHAN community.
+ </p>
+
+ <button id="publishButton">Publish Post</button>
+</div>
+
+<!-- COMMUNITY FEED -->
+
+<div class="card">
+ <h3>Community Posts</h3>
+ <p>Posts shared by ROSHAN members</p>
+ <div id="postsFeed">Loading posts...</div>
 </div>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="about.html">About</a>
+ <a href="index.html">Home</a>
+ <a href="dashboard.html">Dashboard</a>
+ <a href="about.html">About</a>
+ <button id="logoutButton" class="secondary">Logout</button>
 </nav>
 
 </div>
 
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
-  getAuth,
-  onAuthStateChanged,
-  updateProfile
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,updateProfile,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc
+ getFirestore,doc,getDoc,setDoc,
+ collection,addDoc,query,orderBy,onSnapshot,
+ serverTimestamp,deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
-  authDomain: "roshan-2a0e3.firebaseapp.com",
-  projectId: "roshan-2a0e3",
-  storageBucket: "roshan-2a0e3.firebasestorage.app",
-  messagingSenderId: "802734149044",
-  appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
-  measurementId: "G-BLY8LW8BJT"
+ apiKey: "AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain: "roshan-2a0e3.firebaseapp.com",
+ projectId: "roshan-2a0e3",
+ storageBucket: "roshan-2a0e3.firebasestorage.app",
+ messagingSenderId: "802734149044",
+ appId: "1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId: "G-BLY8LW8BJT"
 };
 
 const CLOUD_NAME = "icwvzool";
@@ -175,182 +201,354 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let currentUser = null;
+let stopPostsListener = null;
 
-const profilePhoto = document.getElementById("profilePhoto");
-const coverPhoto = document.getElementById("coverPhoto");
-const displayName = document.getElementById("displayName");
-const userEmail = document.getElementById("userEmail");
-const nameInput = document.getElementById("nameInput");
-const bioInput = document.getElementById("bioInput");
-const uploadStatus = document.getElementById("uploadStatus");
-const saveStatus = document.getElementById("saveStatus");
+const el = id => document.getElementById(id);
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    window.location.href = "login.html";
-    return;
+onAuthStateChanged(auth, async user => {
+
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ currentUser = user;
+
+ el("displayName").textContent =
+ user.displayName || "ROSHAN User";
+
+ el("userEmail").textContent = user.email || "";
+ el("nameInput").value = user.displayName || "";
+
+ if(user.photoURL) el("profilePhoto").src = user.photoURL;
+
+ try{
+  const snap = await getDoc(doc(db,"profiles",user.uid));
+
+  if(snap.exists()){
+   const data = snap.data();
+
+   el("nameInput").value = data.name || user.displayName || "";
+   el("bioInput").value = data.bio || "";
+
+   if(data.profileURL) el("profilePhoto").src = data.profileURL;
+
+   if(data.coverURL){
+    el("coverPhoto").style.backgroundImage =
+     `url("${data.coverURL}")`;
+   }
   }
+ }catch(error){
+  el("saveStatus").textContent = "Could not load profile.";
+  console.error(error);
+ }
 
-  currentUser = user;
-
-  displayName.textContent = user.displayName || "ROSHAN User";
-  userEmail.textContent = user.email || "";
-  nameInput.value = user.displayName || "";
-
-  if (user.photoURL) {
-    profilePhoto.src = user.photoURL;
-  }
-
-  try {
-    const profileRef = doc(db, "profiles", user.uid);
-    const profileSnap = await getDoc(profileRef);
-
-    if (profileSnap.exists()) {
-      const data = profileSnap.data();
-
-      nameInput.value = data.name || user.displayName || "";
-      bioInput.value = data.bio || "";
-
-      if (data.profileURL) {
-        profilePhoto.src = data.profileURL;
-      }
-
-      if (data.coverURL) {
-        coverPhoto.style.backgroundImage =
-          `url("${data.coverURL}")`;
-      }
-    }
-  } catch (error) {
-    saveStatus.textContent = "Could not load profile information.";
-    console.error(error);
-  }
+ startPostsFeed();
 });
 
-async function uploadImage(file) {
-  if (!currentUser) {
-    throw new Error("Please log in first.");
-  }
+// CLOUDINARY UPLOAD
 
-  if (!file || !file.type.startsWith("image/")) {
-    throw new Error("Please select a valid image.");
-  }
+async function uploadFile(file){
 
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Image must be smaller than 5 MB.");
-  }
+ if(!file) return null;
 
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", UPLOAD_PRESET);
+ const isVideo = file.type.startsWith("video/");
+ const isImage = file.type.startsWith("image/");
 
-  const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-    {
-      method: "POST",
-      body: formData
-    }
-  );
+ if(!isVideo && !isImage){
+  throw new Error("Please select an image or video.");
+ }
 
-  const data = await response.json();
+ const maxSize = isVideo
+  ? 25 * 1024 * 1024
+  : 5 * 1024 * 1024;
 
-  if (!response.ok || !data.secure_url) {
-    throw new Error(data.error?.message || "Image upload failed.");
-  }
+ if(file.size > maxSize){
+  throw new Error(isVideo
+   ? "Video must be smaller than 25 MB."
+   : "Image must be smaller than 5 MB.");
+ }
 
-  return data.secure_url;
+ const formData = new FormData();
+ formData.append("file",file);
+ formData.append("upload_preset",UPLOAD_PRESET);
+
+ const resourceType = isVideo ? "video" : "image";
+
+ const response = await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`,
+  {method:"POST",body:formData}
+ );
+
+ const data = await response.json();
+
+ if(!response.ok || !data.secure_url){
+  throw new Error(data.error?.message || "Upload failed.");
+ }
+
+ return {
+  url:data.secure_url,
+  type:resourceType
+ };
 }
 
-document.getElementById("profileInput").addEventListener("change",
-async (event) => {
-  const file = event.target.files[0];
-  if (!file) return;
+// PROFILE PICTURE
 
-  uploadStatus.textContent = "Uploading profile picture...";
+el("profileInput").addEventListener("change",async event=>{
 
-  try {
-    const imageURL = await uploadImage(file);
+ const file = event.target.files[0];
+ if(!file) return;
 
-    await updateProfile(currentUser, {
-      photoURL: imageURL
+ el("uploadStatus").textContent = "Uploading picture...";
+
+ try{
+  const result = await uploadFile(file);
+
+  await updateProfile(currentUser,{photoURL:result.url});
+
+  await setDoc(doc(db,"profiles",currentUser.uid),
+   {profileURL:result.url},{merge:true});
+
+  el("profilePhoto").src = result.url;
+  el("uploadStatus").textContent = "Profile picture uploaded!";
+ }catch(error){
+  el("uploadStatus").textContent = error.message;
+ }
+
+ event.target.value = "";
+});
+
+// COVER PHOTO
+
+el("coverInput").addEventListener("change",async event=>{
+
+ const file = event.target.files[0];
+ if(!file) return;
+
+ el("uploadStatus").textContent = "Uploading cover photo...";
+
+ try{
+  const result = await uploadFile(file);
+
+  await setDoc(doc(db,"profiles",currentUser.uid),
+   {coverURL:result.url},{merge:true});
+
+  el("coverPhoto").style.backgroundImage =
+   `url("${result.url}")`;
+
+  el("uploadStatus").textContent = "Cover photo uploaded!";
+ }catch(error){
+  el("uploadStatus").textContent = error.message;
+ }
+
+ event.target.value = "";
+});
+
+// SAVE PROFILE
+
+el("saveButton").addEventListener("click",async()=>{
+
+ const name = el("nameInput").value.trim();
+ const bio = el("bioInput").value.trim();
+
+ if(!name){
+  el("saveStatus").textContent = "Please enter your name.";
+  return;
+ }
+
+ el("saveStatus").textContent = "Saving...";
+
+ try{
+  await updateProfile(currentUser,{displayName:name});
+
+  await setDoc(doc(db,"profiles",currentUser.uid),
+   {name,bio},{merge:true});
+
+  el("displayName").textContent = name;
+  el("saveStatus").textContent = "Profile saved successfully!";
+ }catch(error){
+  el("saveStatus").textContent = error.message;
+ }
+});
+
+// PUBLISH POST
+
+el("publishButton").addEventListener("click",async()=>{
+
+ const text = el("postText").value.trim();
+ const file = el("postFile").files[0];
+
+ if(!text && !file){
+  el("postStatus").textContent =
+   "Please write something or select a photo/video.";
+  return;
+ }
+
+ el("publishButton").disabled = true;
+ el("postStatus").textContent = "Publishing your post...";
+
+ try{
+
+  let mediaURL = "";
+  let mediaType = "";
+
+  if(file){
+   const result = await uploadFile(file);
+   mediaURL = result.url;
+   mediaType = result.type;
+  }
+
+  await addDoc(collection(db,"posts"),{
+   userId:currentUser.uid,
+   userName:currentUser.displayName || currentUser.email,
+   userPhoto:currentUser.photoURL || "",
+   text:text,
+   mediaURL:mediaURL,
+   mediaType:mediaType,
+   createdAt:serverTimestamp()
+  });
+
+  el("postText").value = "";
+  el("postFile").value = "";
+  el("postStatus").textContent = "Your post was published!";
+
+ }catch(error){
+  el("postStatus").textContent = error.message;
+  console.error(error);
+ }
+
+ el("publishButton").disabled = false;
+});
+
+// LIVE COMMUNITY FEED
+
+function startPostsFeed(){
+
+ if(stopPostsListener) stopPostsListener();
+
+ const postsQuery = query(
+  collection(db,"posts"),
+  orderBy("createdAt","desc")
+ );
+
+ stopPostsListener = onSnapshot(postsQuery,snapshot=>{
+
+  const feed = el("postsFeed");
+  feed.replaceChildren();
+
+  if(snapshot.empty){
+   feed.textContent = "No posts yet. Be the first to share!";
+   return;
+  }
+
+  snapshot.forEach(postDoc=>{
+
+   const post = postDoc.data();
+   const card = document.createElement("div");
+   card.className = "post";
+
+   const head = document.createElement("div");
+   head.className = "post-head";
+
+   const avatar = document.createElement("img");
+   avatar.className = "post-avatar";
+   avatar.src = post.userPhoto ||
+    "https://placehold.co/60x60?text=User";
+   avatar.alt = "User photo";
+
+   const details = document.createElement("div");
+
+   const name = document.createElement("div");
+   name.className = "post-name";
+   name.textContent = post.userName || "ROSHAN Member";
+
+   const time = document.createElement("div");
+   time.className = "post-time";
+
+   if(post.createdAt && post.createdAt.toDate){
+    time.textContent = post.createdAt.toDate().toLocaleString();
+   }else{
+    time.textContent = "Just now";
+   }
+
+   details.append(name,time);
+   head.append(avatar,details);
+   card.append(head);
+
+   if(post.text){
+    const content = document.createElement("div");
+    content.className = "post-text";
+    content.textContent = post.text;
+    card.append(content);
+   }
+
+   if(post.mediaURL){
+
+    if(post.mediaType === "video"){
+     const video = document.createElement("video");
+     video.className = "post-media";
+     video.src = post.mediaURL;
+     video.controls = true;
+     video.preload = "metadata";
+     card.append(video);
+    }else{
+     const image = document.createElement("img");
+     image.className = "post-media";
+     image.src = post.mediaURL;
+     image.alt = "Community post";
+     image.loading = "lazy";
+     card.append(image);
+    }
+   }
+
+   if(post.userId === currentUser.uid){
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.textContent = "Delete Post";
+
+    deleteButton.addEventListener("click",async()=>{
+
+     if(!confirm("Are you sure you want to delete this post?")){
+      return;
+     }
+
+     try{
+      await deleteDoc(doc(db,"posts",postDoc.id));
+     }catch(error){
+      alert("Could not delete post: " + error.message);
+     }
+
     });
 
-    await setDoc(
-      doc(db, "profiles", currentUser.uid),
-      { profileURL: imageURL },
-      { merge: true }
-    );
+    card.append(deleteButton);
+   }
 
-    profilePhoto.src = imageURL;
-    uploadStatus.textContent = "Profile picture uploaded successfully.";
-  } catch (error) {
-    uploadStatus.textContent = error.message;
-    console.error(error);
-  }
+   feed.append(card);
 
-  event.target.value = "";
+  });
+
+ },error=>{
+  el("postsFeed").textContent =
+   "Could not load posts: " + error.message;
+  console.error(error);
+ });
+
+}
+
+// LOGOUT
+
+el("logoutButton").addEventListener("click",async()=>{
+
+ try{
+  await signOut(auth);
+  window.location.replace("index.html");
+ }catch(error){
+  alert(error.message);
+ }
+
 });
 
-document.getElementById("coverInput").addEventListener("change",
-async (event) => {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  uploadStatus.textContent = "Uploading cover photo...";
-
-  try {
-    const imageURL = await uploadImage(file);
-
-    await setDoc(
-      doc(db, "profiles", currentUser.uid),
-      { coverURL: imageURL },
-      { merge: true }
-    );
-
-    coverPhoto.style.backgroundImage = `url("${imageURL}")`;
-    uploadStatus.textContent = "Cover photo uploaded successfully.";
-  } catch (error) {
-    uploadStatus.textContent = error.message;
-    console.error(error);
-  }
-
-  event.target.value = "";
-});
-
-document.getElementById("saveButton").addEventListener("click",
-async () => {
-  if (!currentUser) return;
-
-  const name = nameInput.value.trim();
-  const bio = bioInput.value.trim();
-
-  if (!name) {
-    saveStatus.textContent = "Please enter your name.";
-    return;
-  }
-
-  saveStatus.textContent = "Saving...";
-
-  try {
-    await updateProfile(currentUser, {
-      displayName: name
-    });
-
-    await setDoc(
-      doc(db, "profiles", currentUser.uid),
-      {
-        name: name,
-        bio: bio
-      },
-      { merge: true }
-    );
-
-    displayName.textContent = name;
-    saveStatus.textContent = "Profile saved successfully.";
-  } catch (error) {
-    saveStatus.textContent = error.message;
-    console.error(error);
-  }
-});
 </script>
 
 </body>
