@@ -5,11 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ROSHAN  - Light for Every Human Being</title>
-
-<meta name="description" content="ROSHAN is a global platform for education, employment, women and children support, and humanitarian assistance.">
-
-<meta name="keywords" content="ROSHAN, education, jobs, humanitarian support, women, children">
+<title>ROSHAN - Light for Every Human Being</title>
+<meta name="description" content="Join ROSHAN, a community platform for education, employment and humanitarian support.">
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087d5b">
@@ -23,189 +20,112 @@
 
 body {
     font-family: Arial, sans-serif;
-    color: #183c30;
     background: #e9fff2;
+    color: #183c30;
+    min-height: 100vh;
 }
 
-.top-section {
-    background: #087d5b;
-    padding: 38px 20px 55px;
+.main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
     text-align: center;
 }
 
 .logo {
-    color: white;
-    font-size: 38px;
+    color: #087d5b;
+    font-size: 48px;
     font-weight: bold;
-    margin-bottom: 85px;
+    margin-bottom: 12px;
 }
 
-.top-buttons {
-    max-width: 600px;
-    margin: auto;
+.heart {
+    color: #e74c3c;
 }
 
-.top-buttons a {
+.tagline {
+    color: #52645a;
+    font-size: 17px;
+    margin-bottom: 45px;
+}
+
+.welcome {
+    font-size: 27px;
+    color: #183c30;
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 16px;
+    color: #64736a;
+    line-height: 1.7;
+    max-width: 350px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    width: 100%;
+    max-width: 380px;
+}
+
+.buttons a {
     display: block;
     text-decoration: none;
-    font-size: 21px;
-    padding: 25px 15px;
-    border-radius: 17px;
-    margin-bottom: 25px;
-    font-weight: 500;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
 .create-btn {
-    background: white;
-    color: #087d5b;
+    background: #087d5b;
+    color: white;
 }
 
 .login-btn {
-    background: rgba(255,255,255,0.15);
-    color: white;
-    border: 2px solid #b8e8d7;
-}
-
-.hero {
-    background: #e9fff2;
-    text-align: center;
-    padding: 100px 22px 80px;
-}
-
-.hero h1 {
-    color: #087d5b;
-    font-size: 38px;
-    line-height: 1.4;
-    margin-bottom: 35px;
-}
-
-.hero p {
-    color: #222;
-    font-size: 22px;
-    line-height: 1.9;
-    margin-bottom: 15px;
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-}
-
-.hero-buttons a {
-    display: inline-block;
-    text-decoration: none;
-    padding: 18px 28px;
-    border-radius: 15px;
-    font-size: 18px;
-}
-
-.goal-btn {
     background: white;
     color: #087d5b;
+    border: 2px solid #087d5b;
 }
 
-.services-btn {
-    background: #087d5b;
-    color: white;
+.footer {
+    margin-top: 55px;
+    color: #78877e;
+    font-size: 13px;
 }
 
-/* MEMBERS SERVICES */
-
-#membersServices {
-    display: none;
-}
-
-section.content {
-    padding: 65px 20px;
-    text-align: center;
-}
-
-.content h2 {
+#loading {
     color: #087d5b;
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    max-width: 1050px;
-    margin: auto;
-}
-
-.card {
-    background: white;
-    padding: 28px 20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
-
-.card h3 {
-    color: #087d5b;
-    margin-bottom: 15px;
-}
-
-.card p {
-    line-height: 1.7;
-    margin-bottom: 18px;
-}
-
-.card a {
-    display: inline-block;
-    background: #087d5b;
-    color: white;
-    text-decoration: none;
-    padding: 12px 22px;
-    border-radius: 9px;
-}
-
-#about {
-    background: white;
-}
-
-footer {
-    background: #087d5b;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-    line-height: 2;
-}
-
-@media (max-width: 600px) {
-    .logo {
-        font-size: 38px;
-        margin-bottom: 65px;
-    }
-
-    .hero {
-        padding: 90px 22px 65px;
-    }
-
-    .hero h1 {
-        font-size: 34px;
-    }
-
-    .hero p {
-        font-size: 20px;
-    }
+    font-size: 17px;
 }
 </style>
 </head>
 
 <body>
 
-<header class="top-section">
+<div class="main" id="welcomePage" style="display:none;">
 
-    <div class="logo">ROSHAN ❤️</div>
+    <div class="logo">
+        ROSHAN <span class="heart">♥</span>
+    </div>
 
-    <div class="top-buttons">
+    <p class="tagline">Light for Every Human Being</p>
+
+    <h1 class="welcome">Welcome to ROSHAN</h1>
+
+    <p class="description">
+        Join our community and discover opportunities
+        in education, employment and humanitarian support.
+    </p>
+
+    <div class="buttons">
 
         <a href="register.html" class="create-btn">
-            Create Account
+            Create New Account
         </a>
 
         <a href="login.html" class="login-btn">
@@ -214,136 +134,21 @@ footer {
 
     </div>
 
-</header>
-
-<main>
-
-    <div class="hero">
-
-        <h1>Light for Every Human Being</h1>
-
-        <p>
-            A global platform for education,<br>
-            employment, and humanitarian<br>
-            assistance.
-        </p>
-
-        <p>Let's Build a Better World Together.</p>
-
-        <div class="hero-buttons">
-
-            <a href="#about" class="goal-btn">
-                Our Goal
-            </a>
-
-        </div>
-
+    <div class="footer">
+        © 2026 ROSHAN. All Rights Reserved.
     </div>
 
-    <!-- SERVICES: ONLY FOR LOGGED-IN USERS -->
+</div>
 
-    <div id="membersServices">
-
-        <section class="content" id="services">
-
-            <h2>Our Services</h2>
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3>Education</h3>
-                    <p>Explore educational opportunities and learning resources.</p>
-                    <a href="education.html">Explore</a>
-                </div>
-
-                <div class="card">
-                    <h3>Online Courses</h3>
-                    <p>Discover courses and improve your skills.</p>
-                    <a href="courses.html">Explore</a>
-                </div>
-
-                <div class="card">
-                    <h3>Jobs</h3>
-                    <p>Find employment opportunities and build your future.</p>
-                    <a href="jobs.html">Explore</a>
-                </div>
-
-                <div class="card">
-                    <h3>Women Support</h3>
-                    <p>Support opportunities for women and their development.</p>
-                    <a href="women.html">Explore</a>
-                </div>
-
-                <div class="card">
-                    <h3>Children Support</h3>
-                    <p>Help children access care, support, and education.</p>
-                    <a href="children.html">Explore</a>
-                </div>
-
-                <div class="card">
-                    <h3>Humanitarian Help</h3>
-                    <p>Discover ways to support people in need.</p>
-                    <a href="help.html">Explore</a>
-                </div>
-
-                <div class="card">
-                    <h3>Volunteer</h3>
-                    <p>Join our community and make a positive difference.</p>
-                    <a href="volunteer.html">Join Us</a>
-                </div>
-
-                <div class="card">
-                    <h3>Contact Us</h3>
-                    <p>Contact the ROSHAN team for information and support.</p>
-                    <a href="contact.html">Contact</a>
-                </div>
-
-            </div>
-
-        </section>
-
-    </div>
-
-    <section class="content" id="about">
-
-        <h2>Our Goal</h2>
-
-        <p>
-            ROSHAN aims to bring light, hope, and opportunities
-            to every human being through education, employment,
-            and humanitarian assistance.
-        </p>
-
-        <p style="margin-top:20px;">
-            Together, we can build a better world.
-        </p>
-
-        <a href="about.html" style="
-            display:inline-block;
-            margin-top:25px;
-            padding:14px 28px;
-            background:#087d5b;
-            color:white;
-            text-decoration:none;
-            border-radius:10px;">
-            About ROSHAN
-        </a>
-
-    </section>
-
-</main>
-
-<footer>
-    <h2>ROSHAN </h2>
-    <p>Light for Every Human Being</p>
-    <p>© 2026 ROSHAN. All Rights Reserved.</p>
-</footer>
-
-<!-- FIREBASE LOGIN CHECK -->
+<div class="main" id="loading">
+    Loading ROSHAN...
+</div>
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
     getAuth,
@@ -363,21 +168,21 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const services = document.getElementById("membersServices");
+const welcomePage = document.getElementById("welcomePage");
+const loading = document.getElementById("loading");
 
 onAuthStateChanged(auth, (user) => {
 
     if (user) {
-        services.style.display = "block";
+        window.location.replace("profile.html");
     } else {
-        services.style.display = "none";
+        loading.style.display = "none";
+        welcomePage.style.display = "flex";
     }
 
 });
 
 </script>
-
-<!-- PWA SERVICE WORKER -->
 
 <script>
 if ("serviceWorker" in navigator) {
