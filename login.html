@@ -49,7 +49,7 @@ button {
   margin-top: 15px;
 }
 
-button:disabled { opacity: 0.6; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .forgot {
   display: block;
@@ -78,7 +78,6 @@ a {
 
   <h1>ROSHAN ❤️</h1>
   <h2>Login to Your Account</h2>
-
   <p>Brightening Lives, Creating Opportunities</p>
 
   <form id="loginForm">
@@ -87,6 +86,7 @@ a {
       type="email"
       id="email"
       placeholder="Enter Your Email"
+      autocomplete="email"
       required
     >
 
@@ -94,12 +94,11 @@ a {
       type="password"
       id="password"
       placeholder="Enter Your Password"
+      autocomplete="current-password"
       required
     >
 
-    <button type="submit" id="loginBtn">
-      Login
-    </button>
+    <button type="submit" id="loginBtn">Login</button>
 
   </form>
 
@@ -107,16 +106,14 @@ a {
     Forgot Password?
   </button>
 
-  <p id="loginMessage"></p>
+  <p id="loginMessage" role="status"></p>
 
   <p>
     Don't have an account?
     <a href="register.html">Create Account</a>
   </p>
 
-  <p>
-    <a href="index.html">Home Page</a>
-  </p>
+  <p><a href="index.html">Home Page</a></p>
 
 </div>
 
@@ -148,12 +145,13 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const loginBtn = document.getElementById("loginBtn");
 const forgotBtn = document.getElementById("forgotBtn");
+const emailInput = document.getElementById("email");
 
 loginForm.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
+  const email = emailInput.value.trim();
   const password = document.getElementById("password").value;
 
   loginBtn.disabled = true;
@@ -164,7 +162,7 @@ loginForm.addEventListener("submit", async (event) => {
     await signInWithEmailAndPassword(auth, email, password);
 
     loginMessage.textContent =
-      "Login successful! Redirecting to Dashboard...";
+      "Login successful! Redirecting...";
 
     window.location.href = "dashboard.html";
 
@@ -181,29 +179,30 @@ loginForm.addEventListener("submit", async (event) => {
 
 forgotBtn.addEventListener("click", async () => {
 
-  const email = document.getElementById("email").value.trim();
+  const email = emailInput.value.trim();
 
   if (!email) {
     loginMessage.textContent =
-      "Please enter your email address first.";
+      "Please enter your registered email address first.";
+    emailInput.focus();
     return;
   }
 
   forgotBtn.disabled = true;
   loginMessage.textContent =
-    "Sending Password Reset Email...";
+    "Sending password reset email...";
 
   try {
 
     await sendPasswordResetEmail(auth, email);
 
     loginMessage.textContent =
-      "Password reset link sent! Please check your email inbox.";
+      "Password reset email sent! Please check your inbox and Spam folder.";
 
   } catch (error) {
 
     loginMessage.textContent =
-      "Error: " + error.code;
+      "Password Reset Error: " + error.code;
 
   } finally {
 
