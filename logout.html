@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,8 +34,8 @@
 
 <div class="box">
   <h2>ROSHAN</h2>
-  <h3>اکاؤنٹ سے باہر نکلیں</h3>
-  <p>کیا آپ واقعی Logout کرنا چاہتے ہیں؟</p>
+  <h3>Log Out of Your Account</h3>
+  <p>Are you sure you want to log out?</p>
   <button id="logoutBtn">Logout</button>
   <p id="message"></p>
 </div>
@@ -65,12 +65,12 @@
 
     try {
       await signOut(auth);
-      message.textContent = "آپ کامیابی سے Logout ہوگئے ہیں۔";
+      message.textContent = "You have successfully logged out.";
       setTimeout(() => {
         window.location.href = "login.html";
       }, 2000);
     } catch (error) {
-      message.textContent = "خرابی: " + error.message;
+      message.textContent = "Error: " + error.message;
     }
   });
 </script>

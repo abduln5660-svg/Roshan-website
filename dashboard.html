@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,13 +52,13 @@
 
 <div class="dashboard">
   <h1>ROSHAN</h1>
-  <h2>خوش آمدید!</h2>
+  <h2>Welcome!</h2>
 
-  <p>روشنی ہر انسان کے لیے</p>
+  <p>Light for Every Human Being</p>
 
   <div class="info">
-    <h3>آپ کا اکاؤنٹ</h3>
-    <p id="userName">لوڈ ہو رہا ہے...</p>
+    <h3>Your Account</h3>
+    <p id="userName">Loading...</p>
     <p id="userEmail"></p>
   </div>
 <button onclick="location.href='profile.html'">
@@ -95,7 +95,7 @@
   onAuthStateChanged(auth, (user) => {
     if (user) {
       document.getElementById("userName").textContent =
-        "نام: " + (user.displayName || "صارف");
+        "Name: " + (user.displayName || "User");
 
       document.getElementById("userEmail").textContent =
         "Email: " + user.email;
@@ -110,7 +110,7 @@
       window.location.href = "login.html";
     } catch (error) {
       document.getElementById("message").textContent =
-        "خرابی: " + error.message;
+        "Error: " + error.message;
     }
   });
 </script>
