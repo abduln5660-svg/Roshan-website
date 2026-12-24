@@ -1,13 +1,12 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ROSHAN Children Support | A Brighter Future for Every Child</title>
-<meta name="description" content="Discover children's education, child safety awareness, creative learning and support opportunities through ROSHAN.">
-<meta name="keywords" content="ROSHAN Children Support, Child Education, Child Welfare, Children Care">
+<title>ROSHAN | Children's Education & Support</title>
+<meta name="description" content="Explore children's education, safety, creative learning and community support with ROSHAN.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://abduln5660-svg.github.io/Roshan-website/children.html">
 <meta name="theme-color" content="#087b55">
@@ -17,46 +16,111 @@
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f0f8f3;
- color:#183b2d;
+ background:#f4f8f5;
+ color:#203b30;
 }
 header{
- background:#087b55;
- color:white;
+ background:white;
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 12px #0000000c;
+}
+.logo{font-size:25px;font-weight:bold;color:#087b55}
+nav a{
+ color:#087b55;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hero{
+ margin:25px auto;
+ max-width:1100px;
+ padding:55px 25px;
+ border-radius:22px;
  text-align:center;
- padding:25px 15px;
+ color:white;
+ background:linear-gradient(135deg,#087b55,#16a879);
+}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero p{
+ max-width:650px;
+ margin:auto;
+ line-height:1.8;
+ font-size:17px;
 }
 .container{
- max-width:900px;
- margin:30px auto;
- padding:20px;
+ max-width:1100px;
+ margin:35px auto;
+ padding:15px;
+}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{color:#087b55;font-size:28px}
+.section-title p{color:#66766d}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
 }
 .card{
- display:block;
  background:white;
- padding:25px;
- margin:18px 0;
- border-radius:14px;
- box-shadow:0 3px 12px #00000010;
+ padding:28px 22px;
+ border-radius:18px;
  text-decoration:none;
- color:#183b2d;
- transition:.2s;
+ color:#203b30;
+ box-shadow:0 5px 20px #0000000c;
+ border:1px solid #e5eee8;
+ transition:.25s;
 }
 .card:hover{
- transform:translateY(-3px);
- box-shadow:0 6px 18px #00000020;
+ transform:translateY(-6px);
+ box-shadow:0 12px 25px #087b5520;
+ border-color:#9ad7bd;
 }
-h2{color:#087b55}
-p{line-height:1.8}
-.card p{color:#183b2d}
+.icon{
+ width:55px;
+ height:55px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ background:#e5f7ed;
+ font-size:27px;
+ margin-bottom:18px;
+}
+.card h3{color:#087b55;font-size:20px}
+.card p{line-height:1.7;color:#68786e;min-height:75px}
+.card span{color:#087b55;font-weight:bold}
+.join{
+ margin:45px 0;
+ background:#e4f5eb;
+ border-radius:20px;
+ padding:35px 20px;
+ text-align:center;
+}
+.join h2{color:#087b55}
+.join p{line-height:1.8}
 .button{
  display:inline-block;
+ padding:13px 24px;
  background:#087b55;
  color:white;
- padding:13px 22px;
- border-radius:8px;
  text-decoration:none;
- margin-top:15px;
+ border-radius:9px;
+ font-weight:bold;
+ margin:8px;
+}
+.button:hover{background:#065d40}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#718078;
+ background:white;
+ margin-top:35px;
+}
+@media(max-width:600px){
+ .hero{margin:15px;padding:40px 18px}
+ .hero h1{font-size:28px}
+ header{padding:16px}
 }
 </style>
 </head>
@@ -64,45 +128,69 @@ p{line-height:1.8}
 <body>
 
 <header>
-<h1>ROSHAN 👧</h1>
-<p>Light for Every Human Being</p>
+<div class="logo">ROSHAN</div>
+<nav><a href="index.html">Home</a></nav>
 </header>
+
+<section class="hero">
+<h1>A Brighter Future for Every Child 🌟</h1>
+<p>Every child deserves education, safety, love and equal opportunities. ROSHAN aims to help children learn, grow and build a brighter future.</p>
+</section>
 
 <main class="container">
 
-<h2>A Brighter Future for Children</h2>
+<section class="section-title">
+<h2>Children's Support Programs</h2>
+<p>Explore opportunities and resources for every child's future.</p>
+</section>
 
-<p>Every child deserves access to education, protection, and the opportunity for a better future.</p>
+<div class="cards">
 
 <a class="card" href="education.html">
-<h2>📚 Children's Education</h2>
+<div class="icon">📚</div>
+<h3>Children's Education</h3>
 <p>Explore basic education and learning opportunities for children.</p>
-<strong>Explore Education →</strong>
+<span>Explore Education →</span>
 </a>
 
 <a class="card" href="help.html">
-<h2>🛡️ Child Safety</h2>
+<div class="icon">🛡️</div>
+<h3>Child Safety</h3>
 <p>Find guidance and information about safety and support for children.</p>
-<strong>Explore Support →</strong>
+<span>Explore Support →</span>
 </a>
 
 <a class="card" href="courses.html">
-<h2>🎨 Creative Activities</h2>
+<div class="icon">🎨</div>
+<h3>Creative Learning</h3>
 <p>Discover learning resources and opportunities to develop creative skills.</p>
-<strong>Explore Learning →</strong>
+<span>Explore Courses →</span>
 </a>
 
 <a class="card" href="volunteer.html">
-<h2>🌱 A Better Future</h2>
-<p>Join community efforts to help children grow, learn, and succeed.</p>
-<strong>Become a Volunteer →</strong>
+<div class="icon">🌱</div>
+<h3>A Better Future</h3>
+<p>Join community efforts to help children grow, learn and succeed.</p>
+<span>Become a Volunteer →</span>
 </a>
 
-<a class="button" href="index.html">Back to Home</a>
+</div>
+
+<section class="join">
+<h2>Together, We Can Make a Difference</h2>
+<p>Help create a world where every child has the opportunity to learn and succeed.</p>
+<a class="button" href="volunteer.html">Become a Volunteer</a>
+<a class="button" href="contact.html">Contact Us</a>
+</section>
 
 </main>
 
-<script type="module" src="auth-guard.js"></script>
+<footer>
+<p>© 2026 ROSHAN. Light for Every Human Being.</p>
+<p>Education • Opportunity • Humanity</p>
+</footer>
 
+<script type="module" src="auth-guard.js"></script>
 </body>
 </html>
+```
