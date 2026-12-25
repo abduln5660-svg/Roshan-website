@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,20 +59,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .publish{width:100%;background:#087b50;color:white;border-radius:9px;padding:13px;font-size:16px}
 .close-composer{float:right;background:#eee;color:#333;border-radius:50%;padding:7px 11px}
 .status{color:#087b50;font-size:13px;overflow-wrap:anywhere}
-.menu{display:none;position:absolute;right:12px;top:58px;width:220px;background:white;border-radius:15px;box-shadow:0 4px 20px #0003;overflow:hidden}
-.menu button{width:100%;background:white;color:#222;text-align:left;padding:16px;font-size:17px;border-bottom:1px solid #eee}
+.menu,.settings-menu{display:none;position:absolute;right:12px;top:58px;width:230px;background:white;border-radius:15px;box-shadow:0 4px 20px #0003;overflow:hidden;z-index:50}
+.menu button,.settings-menu button,.settings-menu a{display:block;width:100%;background:white;color:#222;text-align:left;padding:15px;font-size:16px;border-bottom:1px solid #eee;text-decoration:none}
+.quick-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;background:white;margin:10px 0;border-radius:12px}
+.quick-menu a{text-align:center;text-decoration:none;background:#e9f5ef;color:#087b50;padding:14px 5px;border-radius:10px;font-weight:bold;font-size:14px}
 footer{text-align:center;padding:20px;color:#68736d}
-@media(max-width:420px){.logo{font-size:24px}nav a{font-size:21px;padding:5px 9px}.post-actions button{font-size:12px}}
+@media(max-width:420px){.logo{font-size:24px}nav a{font-size:21px;padding:5px 9px}.post-actions button{font-size:12px}.quick-menu{gap:6px;padding:8px}.quick-menu a{font-size:12px;padding:12px 3px}}
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">ROSHAN ❤️</div>
+
   <div class="header-buttons">
     <button id="createMenuButton" aria-label="Create">＋</button>
     <button onclick="location.href='profile.html'" aria-label="Profile">👤</button>
+    <button id="settingsButton" aria-label="Settings">☰</button>
   </div>
+
   <div class="menu" id="createMenu">
     <button data-mode="Post">✍️ Post</button>
     <button data-mode="Story">⭕ Story</button>
@@ -79,17 +86,30 @@ footer{text-align:center;padding:20px;color:#68736d}
     <button data-mode="Live">📹 Live</button>
     <button data-mode="Note">💬 Note</button>
   </div>
+
+  <div class="settings-menu" id="settingsMenu">
+    <a href="home.html">🏠 Home</a>
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="about.html">ℹ️ About ROSHAN</a>
+    <a href="profile.html">👤 My Profile</a>
+    <button id="menuLogout">↪ Logout</button>
+  </div>
 </header>
 
 <nav>
   <a class="active" href="home.html">⌂</a>
   <a href="home.html#stories">◉</a>
   <a href="profile.html">♙</a>
-  <a href="dashboard.html">▦</a>
-  <a href="about.html">☰</a>
 </nav>
 
 <main class="container">
+
+<section class="quick-menu">
+  <a href="home.html">🏠 Home</a>
+  <a href="dashboard.html">▦ Dashboard</a>
+  <a href="about.html">ℹ️ About</a>
+</section>
+
 <section class="card">
   <div class="composer-top">
     <img id="myPhoto" class="avatar" alt="Your profile">
@@ -122,6 +142,7 @@ footer{text-align:center;padding:20px;color:#68736d}
   ROSHAN ❤️ Light for Every Human Being
   <p><a href="profile.html">My Profile</a> · <button id="logoutButton">Logout</button></p>
 </footer>
+
 </main>
 
 <script type="module">
@@ -181,13 +202,22 @@ function showComposer(mode="Post"){
  if(mode==="Story")el("postFile").accept="image/*,video/*";
 
  el("createMenu").style.display="none";
+ el("settingsMenu").style.display="none";
  el("composer").scrollIntoView({behavior:"smooth"});
 }
 
 el("openComposer").addEventListener("click",()=>showComposer("Post"));
 el("closeComposer").addEventListener("click",()=>{el("composer").style.display="none";});
+
 el("createMenuButton").addEventListener("click",()=>{
  const menu=el("createMenu");
+ el("settingsMenu").style.display="none";
+ menu.style.display=menu.style.display==="block"?"none":"block";
+});
+
+el("settingsButton").addEventListener("click",()=>{
+ const menu=el("settingsMenu");
+ el("createMenu").style.display="none";
  menu.style.display=menu.style.display==="block"?"none":"block";
 });
 
@@ -200,11 +230,13 @@ el("photoAction").addEventListener("click",()=>{
  el("postFile").accept="image/*";
  el("postFile").click();
 });
+
 el("videoAction").addEventListener("click",()=>{
  showComposer("Reel");
  el("postFile").accept="video/*";
  el("postFile").click();
 });
+
 el("noteAction").addEventListener("click",()=>showComposer("Note"));
 
 onAuthStateChanged(auth,async user=>{
@@ -212,6 +244,7 @@ onAuthStateChanged(auth,async user=>{
  currentUser=user;
  el("myPhoto").src=user.photoURL||"";
  el("myPhoto").onerror=()=>{el("myPhoto").style.display="none";};
+
  try{
   const snap=await getDoc(doc(db,"profiles",user.uid));
   if(snap.exists()){
@@ -219,6 +252,7 @@ onAuthStateChanged(auth,async user=>{
    if(profile.profileURL)el("myPhoto").src=profile.profileURL;
   }
  }catch(error){console.error("Profile:",error);}
+
  startPostsFeed();
 });
 
@@ -229,6 +263,7 @@ async function uploadFile(file){
  if(!isVideo&&!isImage)throw new Error("Choose an image or video.");
  const maxSize=isVideo?25*1024*1024:5*1024*1024;
  if(file.size>maxSize)throw new Error(isVideo?"Video must be under 25 MB.":"Image must be under 5 MB.");
+
  const formData=new FormData();
  formData.append("file",file);
  formData.append("upload_preset",UPLOAD_PRESET);
@@ -242,13 +277,16 @@ async function uploadFile(file){
 el("publishButton").addEventListener("click",async()=>{
  const text=el("postText").value.trim();
  const file=el("postFile").files[0];
+
  if(!text&&!file){
   el("postStatus").textContent="Please write something or select a photo/video.";
   return;
  }
+
  const button=el("publishButton");
  button.disabled=true;
  el("postStatus").textContent="Publishing...";
+
  try{
   let mediaURL="",mediaType="";
   if(file){
@@ -256,8 +294,10 @@ el("publishButton").addEventListener("click",async()=>{
    mediaURL=result.url;
    mediaType=result.type;
   }
+
   let userName=currentUser.displayName||currentUser.email||"ROSHAN Member";
   let userPhoto=currentUser.photoURL||"";
+
   try{
    const profileSnap=await getDoc(doc(db,"profiles",currentUser.uid));
    if(profileSnap.exists()){
@@ -268,6 +308,7 @@ el("publishButton").addEventListener("click",async()=>{
   }catch(error){console.log(error);}
 
   const postText=currentMode==="Live"?"📹 LIVE ANNOUNCEMENT\n"+text:text;
+
   await addDoc(collection(db,"posts"),{
    userId:currentUser.uid,
    userName,
@@ -283,16 +324,20 @@ el("publishButton").addEventListener("click",async()=>{
   el("postFile").value="";
   el("postStatus").textContent="Your "+currentMode+" was published!";
   el("composer").style.display="none";
+
  }catch(error){
   console.error(error);
   el("postStatus").textContent="Could not publish: "+error.message;
  }
+
  button.disabled=false;
 });
 
 function startPostsFeed(){
  if(stopPostsListener)stopPostsListener();
+
  const postsQuery=query(collection(db,"posts"),orderBy("createdAt","desc"));
+
  stopPostsListener=onSnapshot(postsQuery,snapshot=>{
   allPosts=snapshot.docs.map(d=>({id:d.id,data:d.data()}));
   renderStories();
@@ -306,6 +351,7 @@ function startPostsFeed(){
 function renderStories(){
  const stories=el("storiesFeed");
  stories.replaceChildren();
+
  const create=document.createElement("div");
  create.className="story create-story";
  create.innerHTML='<div class="plus">＋</div><strong>Create Story</strong>';
@@ -316,17 +362,21 @@ function renderStories(){
   const post=item.data;
   const story=document.createElement("div");
   story.className="story";
+
   const img=document.createElement("img");
   img.src=post.mediaURL;
   img.alt="Community story";
+
   const name=document.createElement("div");
   name.className="story-name";
   name.textContent=post.userName||"ROSHAN Member";
+
   story.append(img,name);
   story.addEventListener("click",()=>{
    const target=document.getElementById("post-"+item.id);
    if(target)target.scrollIntoView({behavior:"smooth"});
   });
+
   stories.append(story);
  });
 }
@@ -334,7 +384,11 @@ function renderStories(){
 function renderPosts(){
  const feed=el("postsFeed");
  feed.replaceChildren();
- if(!allPosts.length){feed.textContent="No posts yet. Be the first to share!";return;}
+
+ if(!allPosts.length){
+  feed.textContent="No posts yet. Be the first to share!";
+  return;
+ }
 
  allPosts.forEach(({id,data:post})=>{
   const card=document.createElement("article");
@@ -343,18 +397,22 @@ function renderPosts(){
 
   const head=document.createElement("div");
   head.className="post-head";
+
   const avatar=document.createElement("img");
   avatar.className="avatar";
   avatar.src=post.userPhoto||"";
   avatar.alt="Member";
   avatar.onerror=()=>{avatar.style.display="none";};
+
   const details=document.createElement("div");
   const name=document.createElement("div");
   name.className="post-name";
   name.textContent=(post.userName||"ROSHAN Member")+(post.postType&&post.postType!=="Post"?" · "+post.postType:"");
+
   const time=document.createElement("div");
   time.className="post-time";
   time.textContent=post.createdAt?.toDate?post.createdAt.toDate().toLocaleString():"Just now";
+
   details.append(name,time);
   head.append(avatar,details);
   card.append(head);
@@ -393,28 +451,35 @@ function renderPosts(){
 
   const actions=document.createElement("div");
   actions.className="post-actions";
+
   const likeButton=document.createElement("button");
   const commentButton=document.createElement("button");
   const shareButton=document.createElement("button");
   const saveButton=document.createElement("button");
+
   likeButton.textContent="👍 Like";
   commentButton.textContent="💬 Comment";
   shareButton.textContent="↗ Share";
   saveButton.textContent="🔖 Save";
+
   actions.append(likeButton,commentButton,shareButton,saveButton);
   card.append(actions);
 
   const commentsArea=document.createElement("div");
   commentsArea.className="comment-area";
   commentsArea.style.display="none";
+
   const commentList=document.createElement("div");
   const commentForm=document.createElement("div");
   commentForm.className="comment-form";
+
   const commentInput=document.createElement("input");
   commentInput.placeholder="Write a comment...";
   commentInput.maxLength=1000;
+
   const sendComment=document.createElement("button");
   sendComment.textContent="Send";
+
   commentForm.append(commentInput,sendComment);
   commentsArea.append(commentList,commentForm);
   card.append(commentsArea);
@@ -433,28 +498,37 @@ function renderPosts(){
   onSnapshot(commentsRef,snap=>{
    commentCount.textContent=snap.size+" Comments";
    commentList.replaceChildren();
+
    snap.docs.forEach(commentDoc=>{
     const comment=commentDoc.data();
     const item=document.createElement("div");
     item.className="comment-item";
+
     const author=document.createElement("div");
     author.className="comment-author";
     author.textContent=comment.userName||"ROSHAN Member";
+
     const body=document.createElement("div");
     body.className="comment-body";
     body.textContent=comment.text||"";
+
     item.append(author,body);
+
     if(comment.userId===currentUser.uid){
      const remove=document.createElement("button");
      remove.className="delete-btn";
      remove.textContent="Delete comment";
+
      remove.addEventListener("click",async()=>{
       if(!confirm("Delete your comment?"))return;
-      try{await deleteDoc(doc(db,"posts",id,"comments",commentDoc.id));}
-      catch(error){alert(error.message);}
+      try{
+       await deleteDoc(doc(db,"posts",id,"comments",commentDoc.id));
+      }catch(error){alert(error.message);}
      });
+
      item.append(remove);
     }
+
     commentList.append(item);
    });
   },error=>console.error("Comments:",error));
@@ -477,6 +551,7 @@ function renderPosts(){
   async function publishComment(){
    const value=commentInput.value.trim();
    if(!value)return;
+
    sendComment.disabled=true;
    try{
     await addDoc(commentsRef,{
@@ -491,26 +566,42 @@ function renderPosts(){
   }
 
   sendComment.addEventListener("click",publishComment);
-  commentInput.addEventListener("keydown",event=>{if(event.key==="Enter")publishComment();});
+  commentInput.addEventListener("keydown",event=>{
+   if(event.key==="Enter")publishComment();
+  });
 
   shareButton.addEventListener("click",async()=>{
    const postURL=new URL("home.html",window.location.href);
    postURL.hash="post-"+id;
+
    try{
     if(navigator.share){
-     await navigator.share({title:"ROSHAN Community Post",text:post.text||"See this post on ROSHAN",url:postURL.href});
+     await navigator.share({
+      title:"ROSHAN Community Post",
+      text:post.text||"See this post on ROSHAN",
+      url:postURL.href
+     });
     }else{
      await navigator.clipboard.writeText(postURL.href);
      alert("Post link copied.");
     }
-   }catch(error){if(error.name!=="AbortError")alert("Could not share this post.");}
+   }catch(error){
+    if(error.name!=="AbortError")alert("Could not share this post.");
+   }
   });
 
   saveButton.addEventListener("click",()=>{
    const saved=JSON.parse(localStorage.getItem("roshanSavedPosts")||"[]");
    const index=saved.indexOf(id);
-   if(index>=0){saved.splice(index,1);saveButton.textContent="🔖 Save";}
-   else{saved.push(id);saveButton.textContent="🔖 Saved";}
+
+   if(index>=0){
+    saved.splice(index,1);
+    saveButton.textContent="🔖 Save";
+   }else{
+    saved.push(id);
+    saveButton.textContent="🔖 Saved";
+   }
+
    localStorage.setItem("roshanSavedPosts",JSON.stringify(saved));
   });
 
@@ -521,13 +612,17 @@ function renderPosts(){
    const remove=document.createElement("button");
    remove.className="delete-btn";
    remove.textContent="Delete Post";
+
    remove.addEventListener("click",async()=>{
     if(!confirm("Are you sure you want to delete this post?"))return;
-    try{await deleteDoc(doc(db,"posts",id));}
-    catch(error){alert(error.message);}
+    try{
+     await deleteDoc(doc(db,"posts",id));
+    }catch(error){alert(error.message);}
    });
+
    card.append(remove);
   }
+
   feed.append(card);
  });
 
@@ -537,10 +632,19 @@ function renderPosts(){
  }
 }
 
-el("logoutButton").addEventListener("click",async()=>{
- try{await signOut(auth);window.location.replace("index.html");}
- catch(error){alert("Logout error: "+error.message);}
-});
+async function logout(){
+ try{
+  await signOut(auth);
+  window.location.replace("index.html");
+ }catch(error){
+  alert("Logout error: "+error.message);
+ }
+}
+
+el("logoutButton").addEventListener("click",logout);
+el("menuLogout").addEventListener("click",logout);
+
 </script>
 </body>
 </html>
+```
