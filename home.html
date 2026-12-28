@@ -413,9 +413,26 @@ function renderPosts(){
   time.className="post-time";
   time.textContent=post.createdAt?.toDate?post.createdAt.toDate().toLocaleString():"Just now";
 
-  details.append(name,time);
-  head.append(avatar,details);
-  card.append(head);
+  ```javascript
+// Open member profile when clicking their name or photo
+const openMemberProfile = () => {
+  if (!post.userId) return;
+
+  window.location.href =
+    "profile.html?uid=" + encodeURIComponent(post.userId);
+};
+
+avatar.style.cursor = "pointer";
+avatar.title = "Open Member Profile";
+avatar.addEventListener("click", openMemberProfile);
+
+name.style.cursor = "pointer";
+name.title = "Open Member Profile";
+name.addEventListener("click", openMemberProfile);
+
+details.append(name,time);
+head.append(avatar,details);
+card.append(head);
 
   if(post.text){
    const content=document.createElement("div");
