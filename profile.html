@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROSHAN | Profile</title>
+<title>ROSHAN | Member Profile</title>
 <meta name="theme-color" content="#087b50">
 
 <style>
@@ -31,12 +31,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .tabs button{background:transparent;color:#087b50}
 input,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd7cf;border-radius:8px;font-size:15px}
 textarea{resize:vertical}
-.status{font-size:14px;color:#087b50}
+.status{font-size:14px;color:#087b50;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .post{border-top:1px solid #e5e9e6;padding:16px 0}
 .post-head{display:flex;align-items:center;gap:10px}
 .post-avatar{width:43px;height:43px;border-radius:50%;object-fit:cover}
-.post-name{font-weight:bold;color:#087b50}
+.post-name{font-weight:bold;color:#087b50;cursor:pointer}
 .post-time{font-size:12px;color:#89948d}
 .post-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
 .post-media{width:100%;max-height:450px;object-fit:contain;border-radius:10px;background:#111;margin-top:10px}
@@ -52,6 +52,13 @@ textarea{resize:vertical}
 .post-stats{font-size:13px;color:#78877e;margin:10px 0}
 footer{text-align:center;padding:20px}
 footer a{color:#087b50;text-decoration:none;margin:8px}
+@media(max-width:500px){
+.container{padding:7px}
+.card{padding:13px}
+.cover{height:190px}
+.stats{gap:12px;font-size:14px}
+.actions button{padding:10px 12px}
+}
 </style>
 </head>
 
@@ -64,15 +71,16 @@ footer a{color:#087b50;text-decoration:none;margin:8px}
 
 <div class="container">
 
-<!-- PROFILE -->
+<!-- MEMBER PROFILE -->
 <div class="card">
 <div class="cover" id="coverPhoto"></div>
 
 <div class="profile-area">
+
 <img id="profilePhoto" class="avatar"
 src="https://placehold.co/140x140?text=Profile" alt="Profile">
 
-<h2 id="displayName">Loading...</h2>
+<h2 id="displayName">Loading Profile...</h2>
 <p id="userEmail"></p>
 <p id="bioText">Welcome to ROSHAN Community</p>
 
@@ -82,13 +90,15 @@ src="https://placehold.co/140x140?text=Profile" alt="Profile">
 <span><strong id="friendsCount">0</strong> Friends</span>
 </div>
 
-<div class="actions" id="ownerActions">
+<!-- ONLY PROFILE OWNER -->
+<div class="actions hidden" id="ownerActions">
 <button onclick="document.getElementById('profileInput').click()">Change Profile Photo</button>
 <button class="secondary" onclick="document.getElementById('coverInput').click()">Change Cover Photo</button>
 <button onclick="toggleEdit()">Edit Profile</button>
 <button class="secondary" onclick="toggleSettings()">Settings ⚙️</button>
 </div>
 
+<!-- OTHER MEMBERS -->
 <div class="actions hidden" id="visitorActions">
 <button id="followButton">Follow</button>
 <button id="friendButton" class="secondary">Add Friend</button>
@@ -103,38 +113,41 @@ src="https://placehold.co/140x140?text=Profile" alt="Profile">
 <button onclick="showPosts()">Photos</button>
 <button onclick="showPosts()">Reels</button>
 </div>
+
 </div>
 </div>
 
-<!-- EDIT PROFILE -->
+<!-- EDIT PROFILE: OWNER ONLY -->
 <div class="card hidden" id="editPanel">
 <h3>Edit Profile</h3>
 <label>Full Name</label>
 <input id="nameInput" placeholder="Your name">
+
 <label>About Me</label>
 <textarea id="bioInput" rows="3" placeholder="Write something about yourself"></textarea>
+
 <button id="saveButton">Save Changes</button>
 <button class="secondary" onclick="toggleEdit()">Cancel</button>
 <p class="status" id="saveStatus"></p>
 </div>
 
-<!-- SETTINGS -->
+<!-- SETTINGS: OWNER ONLY -->
 <div class="card hidden" id="settingsPanel">
 <h3>Profile Settings ⚙️</h3>
 <p>Manage your ROSHAN account.</p>
 <button class="secondary" onclick="toggleEdit()">Edit Personal Information</button>
-<button class="secondary" onclick="window.location.href='reset-password.html'">Password Help</button>
+<button class="secondary" onclick="location.href='reset-password.html'">Password Help</button>
 <button class="danger" id="logoutButton">Log Out</button>
 </div>
 
-<!-- FRIEND REQUESTS -->
+<!-- FRIEND REQUESTS: OWNER ONLY -->
 <div class="card hidden" id="requestsPanel">
 <h3>Friend Requests</h3>
-<div id="requestsList">Loading requests...</div>
+<div id="requestsList"></div>
 </div>
 
-<!-- CREATE POST -->
-<div class="card" id="createPost">
+<!-- CREATE POST: OWNER ONLY -->
+<div class="card hidden" id="createPost">
 <h3>Create a Post</h3>
 <textarea id="postText" rows="3" placeholder="What's on your mind?"></textarea>
 <label>Choose Photo or Video (Optional)</label>
@@ -143,7 +156,7 @@ src="https://placehold.co/140x140?text=Profile" alt="Profile">
 <p class="status" id="postStatus"></p>
 </div>
 
-<!-- POSTS -->
+<!-- MEMBER POSTS -->
 <div class="card">
 <h3 id="postsHeading">Posts</h3>
 <div id="postsFeed">Loading posts...</div>
@@ -158,6 +171,7 @@ src="https://placehold.co/140x140?text=Profile" alt="Profile">
 </div>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
@@ -171,7 +185,7 @@ query,where,getDocs,onSnapshot,serverTimestamp,
 deleteDoc,updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const firebaseConfig = {
+const firebaseConfig={
 apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
 authDomain:"roshan-2a0e3.firebaseapp.com",
 projectId:"roshan-2a0e3",
@@ -195,6 +209,7 @@ let profileUserId=null;
 let isOwner=false;
 let stopPostsListener=null;
 let stopRequestsListener=null;
+let nestedListeners=[];
 
 const params=new URLSearchParams(location.search);
 const requestedUid=params.get("uid");
@@ -211,6 +226,7 @@ el("editPanel").classList.add("hidden");
 
 window.toggleEdit=toggleEdit;
 window.toggleSettings=toggleSettings;
+
 window.showPosts=()=>{
 el("postsHeading").scrollIntoView({behavior:"smooth"});
 };
@@ -239,28 +255,32 @@ const response=await fetch(
 );
 
 const data=await response.json();
+
 if(!response.ok||!data.secure_url){
 throw new Error(data.error?.message||"Upload failed.");
 }
+
 return {url:data.secure_url,type};
 }
 
+// LOAD MEMBER PROFILE
 async function loadProfile(){
+
 const snap=await getDoc(doc(db,"profiles",profileUserId));
 const data=snap.exists()?snap.data():{};
 
-const name=data.name||
+let name=data.name||data.displayName||data.fullName||
 (isOwner?(currentUser.displayName||"ROSHAN Member"):"ROSHAN Member");
+
+let photo=data.profileURL||data.photoURL||
+(isOwner?currentUser.photoURL:"");
 
 el("displayName").textContent=name;
 el("bioText").textContent=data.bio||"Welcome to ROSHAN Community";
+el("userEmail").textContent=isOwner?(currentUser.email||""):"";
 
-if(isOwner)el("userEmail").textContent=currentUser.email||"";
-else el("userEmail").textContent="";
-
-el("profilePhoto").src=data.profileURL||
-(isOwner&&currentUser.photoURL?currentUser.photoURL:
-"https://placehold.co/140x140?text=Profile");
+el("profilePhoto").src=photo||
+"https://placehold.co/140x140?text=Profile";
 
 if(data.coverURL){
 el("coverPhoto").style.backgroundImage=`url("${data.coverURL}")`;
@@ -271,41 +291,99 @@ el("nameInput").value=name;
 el("bioInput").value=data.bio||"";
 }
 
+if(!isOwner){
+await loadNameAndPhotoFromPosts();
+}
+
 await loadCounts();
 }
 
-async function loadCounts(){
-const follows=await getDocs(query(
-collection(db,"follows"),
-where("followingId","==",profileUserId)
+// Use latest post details as fallback for members without a profile document
+async function loadNameAndPhotoFromPosts(){
+try{
+const snap=await getDocs(query(
+collection(db,"posts"),
+where("userId","==",profileUserId)
 ));
-el("followersCount").textContent=follows.size;
 
-const following=await getDocs(query(
-collection(db,"follows"),
-where("followerId","==",profileUserId)
-));
-el("followingCount").textContent=following.size;
+if(!snap.empty){
+const latest=snap.docs.sort((a,b)=>{
+const at=a.data().createdAt?.toMillis?.()||0;
+const bt=b.data().createdAt?.toMillis?.()||0;
+return bt-at;
+})[0].data();
 
-const friends=await getDocs(query(
-collection(db,"friendships"),
-where("userIds","array-contains",profileUserId)
-));
-el("friendsCount").textContent=friends.size;
+if(el("displayName").textContent==="ROSHAN Member"&&latest.userName){
+el("displayName").textContent=latest.userName;
 }
 
+if(latest.userPhoto&&
+el("profilePhoto").src.includes("placehold.co")){
+el("profilePhoto").src=latest.userPhoto;
+}
+}
+}catch(error){
+console.warn("Could not get member post details:",error);
+}
+}
+
+// COUNTS: errors in one count should not hide the whole profile
+async function loadCounts(){
+
+const tasks=[
+{
+id:"followersCount",
+run:()=>getDocs(query(
+collection(db,"follows"),
+where("followingId","==",profileUserId)
+))
+},
+{
+id:"followingCount",
+run:()=>getDocs(query(
+collection(db,"follows"),
+where("followerId","==",profileUserId)
+))
+},
+{
+id:"friendsCount",
+run:()=>getDocs(query(
+collection(db,"friendships"),
+where("userIds","array-contains",profileUserId)
+))
+}
+];
+
+for(const task of tasks){
+try{
+const result=await task.run();
+el(task.id).textContent=result.size;
+}catch(error){
+console.error(task.id,error);
+el(task.id).textContent="—";
+}
+}
+}
+
+// FOLLOW AND FRIEND BUTTONS
 async function setupVisitorButtons(){
+
 const followId=currentUser.uid+"_"+profileUserId;
 const followRef=doc(db,"follows",followId);
+
+try{
 const existingFollow=await getDoc(followRef);
 
-el("followButton").textContent=existingFollow.exists()?"Following":"Follow";
+el("followButton").textContent=
+existingFollow.exists()?"Following":"Follow";
 
 el("followButton").onclick=async()=>{
 const button=el("followButton");
 button.disabled=true;
+
 try{
 const snap=await getDoc(followRef);
+
 if(snap.exists()){
 await deleteDoc(followRef);
 button.textContent="Follow";
@@ -317,40 +395,54 @@ createdAt:serverTimestamp()
 });
 button.textContent="Following";
 }
+
 await loadCounts();
-}catch(error){alert("Follow error: "+error.message);}
+
+}catch(error){
+alert("Follow error: "+error.message);
+}
+
 button.disabled=false;
 };
 
+}catch(error){
+console.error("Follow status:",error);
+el("followButton").textContent="Follow";
+}
+
 const requestId=currentUser.uid+"_"+profileUserId;
 const requestRef=doc(db,"friendRequests",requestId);
+
+try{
 const requestSnap=await getDoc(requestRef);
 
 if(requestSnap.exists()){
 el("friendButton").textContent=
-requestSnap.data().status==="accepted"?"Friends":
-"Request Sent";
+requestSnap.data().status==="accepted"?"Friends":"Request Sent";
 }else{
+
 const incomingId=profileUserId+"_"+currentUser.uid;
 const incoming=await getDoc(doc(db,"friendRequests",incomingId));
-el("friendButton").textContent=
-incoming.exists()&&incoming.data().status==="pending"
-?"Respond to Request":"Add Friend";
 
 if(incoming.exists()&&incoming.data().status==="pending"){
+el("friendButton").textContent="Accept Request";
 el("friendButton").onclick=()=>acceptRequest(incomingId);
 return;
 }
+
+el("friendButton").textContent="Add Friend";
 }
 
 el("friendButton").onclick=async()=>{
 const button=el("friendButton");
 button.disabled=true;
+
 try{
 const snap=await getDoc(requestRef);
+
 if(snap.exists()){
 if(snap.data().status==="accepted"){
-alert("You are already friends.");
+button.textContent="Friends";
 }else{
 await deleteDoc(requestRef);
 button.textContent="Add Friend";
@@ -359,23 +451,42 @@ button.textContent="Add Friend";
 await setDoc(requestRef,{
 senderId:currentUser.uid,
 receiverId:profileUserId,
+senderName:currentUser.displayName||"ROSHAN Member",
 status:"pending",
 createdAt:serverTimestamp()
 });
 button.textContent="Request Sent";
 }
-}catch(error){alert("Friend request error: "+error.message);}
-button.disabled=false;
-};
+
+}catch(error){
+alert("Friend request error: "+error.message);
 }
 
+button.disabled=false;
+};
+
+}catch(error){
+console.error("Friend request status:",error);
+el("friendButton").textContent="Add Friend";
+}
+}
+
+// ACCEPT FRIEND REQUEST
 async function acceptRequest(requestId){
+
 try{
 const ref=doc(db,"friendRequests",requestId);
 const snap=await getDoc(ref);
+
 if(!snap.exists())return;
 
 const data=snap.data();
+
+if(data.receiverId!==currentUser.uid){
+alert("This request is not for your account.");
+return;
+}
+
 await updateDoc(ref,{status:"accepted"});
 
 const ids=[data.senderId,data.receiverId].sort();
@@ -387,12 +498,18 @@ createdAt:serverTimestamp()
 });
 
 alert("Friend request accepted!");
+
 await loadCounts();
 location.reload();
-}catch(error){alert("Could not accept request: "+error.message);}
+
+}catch(error){
+alert("Could not accept request: "+error.message);
+}
 }
 
+// SHOW INCOMING FRIEND REQUESTS
 function listenForRequests(){
+
 if(stopRequestsListener)stopRequestsListener();
 
 const requestsQuery=query(
@@ -402,19 +519,22 @@ where("status","==","pending")
 );
 
 stopRequestsListener=onSnapshot(requestsQuery,snapshot=>{
+
 const panel=el("requestsPanel");
 const list=el("requestsList");
+
 panel.classList.toggle("hidden",snapshot.empty);
 list.replaceChildren();
 
 snapshot.forEach(requestDoc=>{
+
 const data=requestDoc.data();
 const item=document.createElement("div");
 item.className="post";
 
 const label=document.createElement("p");
-label.textContent="Friend request from "+(data.senderName||"ROSHAN Member");
-item.append(label);
+label.textContent="Friend request from "+
+(data.senderName||"ROSHAN Member");
 
 const accept=document.createElement("button");
 accept.textContent="Accept";
@@ -423,17 +543,29 @@ accept.onclick=()=>acceptRequest(requestDoc.id);
 const decline=document.createElement("button");
 decline.textContent="Delete";
 decline.className="danger";
+
 decline.onclick=async()=>{
+try{
 await deleteDoc(doc(db,"friendRequests",requestDoc.id));
+}catch(error){
+alert(error.message);
+}
 };
 
-item.append(accept,decline);
+item.append(label,accept,decline);
 list.append(item);
+
 });
-},error=>console.error("Requests:",error));
+
+},error=>{
+console.error("Friend requests:",error);
+el("requestsList").textContent="Could not load requests.";
+});
 }
 
+// SAVE PROFILE
 async function saveProfile(){
+
 const name=el("nameInput").value.trim();
 const bio=el("bioInput").value.trim();
 
@@ -446,54 +578,89 @@ el("saveButton").disabled=true;
 el("saveStatus").textContent="Saving...";
 
 try{
+
 await updateProfile(currentUser,{displayName:name});
+
 await setDoc(doc(db,"profiles",currentUser.uid),{
-name,bio
+name:name,
+bio:bio
 },{merge:true});
 
 el("displayName").textContent=name;
 el("bioText").textContent=bio||"Welcome to ROSHAN Community";
 el("saveStatus").textContent="Profile saved successfully!";
+
 }catch(error){
 el("saveStatus").textContent=error.message;
 }
+
 el("saveButton").disabled=false;
 }
 
 el("saveButton").addEventListener("click",saveProfile);
 
+// PROFILE PHOTO UPLOAD
 el("profileInput").addEventListener("change",async event=>{
+
 const file=event.target.files[0];
 if(!file)return;
+
 el("uploadStatus").textContent="Uploading profile photo...";
+
 try{
+
 const result=await uploadFile(file);
+
 await updateProfile(currentUser,{photoURL:result.url});
+
 await setDoc(doc(db,"profiles",currentUser.uid),{
 profileURL:result.url
 },{merge:true});
+
 el("profilePhoto").src=result.url;
 el("uploadStatus").textContent="Profile photo updated!";
-}catch(error){el("uploadStatus").textContent=error.message;}
+
+}catch(error){
+el("uploadStatus").textContent=error.message;
+}
+
 event.target.value="";
 });
 
+// COVER PHOTO UPLOAD
 el("coverInput").addEventListener("change",async event=>{
+
 const file=event.target.files[0];
 if(!file)return;
+
 el("uploadStatus").textContent="Uploading cover photo...";
+
 try{
+
 const result=await uploadFile(file);
+
 await setDoc(doc(db,"profiles",currentUser.uid),{
 coverURL:result.url
 },{merge:true});
+
 el("coverPhoto").style.backgroundImage=`url("${result.url}")`;
 el("uploadStatus").textContent="Cover photo updated!";
-}catch(error){el("uploadStatus").textContent=error.message;}
+
+}catch(error){
+el("uploadStatus").textContent=error.message;
+}
+
 event.target.value="";
 });
 
+// CREATE POST: OWNER ONLY
 el("publishButton").addEventListener("click",async()=>{
+
+if(!isOwner){
+alert("You can only publish on your own profile.");
+return;
+}
+
 const text=el("postText").value.trim();
 const file=el("postFile").files[0];
 
@@ -506,17 +673,23 @@ el("publishButton").disabled=true;
 el("postStatus").textContent="Publishing...";
 
 try{
-let mediaURL="",mediaType="";
+
+let mediaURL="";
+let mediaType="";
+
 if(file){
 const result=await uploadFile(file);
 mediaURL=result.url;
 mediaType=result.type;
 }
 
+const profileSnap=await getDoc(doc(db,"profiles",currentUser.uid));
+const profileData=profileSnap.exists()?profileSnap.data():{};
+
 await addDoc(collection(db,"posts"),{
 userId:currentUser.uid,
-userName:currentUser.displayName||currentUser.email||"ROSHAN Member",
-userPhoto:currentUser.photoURL||"",
+userName:profileData.name||currentUser.displayName||"ROSHAN Member",
+userPhoto:profileData.profileURL||currentUser.photoURL||"",
 text,
 mediaURL,
 mediaType,
@@ -526,11 +699,17 @@ createdAt:serverTimestamp()
 el("postText").value="";
 el("postFile").value="";
 el("postStatus").textContent="Post published!";
-}catch(error){el("postStatus").textContent=error.message;}
+
+}catch(error){
+el("postStatus").textContent=error.message;
+}
+
 el("publishButton").disabled=false;
 });
 
+// LOAD PROFILE POSTS
 function startPostsFeed(){
+
 if(stopPostsListener)stopPostsListener();
 
 const postsQuery=query(
@@ -539,8 +718,12 @@ where("userId","==",profileUserId)
 );
 
 stopPostsListener=onSnapshot(postsQuery,snapshot=>{
+
 const feed=el("postsFeed");
 feed.replaceChildren();
+
+nestedListeners.forEach(stop=>stop());
+nestedListeners=[];
 
 if(snapshot.empty){
 feed.textContent="No posts yet.";
@@ -554,6 +737,7 @@ return bt-at;
 });
 
 docs.forEach(postDoc=>{
+
 const post=postDoc.data();
 const card=document.createElement("div");
 card.className="post";
@@ -564,10 +748,18 @@ head.className="post-head";
 const avatar=document.createElement("img");
 avatar.className="post-avatar";
 avatar.src=post.userPhoto||"https://placehold.co/60x60?text=User";
+avatar.style.cursor="pointer";
 
 const name=document.createElement("span");
 name.className="post-name";
 name.textContent=post.userName||"ROSHAN Member";
+
+const openProfile=()=>{
+location.href="profile.html?uid="+encodeURIComponent(post.userId);
+};
+
+avatar.addEventListener("click",openProfile);
+name.addEventListener("click",openProfile);
 
 head.append(avatar,name);
 card.append(head);
@@ -580,6 +772,7 @@ card.append(content);
 }
 
 if(post.mediaURL){
+
 if(post.mediaType==="video"){
 const video=document.createElement("video");
 video.className="post-media";
@@ -597,9 +790,16 @@ card.append(image);
 
 const stats=document.createElement("div");
 stats.className="post-stats";
+
 const likesText=document.createElement("span");
 const commentsText=document.createElement("span");
-stats.append(likesText,document.createTextNode(" · "),commentsText);
+
+stats.append(
+likesText,
+document.createTextNode(" · "),
+commentsText
+);
+
 card.append(stats);
 
 const actions=document.createElement("div");
@@ -618,12 +818,15 @@ card.append(actions);
 
 const commentsArea=document.createElement("div");
 commentsArea.className="comment-area hidden";
+
 const commentList=document.createElement("div");
+
 const commentForm=document.createElement("div");
 commentForm.className="comment-form";
 
 const commentInput=document.createElement("input");
 commentInput.placeholder="Write a comment...";
+
 const send=document.createElement("button");
 send.textContent="Send";
 
@@ -635,18 +838,24 @@ const likesRef=collection(db,"posts",postDoc.id,"likes");
 const commentsRef=collection(db,"posts",postDoc.id,"comments");
 const myLike=doc(db,"posts",postDoc.id,"likes",currentUser.uid);
 
-onSnapshot(likesRef,snap=>{
+const stopLike=onSnapshot(likesRef,snap=>{
 likesText.textContent=snap.size+" Likes";
+
 const liked=snap.docs.some(d=>d.id===currentUser.uid);
+
 like.textContent=liked?"👍 Liked":"👍 Like";
 like.classList.toggle("active",liked);
 });
 
-onSnapshot(commentsRef,snap=>{
+nestedListeners.push(stopLike);
+
+const stopComments=onSnapshot(commentsRef,snap=>{
+
 commentsText.textContent=snap.size+" Comments";
 commentList.replaceChildren();
 
 snap.forEach(c=>{
+
 const data=c.data();
 const item=document.createElement("div");
 item.className="comment-item";
@@ -661,28 +870,48 @@ body.textContent=data.text||"";
 item.append(author,body);
 
 if(data.userId===currentUser.uid){
+
 const remove=document.createElement("button");
 remove.className="danger";
 remove.textContent="Delete";
+
 remove.onclick=async()=>{
+try{
 await deleteDoc(doc(db,"posts",postDoc.id,"comments",c.id));
+}catch(error){
+alert(error.message);
+}
 };
+
 item.append(remove);
 }
+
 commentList.append(item);
+
 });
+
 });
+
+nestedListeners.push(stopComments);
 
 like.onclick=async()=>{
 like.disabled=true;
+
 try{
 const existing=await getDoc(myLike);
-if(existing.exists())await deleteDoc(myLike);
-else await setDoc(myLike,{
+
+if(existing.exists()){
+await deleteDoc(myLike);
+}else{
+await setDoc(myLike,{
 userId:currentUser.uid,
 createdAt:serverTimestamp()
 });
-}catch(error){alert(error.message);}
+}
+}catch(error){
+alert(error.message);
+}
+
 like.disabled=false;
 };
 
@@ -691,69 +920,102 @@ commentsArea.classList.toggle("hidden");
 };
 
 async function sendComment(){
+
 const value=commentInput.value.trim();
 if(!value)return;
+
 send.disabled=true;
+
 try{
+
 await addDoc(commentsRef,{
 userId:currentUser.uid,
-userName:currentUser.displayName||currentUser.email,
+userName:currentUser.displayName||currentUser.email||"ROSHAN Member",
 text:value,
 createdAt:serverTimestamp()
 });
+
 commentInput.value="";
-}catch(error){alert(error.message);}
+
+}catch(error){
+alert(error.message);
+}
+
 send.disabled=false;
 }
 
 send.onclick=sendComment;
-commentInput.addEventListener("keydown",e=>{
-if(e.key==="Enter")sendComment();
+
+commentInput.addEventListener("keydown",event=>{
+if(event.key==="Enter")sendComment();
 });
 
 share.onclick=async()=>{
+
 const url=new URL("home.html",location.href);
 url.hash="post-"+postDoc.id;
+
 try{
+
 if(navigator.share){
-await navigator.share({title:"ROSHAN Post",url:url.href});
+await navigator.share({
+title:"ROSHAN Post",
+url:url.href
+});
 }else{
 await navigator.clipboard.writeText(url.href);
 alert("Post link copied!");
 }
+
 }catch(error){
-if(error.name!=="AbortError")alert("Could not share post.");
+if(error.name!=="AbortError"){
+alert("Could not share post.");
+}
 }
 };
 
 if(post.userId===currentUser.uid){
+
 const remove=document.createElement("button");
 remove.className="danger";
 remove.textContent="Delete Post";
+
 remove.onclick=async()=>{
 if(confirm("Delete this post?")){
+try{
 await deleteDoc(doc(db,"posts",postDoc.id));
+}catch(error){
+alert(error.message);
+}
 }
 };
+
 card.append(remove);
 }
 
 feed.append(card);
+
 });
 
 },error=>{
 el("postsFeed").textContent="Could not load posts: "+error.message;
+console.error("Posts feed:",error);
 });
 }
 
+// LOGOUT
 el("logoutButton").addEventListener("click",async()=>{
 try{
 await signOut(auth);
 location.replace("index.html");
-}catch(error){alert(error.message);}
+}catch(error){
+alert(error.message);
+}
 });
 
+// START APPLICATION
 onAuthStateChanged(auth,async user=>{
+
 if(!user){
 location.replace("login.html");
 return;
@@ -761,30 +1023,38 @@ return;
 
 currentUser=user;
 profileUserId=requestedUid||user.uid;
-isOwner=profileUserId===user.uid;
+isOwner=profileUserId===currentUser.uid;
+
+// Show correct controls immediately
+el("ownerActions").classList.toggle("hidden",!isOwner);
+el("visitorActions").classList.toggle("hidden",isOwner);
+el("createPost").classList.toggle("hidden",!isOwner);
+el("requestsPanel").classList.add("hidden");
 
 try{
+
 await loadProfile();
 
 if(isOwner){
-el("ownerActions").classList.remove("hidden");
-el("visitorActions").classList.add("hidden");
-el("createPost").classList.remove("hidden");
 listenForRequests();
 }else{
-el("ownerActions").classList.add("hidden");
-el("visitorActions").classList.remove("hidden");
-el("createPost").classList.add("hidden");
 await setupVisitorButtons();
 }
 
 startPostsFeed();
 
 }catch(error){
-el("displayName").textContent="Could not load profile";
-console.error(error);
+
+console.error("Profile loading error:",error);
+
+el("displayName").textContent="Profile loading problem";
+el("bioText").textContent=error.message;
+el("postsFeed").textContent="Please refresh the page and try again.";
+
 }
+
 });
+
 </script>
 </body>
 </html>
