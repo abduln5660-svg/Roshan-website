@@ -6,24 +6,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ROSHAN | Notifications</title>
 <meta name="theme-color" content="#087b50">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#222}
-header{background:#087b50;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+
+header{
+ background:#087b50;color:white;padding:16px;
+ display:flex;justify-content:space-between;align-items:center
+}
 header h2{margin:0}
 header a{color:white;text-decoration:none;font-weight:bold}
+
 main{max-width:700px;margin:18px auto;padding:12px}
 h3{color:#087b50}
-.card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+
+.card{
+ background:white;border-radius:12px;padding:15px;
+ margin-bottom:12px;box-shadow:0 1px 4px #0001
+}
+
 .item{display:flex;align-items:center;gap:12px}
-.avatar{width:45px;height:45px;border-radius:50%;background:#d9f3e5;color:#087b50;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
-.info{flex:1}
-.info strong{display:block}
-.info small{color:#777}
-button{border:0;border-radius:8px;padding:10px 14px;background:#087b50;color:white;font-weight:bold}
+
+.avatar{
+ width:55px;height:55px;border-radius:50%;
+ background:#d9f3e5;color:#087b50;
+ display:flex;align-items:center;justify-content:center;
+ font-size:22px;flex-shrink:0;overflow:hidden
+}
+
+.avatar img{
+ width:100%;height:100%;object-fit:cover
+}
+
+.info{flex:1;min-width:0}
+
+.member-link{
+ display:inline-block;color:#222;
+ text-decoration:none;font-weight:bold;font-size:17px
+}
+
+.member-link:hover{color:#087b50;text-decoration:underline}
+
+.info small{display:block;color:#777;margin-top:5px;font-size:15px}
+
 .empty{text-align:center;color:#777;padding:25px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -33,15 +63,25 @@ button{border:0;border-radius:8px;padding:10px 14px;background:#087b50;color:whi
 
 <main>
 <h3>🔔 Notifications</h3>
-<div id="notifications"><p class="empty">Loading notifications...</p></div>
+<div id="notifications">
+<p class="empty">Loading notifications...</p>
+</div>
 </main>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
 import {
- getFirestore,collection,query,where,getDocs,doc,getDoc,orderBy
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+ getFirestore,collection,query,where,
+ getDocs,doc,getDoc
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
@@ -56,90 +96,224 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 const box=document.getElementById("notifications");
+
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
-async function getName(uid){
+
+// Get member profile information
+async function getMember(uid){
+
  try{
   const snap=await getDoc(doc(db,"profiles",uid));
+
   if(snap.exists()){
    const p=snap.data();
-   return p.name||p.displayName||"ROSHAN Member";
+
+   return {
+    name:p.name||p.displayName||"ROSHAN Member",
+    photo:p.photoURL||p.userPhoto||p.profilePhoto||p.profileURL||""
+   };
   }
- }catch(e){}
- return "ROSHAN Member";
+
+ }catch(error){
+  console.error("Profile error:",error);
+ }
+
+ return {
+  name:"ROSHAN Member",
+  photo:""
+ };
 }
 
+
+// Open another member's profile
+function profileLink(uid){
+ return "profile.html?uid="+encodeURIComponent(uid);
+}
+
+
 async function loadNotifications(user){
+
  try{
+
   const [received,sent]=await Promise.all([
-   getDocs(query(collection(db,"friendRequests"),
-    where("receiverId","==",user.uid))),
-   getDocs(query(collection(db,"friendRequests"),
-    where("senderId","==",user.uid)))
+
+   getDocs(query(
+    collection(db,"friendRequests"),
+    where("receiverId","==",user.uid)
+   )),
+
+   getDocs(query(
+    collection(db,"friendRequests"),
+    where("senderId","==",user.uid)
+   ))
+
   ]);
 
   let items=[];
 
+
+  // Requests received by current user
   for(const d of received.docs){
+
    const r=d.data();
-   const name=await getName(r.senderId);
+
+   if(!r.senderId) continue;
+
+   const member=await getMember(r.senderId);
+
    if(r.status==="accepted"){
-    items.push({icon:"✅",name,message:"Your friend request was accepted.",time:r.createdAt});
+
+    items.push({
+     uid:r.senderId,
+     name:member.name,
+     photo:member.photo,
+     icon:"✅",
+     message:"You accepted this friend request.",
+     time:r.createdAt
+    });
+
    }else if(r.status==="pending"||!r.status){
-    items.push({icon:"👥",name,message:"Sent you a friend request.",time:r.createdAt});
+
+    items.push({
+     uid:r.senderId,
+     name:member.name,
+     photo:member.photo,
+     icon:"👥",
+     message:"Sent you a friend request.",
+     time:r.createdAt
+    });
+
    }
   }
 
+
+  // Requests sent by current user
   for(const d of sent.docs){
+
    const r=d.data();
-   if(r.status==="accepted"){
-    const name=await getName(r.receiverId);
-    items.push({icon:"🎉",name,message:"Accepted your friend request.",time:r.createdAt});
+
+   if(r.status==="accepted"&&r.receiverId){
+
+    const member=await getMember(r.receiverId);
+
+    items.push({
+     uid:r.receiverId,
+     name:member.name,
+     photo:member.photo,
+     icon:"🎉",
+     message:"Accepted your friend request.",
+     time:r.createdAt
+    });
+
    }
   }
 
+
+  // Latest notifications first
   items.sort((a,b)=>{
+
    const at=a.time?.toMillis?.()||0;
    const bt=b.time?.toMillis?.()||0;
+
    return bt-at;
+
   });
 
+
   if(!items.length){
-   box.innerHTML='<div class="card empty">🔔 No notifications yet.<br><br>New friend requests and activities will appear here.</div>';
+
+   box.innerHTML=`
+    <div class="card empty">
+     🔔 No notifications yet.
+     <br><br>
+     New friend requests and activities will appear here.
+    </div>
+   `;
+
    return;
   }
 
-  box.innerHTML=items.map(n=>`
-   <div class="card">
-    <div class="item">
-     <div class="avatar">${n.icon}</div>
-     <div class="info">
-      <strong>${escapeHTML(n.name)}</strong>
-      <small>${escapeHTML(n.message)}</small>
+
+  // Display clickable member names and photos
+  box.innerHTML=items.map(n=>{
+
+   const url=profileLink(n.uid);
+
+   const avatar=n.photo
+    ? `<img src="${escapeHTML(n.photo)}" alt="Profile photo">`
+    : escapeHTML(n.icon);
+
+   return `
+    <div class="card">
+
+     <div class="item">
+
+      <a class="avatar member-link"
+         href="${escapeHTML(url)}"
+         aria-label="Open ${escapeHTML(n.name)} profile">
+         ${avatar}
+      </a>
+
+      <div class="info">
+
+       <a class="member-link"
+          href="${escapeHTML(url)}">
+          ${escapeHTML(n.name)}
+       </a>
+
+       <small>${escapeHTML(n.message)}</small>
+
+      </div>
+
      </div>
+
     </div>
-   </div>
-  `).join("");
+   `;
+
+  }).join("");
+
 
  }catch(error){
+
   console.error(error);
-  box.innerHTML='<div class="card empty">Could not load notifications. Please check Firestore rules and internet connection.</div>';
+
+  box.innerHTML=`
+   <div class="card empty">
+    Could not load notifications.
+    Please check Firestore rules and internet connection.
+   </div>
+  `;
+
  }
+
 }
 
+
 onAuthStateChanged(auth,user=>{
+
  if(!user){
   location.href="login.html";
   return;
  }
+
  loadNotifications(user);
+
 });
+
 </script>
+
 </body>
 </html>
+
