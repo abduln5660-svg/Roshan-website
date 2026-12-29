@@ -50,25 +50,12 @@ textarea{resize:vertical}
 .comment-form button{white-space:nowrap}
 .post-stats{font-size:13px;color:#78877e;margin:10px 0}
 
-.edit-photo-buttons{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin:12px 0 18px;
-}
-
-.edit-photo-buttons button{
-flex:1;
-min-width:180px;
-}
-
 @media(max-width:500px){
 .container{padding:7px}
 .card{padding:13px}
 .cover{height:190px}
 .stats{gap:12px;font-size:14px}
 .actions button{padding:10px 12px}
-.edit-photo-buttons button{min-width:100%;margin:3px 0}
 }
 
 footer{text-align:center;padding:20px}
@@ -102,10 +89,16 @@ src="https://placehold.co/140x140?text=Profile" alt="Profile">
 <span><strong id="friendsCount">0</strong> Friends</span>
 </div>
 
-<!-- OWNER BUTTONS -->
+<!-- OWNER BUTTONS: OPEN SEPARATE PAGES -->
 <div class="actions hidden" id="ownerActions">
-<button onclick="toggleEdit()">Edit Profile</button>
-<button class="secondary" onclick="toggleSettings()">Settings ⚙️</button>
+<button type="button" onclick="location.href='edit-profile.html'">
+Edit Profile
+</button>
+
+<button type="button" class="secondary"
+onclick="location.href='settings.html'">
+Settings ⚙️
+</button>
 </div>
 
 <!-- VISITOR BUTTONS -->
@@ -126,50 +119,6 @@ src="https://placehold.co/140x140?text=Profile" alt="Profile">
 </div>
 
 </div>
-</div>
-
-<!-- EDIT PROFILE -->
-<div class="card hidden" id="editPanel">
-<h3>Edit Profile</h3>
-
-<div class="edit-photo-buttons">
-
-<button type="button"
-onclick="document.getElementById('profileInput').click()">
-Change Profile Photo
-</button>
-
-<button type="button" class="secondary"
-onclick="document.getElementById('coverInput').click()">
-Change Cover Photo
-</button>
-
-</div>
-
-<label>Full Name</label>
-<input id="nameInput" placeholder="Your name">
-
-<label>About Me</label>
-<textarea id="bioInput" rows="3" placeholder="Write something about yourself"></textarea>
-
-<button id="saveButton">Save Changes</button>
-<button class="secondary" onclick="toggleEdit()">Cancel</button>
-
-<p class="status" id="saveStatus"></p>
-</div>
-
-<!-- SETTINGS -->
-<div class="card hidden" id="settingsPanel">
-<h3>Profile Settings ⚙️</h3>
-<p>Manage your ROSHAN account.</p>
-
-<button class="secondary" onclick="toggleEdit()">Edit Personal Information</button>
-
-<button class="secondary" onclick="location.href='reset-password.html'">
-Password Help
-</button>
-
-<button class="danger" id="logoutButton">Log Out</button>
 </div>
 
 <!-- FRIEND REQUESTS -->
@@ -250,19 +199,6 @@ let activeTab="Posts";
 const params=new URLSearchParams(location.search);
 const requestedUid=params.get("uid");
 
-function toggleEdit(){
-el("editPanel").classList.toggle("hidden");
-el("settingsPanel").classList.add("hidden");
-}
-
-function toggleSettings(){
-el("settingsPanel").classList.toggle("hidden");
-el("editPanel").classList.add("hidden");
-}
-
-window.toggleEdit=toggleEdit;
-window.toggleSettings=toggleSettings;
-
 window.showPosts=(tab="Posts")=>{
 activeTab=tab;
 el("postsHeading").textContent=tab;
@@ -327,11 +263,6 @@ el("profilePhoto").src=photo||"https://placehold.co/140x140?text=Profile";
 
 if(data.coverURL){
 el("coverPhoto").style.backgroundImage=`url("${data.coverURL}")`;
-}
-
-if(isOwner){
-el("nameInput").value=name;
-el("bioInput").value=data.bio||"";
 }
 
 await loadCounts();
@@ -583,100 +514,6 @@ el("requestsList").textContent="Could not load requests: "+error.message;
 });
 
 }
-
-// SAVE PROFILE
-async function saveProfile(){
-
-const name=el("nameInput").value.trim();
-const bio=el("bioInput").value.trim();
-
-if(!name){
-el("saveStatus").textContent="Please enter your name.";
-return;
-}
-
-el("saveButton").disabled=true;
-el("saveStatus").textContent="Saving...";
-
-try{
-
-await updateProfile(currentUser,{displayName:name});
-
-await setDoc(doc(db,"profiles",currentUser.uid),{
-name,bio
-},{merge:true});
-
-el("displayName").textContent=name;
-el("bioText").textContent=bio||"Welcome to ROSHAN Community";
-
-el("saveStatus").textContent="Profile saved successfully!";
-
-}catch(error){
-el("saveStatus").textContent=error.message;
-}
-
-el("saveButton").disabled=false;
-
-}
-
-el("saveButton").addEventListener("click",saveProfile);
-
-// PROFILE PHOTO
-el("profileInput").addEventListener("change",async event=>{
-
-const file=event.target.files[0];
-if(!file)return;
-
-el("uploadStatus").textContent="Uploading profile photo...";
-
-try{
-
-const result=await uploadFile(file);
-
-await updateProfile(currentUser,{photoURL:result.url});
-
-await setDoc(doc(db,"profiles",currentUser.uid),{
-profileURL:result.url
-},{merge:true});
-
-el("profilePhoto").src=result.url;
-el("uploadStatus").textContent="Profile photo updated!";
-
-}catch(error){
-el("uploadStatus").textContent=error.message;
-}
-
-event.target.value="";
-
-});
-
-// COVER PHOTO
-el("coverInput").addEventListener("change",async event=>{
-
-const file=event.target.files[0];
-if(!file)return;
-
-el("uploadStatus").textContent="Uploading cover photo...";
-
-try{
-
-const result=await uploadFile(file);
-
-await setDoc(doc(db,"profiles",currentUser.uid),{
-coverURL:result.url
-},{merge:true});
-
-el("coverPhoto").style.backgroundImage=`url("${result.url}")`;
-
-el("uploadStatus").textContent="Cover photo updated!";
-
-}catch(error){
-el("uploadStatus").textContent=error.message;
-}
-
-event.target.value="";
-
-});
 
 // CREATE POST
 el("publishButton").addEventListener("click",async()=>{
@@ -1052,7 +889,7 @@ console.error("Posts feed:",error);
 }
 
 // LOGOUT
-el("logoutButton").addEventListener("click",async()=>{
+el("logoutButton")?.addEventListener("click",async()=>{
 
 try{
 await signOut(auth);
