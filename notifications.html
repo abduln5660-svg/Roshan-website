@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Notifications</title>
+<meta name="theme-color" content="#087b50">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#222}
+header{background:#087b50;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+header a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:700px;margin:18px auto;padding:12px}
+h3{color:#087b50}
+.card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.item{display:flex;align-items:center;gap:12px}
+.avatar{width:45px;height:45px;border-radius:50%;background:#d9f3e5;color:#087b50;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.info{flex:1}
+.info strong{display:block}
+.info small{color:#777}
+button{border:0;border-radius:8px;padding:10px 14px;background:#087b50;color:white;font-weight:bold}
+.empty{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>ROSHAN ❤️</h2>
+<a href="home.html">Home</a>
+</header>
+
+<main>
+<h3>🔔 Notifications</h3>
+<div id="notifications"><p class="empty">Loading notifications...</p></div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+ getFirestore,collection,query,where,getDocs,doc,getDoc,orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const box=document.getElementById("notifications");
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function getName(uid){
+ try{
+  const snap=await getDoc(doc(db,"profiles",uid));
+  if(snap.exists()){
+   const p=snap.data();
+   return p.name||p.displayName||"ROSHAN Member";
+  }
+ }catch(e){}
+ return "ROSHAN Member";
+}
+
+async function loadNotifications(user){
+ try{
+  const [received,sent]=await Promise.all([
+   getDocs(query(collection(db,"friendRequests"),
+    where("receiverId","==",user.uid))),
+   getDocs(query(collection(db,"friendRequests"),
+    where("senderId","==",user.uid)))
+  ]);
+
+  let items=[];
+
+  for(const d of received.docs){
+   const r=d.data();
+   const name=await getName(r.senderId);
+   if(r.status==="accepted"){
+    items.push({icon:"✅",name,message:"Your friend request was accepted.",time:r.createdAt});
+   }else if(r.status==="pending"||!r.status){
+    items.push({icon:"👥",name,message:"Sent you a friend request.",time:r.createdAt});
+   }
+  }
+
+  for(const d of sent.docs){
+   const r=d.data();
+   if(r.status==="accepted"){
+    const name=await getName(r.receiverId);
+    items.push({icon:"🎉",name,message:"Accepted your friend request.",time:r.createdAt});
+   }
+  }
+
+  items.sort((a,b)=>{
+   const at=a.time?.toMillis?.()||0;
+   const bt=b.time?.toMillis?.()||0;
+   return bt-at;
+  });
+
+  if(!items.length){
+   box.innerHTML='<div class="card empty">🔔 No notifications yet.<br><br>New friend requests and activities will appear here.</div>';
+   return;
+  }
+
+  box.innerHTML=items.map(n=>`
+   <div class="card">
+    <div class="item">
+     <div class="avatar">${n.icon}</div>
+     <div class="info">
+      <strong>${escapeHTML(n.name)}</strong>
+      <small>${escapeHTML(n.message)}</small>
+     </div>
+    </div>
+   </div>
+  `).join("");
+
+ }catch(error){
+  console.error(error);
+  box.innerHTML='<div class="card empty">Could not load notifications. Please check Firestore rules and internet connection.</div>';
+ }
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+ loadNotifications(user);
+});
+</script>
+</body>
+</html>
