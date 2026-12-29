@@ -9,22 +9,33 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#e9edef;color:#20252a}
-header{background:white;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px #0002}
+body{margin:0;font-family:Arial,sans-serif;background:#e9edef;color:#20252a;padding-bottom:75px}
+button{border:0;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+header{
+ background:white;padding:12px 16px;display:flex;
+ justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:30;
+ box-shadow:0 1px 4px #0002;position:sticky
+}
 .logo{font-size:27px;font-weight:bold;color:#087b50}
-.header-buttons{display:flex;gap:10px}
-.header-buttons button{width:42px;height:42px;border-radius:50%;padding:0;font-size:22px;background:#edf1ef;color:#222}
-nav{background:white;display:flex;justify-content:space-around;border-bottom:1px solid #ddd;padding:10px 0;position:sticky;top:65px;z-index:19}
-nav a{text-decoration:none;color:#65716b;font-size:23px;padding:5px 12px}
-nav a.active{color:#087b50;border-bottom:3px solid #087b50}
+.header-buttons{display:flex;gap:9px}
+.header-buttons button{
+ width:43px;height:43px;border-radius:50%;
+ padding:0;font-size:22px;background:#edf1ef;color:#222
+}
 .container{max-width:650px;margin:auto}
 .card,.post{background:white;margin:10px 0;padding:14px}
 .composer-top,.post-head{display:flex;align-items:center;gap:10px}
 .avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#e3eee8}
-.composer-button{flex:1;text-align:left;border:1px solid #ccd4cf;background:#f4f6f5;color:#333;border-radius:25px;padding:12px 16px;font-size:16px}
+.composer-button{
+ flex:1;text-align:left;border:1px solid #ccd4cf;
+ background:#f4f6f5;color:#333;border-radius:25px;
+ padding:12px 16px;font-size:16px
+}
 .quick-actions{display:flex;justify-content:space-around;border-top:1px solid #eee;margin-top:13px;padding-top:12px}
 .quick-actions button{background:white;color:#52645a;padding:8px 5px;font-size:14px}
-.stories-title{font-size:19px;margin:18px 12px 10px}
+.stories-title{font-size:20px;margin:18px 12px 10px}
 .stories{display:flex;gap:10px;overflow-x:auto;padding:0 10px 12px}
 .story{flex:0 0 125px;height:185px;border-radius:13px;overflow:hidden;background:#e6eee9;position:relative}
 .story img{width:100%;height:100%;object-fit:cover}
@@ -32,7 +43,7 @@ nav a.active{color:#087b50;border-bottom:3px solid #087b50}
 .create-story{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;background:#e5ebe7}
 .create-story .plus{position:absolute;top:55px;left:42px;background:#087b50;color:white;border:3px solid white;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:25px}
 .create-story strong{background:white;padding:12px 4px;font-size:13px}
-.section-title{padding:5px 13px;font-size:19px}
+.section-title{padding:5px 13px;font-size:20px}
 .post{padding:14px}
 .post-head{margin-bottom:12px}
 .post-name{font-weight:bold;font-size:15px}
@@ -50,100 +61,127 @@ nav a.active{color:#087b50;border-bottom:3px solid #087b50}
 .comment-form{display:flex;gap:7px;margin-top:10px}
 .comment-form input{flex:1;min-width:0;border:1px solid #ddd;border-radius:20px;padding:11px;font-size:14px}
 .comment-form button{border-radius:20px;background:#087b50;color:white;padding:10px}
-button{border:0;cursor:pointer}
-button:disabled{opacity:.6;cursor:not-allowed}
-.delete-btn{background:#b83232;color:white;padding:7px 10px;border-radius:7px;margin-top:10px}
 #composer{display:none;background:white;margin:10px 0;padding:15px}
 #composer textarea{width:100%;min-height:110px;border:1px solid #ccd4cf;border-radius:12px;padding:13px;font-size:16px;resize:vertical}
 #composer input{width:100%;margin:12px 0}
 .publish{width:100%;background:#087b50;color:white;border-radius:9px;padding:13px;font-size:16px}
 .close-composer{float:right;background:#eee;color:#333;border-radius:50%;padding:7px 11px}
 .status{color:#087b50;font-size:13px;overflow-wrap:anywhere}
-.menu,.settings-menu{display:none;position:absolute;right:12px;top:58px;width:230px;background:white;border-radius:15px;box-shadow:0 4px 20px #0003;overflow:hidden;z-index:50}
-.menu button,.settings-menu button,.settings-menu a{display:block;width:100%;background:white;color:#222;text-align:left;padding:15px;font-size:16px;border-bottom:1px solid #eee;text-decoration:none}
-.quick-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;background:white;margin:10px 0;border-radius:12px}
-.quick-menu a{text-align:center;text-decoration:none;background:#e9f5ef;color:#087b50;padding:14px 5px;border-radius:10px;font-weight:bold;font-size:14px}
+.menu{
+ display:none;position:absolute;right:12px;top:60px;
+ width:240px;background:white;border-radius:15px;
+ box-shadow:0 4px 20px #0003;overflow:hidden;z-index:50
+}
+.menu a,.menu button{
+ display:block;width:100%;background:white;color:#222;
+ text-align:left;padding:15px;font-size:15px;
+ border-bottom:1px solid #eee;text-decoration:none
+}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;height:65px;
+ display:flex;justify-content:space-around;align-items:center;
+ background:white;border-top:1px solid #ddd;z-index:40;
+ box-shadow:0 -1px 5px #0001
+}
+.bottom-nav a{
+ flex:1;height:100%;display:flex;align-items:center;
+ justify-content:center;text-decoration:none;color:#68736d;
+ font-size:24px;position:relative
+}
+.bottom-nav a.active{color:#087b50}
+.bottom-nav a.active:after{
+ content:"";position:absolute;bottom:0;width:55px;
+ height:4px;background:#087b50;border-radius:5px 5px 0 0
+}
 footer{text-align:center;padding:20px;color:#68736d}
-@media(max-width:420px){.logo{font-size:24px}nav a{font-size:21px;padding:5px 9px}.post-actions button{font-size:12px}.quick-menu{gap:6px;padding:8px}.quick-menu a{font-size:12px;padding:12px 3px}}
+body[dir="rtl"] .menu{right:auto;left:12px}
+body[dir="rtl"] .composer-button{text-align:right}
+body[dir="rtl"] .menu a,body[dir="rtl"] .menu button{text-align:right}
+@media(max-width:420px){
+ .logo{font-size:24px}
+ .header-buttons{gap:6px}
+ .header-buttons button{width:40px;height:40px}
+ .post-actions button{font-size:12px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">ROSHAN ❤️</div>
+ <div class="logo">ROSHAN ❤️</div>
 
-  <div class="header-buttons">
-    <button id="createMenuButton" aria-label="Create">＋</button>
-    <button onclick="location.href='profile.html'" aria-label="Profile">👤</button>
-    <button id="settingsButton" aria-label="Settings">☰</button>
-  </div>
+ <div class="header-buttons">
+  <button id="createMenuButton" aria-label="Create">＋</button>
+  <button onclick="location.href='profile.html'" aria-label="Profile">👤</button>
+  <button onclick="location.href='notifications.html'" aria-label="Notifications">🔔</button>
+  <button id="settingsButton" aria-label="Menu">☰</button>
+ </div>
 
-  <div class="menu" id="createMenu">
-    <button data-mode="Post">✍️ Post</button>
-    <button data-mode="Story">⭕ Story</button>
-    <button data-mode="Reel">🎬 Reel</button>
-    <button data-mode="Live">📹 Live</button>
-    <button data-mode="Note">💬 Note</button>
-  </div>
+ <div class="menu" id="createMenu">
+  <button data-mode="Post">✍️ Post</button>
+  <button data-mode="Story">⭕ Story</button>
+  <button data-mode="Reel">🎬 Reel</button>
+  <button data-mode="Live">📹 Live</button>
+  <button data-mode="Note">💬 Note</button>
+ </div>
 
-  <div class="settings-menu" id="settingsMenu">
-    <a href="home.html">🏠 Home</a>
-    <a href="dashboard.html">▦ Dashboard</a>
-    <a href="about.html">ℹ️ About ROSHAN</a>
-    <a href="profile.html">👤 My Profile</a>
-    <button id="menuLogout">↪ Logout</button>
-  </div>
+ <div class="menu" id="settingsMenu">
+  <a href="home.html">🏠 <span data-en="Home" data-ur="ہوم" data-ps="کور" data-ar="الرئيسية" data-tr="Ana Sayfa">Home</span></a>
+  <a href="profile.html">👤 <span data-en="My Profile" data-ur="میری پروفائل" data-ps="زما پروفایل" data-ar="ملفي الشخصي" data-tr="Profilim">My Profile</span></a>
+  <a href="friends.html">👥 <span data-en="Friends" data-ur="دوست" data-ps="ملګري" data-ar="الأصدقاء" data-tr="Arkadaşlar">Friends</span></a>
+  <a href="reels.html">🎬 <span data-en="Reels" data-ur="ریلز" data-ps="ریلز" data-ar="ريلز" data-tr="Reels">Reels</span></a>
+  <a href="notifications.html">🔔 <span data-en="Notifications" data-ur="اطلاعات" data-ps="خبرتیاوې" data-ar="الإشعارات" data-tr="Bildirimler">Notifications</span></a>
+  <a href="dashboard.html">▦ <span data-en="Dashboard" data-ur="ڈیش بورڈ" data-ps="ډشبورډ" data-ar="لوحة التحكم" data-tr="Kontrol Paneli">Dashboard</span></a>
+  <a href="about.html">ℹ️ <span data-en="About ROSHAN" data-ur="روشن کے بارے میں" data-ps="د روشن په اړه" data-ar="حول روشن" data-tr="ROSHAN Hakkında">About ROSHAN</span></a>
+  <a href="settings.html">⚙️ <span data-en="Settings" data-ur="ترتیبات" data-ps="ترتیبات" data-ar="الإعدادات" data-tr="Ayarlar">Settings</span></a>
+  <button id="menuLogout">↪ <span data-en="Log Out" data-ur="لاگ آؤٹ" data-ps="وتل" data-ar="تسجيل الخروج" data-tr="Çıkış Yap">Log Out</span></button>
+ </div>
 </header>
-
-<nav>
-  <a class="active" href="home.html">⌂</a>
-  <a href="home.html#stories">◉</a>
-  <a href="profile.html">♙</a>
-</nav>
 
 <main class="container">
 
-<section class="quick-menu">
-  <a href="home.html">🏠 Home</a>
-  <a href="dashboard.html">▦ Dashboard</a>
-  <a href="about.html">ℹ️ About</a>
-</section>
-
 <section class="card">
-  <div class="composer-top">
-    <img id="myPhoto" class="avatar" alt="Your profile">
-    <button class="composer-button" id="openComposer">What's on your mind?</button>
-  </div>
-  <div class="quick-actions">
-    <button id="photoAction">📷 Photo</button>
-    <button id="videoAction">🎥 Video</button>
-    <button id="noteAction">📝 Note</button>
-  </div>
+ <div class="composer-top">
+  <img id="myPhoto" class="avatar" alt="Your profile">
+  <button class="composer-button" id="openComposer" data-en="What's on your mind?" data-ur="آپ کے ذہن میں کیا ہے؟" data-ps="ستاسو په ذهن کې څه دي؟" data-ar="بماذا تفكر؟" data-tr="Aklından ne geçiyor؟">What's on your mind?</button>
+ </div>
+ <div class="quick-actions">
+  <button id="photoAction" data-en="📷 Photo" data-ur="📷 تصویر" data-ps="📷 انځور" data-ar="📷 صورة" data-tr="📷 Fotoğraf">📷 Photo</button>
+  <button id="videoAction" data-en="🎥 Video" data-ur="🎥 ویڈیو" data-ps="🎥 ویډیو" data-ar="🎥 فيديو" data-tr="🎥 Video">🎥 Video</button>
+  <button id="noteAction" data-en="📝 Note" data-ur="📝 نوٹ" data-ps="📝 یادښت" data-ar="📝 ملاحظة" data-tr="📝 Not">📝 Note</button>
+ </div>
 </section>
 
 <section id="composer" class="card">
-  <button class="close-composer" id="closeComposer">✕</button>
-  <h3 id="composerTitle">Create Post</h3>
-  <textarea id="postText" placeholder="Write something for the ROSHAN community..."></textarea>
-  <label id="fileLabel"><strong>Photo or Video</strong></label>
-  <input type="file" id="postFile" accept="image/*,video/*">
-  <p class="status" id="postStatus"></p>
-  <button class="publish" id="publishButton">Publish Post</button>
+ <button class="close-composer" id="closeComposer">✕</button>
+ <h3 id="composerTitle">Create Post</h3>
+ <textarea id="postText" placeholder="Write something for the ROSHAN community..."></textarea>
+ <label id="fileLabel"><strong>Photo or Video</strong></label>
+ <input type="file" id="postFile" accept="image/*,video/*">
+ <p class="status" id="postStatus"></p>
+ <button class="publish" id="publishButton">Publish Post</button>
 </section>
 
-<h3 class="stories-title" id="stories">Stories</h3>
+<h3 class="stories-title" id="stories" data-en="Stories" data-ur="اسٹوریز" data-ps="کیسې" data-ar="القصص" data-tr="Hikâyeler">Stories</h3>
 <section class="stories" id="storiesFeed"></section>
 
-<h3 class="section-title">Community Feed</h3>
+<h3 class="section-title" data-en="Community Feed" data-ur="کمیونٹی فیڈ" data-ps="د ټولنې پوسټونه" data-ar="منشورات المجتمع" data-tr="Topluluk Akışı">Community Feed</h3>
 <div id="postsFeed"><div class="card">Loading posts...</div></div>
 
 <footer>
-  ROSHAN ❤️ Light for Every Human Being
-  <p><a href="profile.html">My Profile</a> · <button id="logoutButton">Logout</button></p>
+ ROSHAN ❤️ Light for Every Human Being
 </footer>
 
 </main>
+
+<nav class="bottom-nav">
+ <a class="active" href="home.html" aria-label="Home">⌂</a>
+ <a href="friends.html" aria-label="Friends">👥</a>
+ <a href="reels.html" aria-label="Reels">🎬</a>
+ <a href="notifications.html" aria-label="Notifications">🔔</a>
+ <a href="profile.html" aria-label="Profile">♙</a>
+</nav>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
@@ -173,33 +211,118 @@ let currentUser=null;
 let currentMode="Post";
 let allPosts=[];
 let stopPostsListener=null;
+let currentLanguage="English";
 
 const el=id=>document.getElementById(id);
+
+const translations={
+ English:{
+  create:"Create",post:"Post",story:"Story",reel:"Reel",live:"Live",note:"Note",
+  createPost:"Create Post",publish:"Publish",publishing:"Publishing...",
+  write:"Write something for the ROSHAN community...",
+  photoVideo:"Photo or Video",createStory:"Create Story",
+  noPosts:"No posts yet. Be the first to share!",
+  like:"👍 Like",liked:"👍 Liked",comment:"💬 Comment",share:"↗ Share",save:"🔖 Save",saved:"🔖 Saved",
+  commentPlaceholder:"Write a comment...",send:"Send",delete:"Delete",
+  justNow:"Just now",member:"ROSHAN Member",error:"Could not publish: ",
+  choose:"Please write something or select a photo/video.",
+  published:"Your post was published!",liveAnnouncement:"LIVE ANNOUNCEMENT"
+ },
+ Urdu:{
+  create:"بنائیں",post:"پوسٹ",story:"اسٹوری",reel:"ریل",live:"لائیو",note:"نوٹ",
+  createPost:"پوسٹ بنائیں",publish:"شائع کریں",publishing:"شائع ہو رہا ہے...",
+  write:"روشن کمیونٹی کے لیے کچھ لکھیں...",
+  photoVideo:"تصویر یا ویڈیو",createStory:"اسٹوری بنائیں",
+  noPosts:"ابھی کوئی پوسٹ نہیں۔ پہلی پوسٹ آپ کریں!",
+  like:"👍 لائک",liked:"👍 لائک ہوگیا",comment:"💬 تبصرہ",share:"↗ شیئر",save:"🔖 محفوظ کریں",saved:"🔖 محفوظ ہوگیا",
+  commentPlaceholder:"تبصرہ لکھیں...",send:"بھیجیں",delete:"حذف کریں",
+  justNow:"ابھی ابھی",member:"روشن ممبر",error:"پوسٹ شائع نہیں ہوئی: ",
+  choose:"کچھ لکھیں یا تصویر/ویڈیو منتخب کریں۔",
+  published:"آپ کی پوسٹ شائع ہوگئی!",liveAnnouncement:"لائیو اعلان"
+ },
+ Pashto:{
+  create:"جوړول",post:"پوسټ",story:"کیسه",reel:"ریلز",live:"ژوندۍ",note:"یادښت",
+  createPost:"پوسټ جوړ کړئ",publish:"خپرول",publishing:"خپرېږي...",
+  write:"د روشن ټولنې لپاره یو څه ولیکئ...",
+  photoVideo:"انځور یا ویډیو",createStory:"کیسه جوړه کړئ",
+  noPosts:"تر اوسه پوسټ نشته. لومړی پوسټ وکړئ!",
+  like:"👍 خوښول",liked:"👍 خوښ شو",comment:"💬 تبصره",share:"↗ شریکول",save:"🔖 ساتل",saved:"🔖 خوندي شو",
+  commentPlaceholder:"تبصره ولیکئ...",send:"لېږل",delete:"ړنګول",
+  justNow:"همدا اوس",member:"د روشن غړی",error:"پوسټ خپور نه شو: ",
+  choose:"یو څه ولیکئ یا انځور/ویډیو وټاکئ.",
+  published:"ستاسو پوسټ خپور شو!",liveAnnouncement:"ژوندی اعلان"
+ },
+ Arabic:{
+  create:"إنشاء",post:"منشور",story:"قصة",reel:"ريلز",live:"مباشر",note:"ملاحظة",
+  createPost:"إنشاء منشور",publish:"نشر",publishing:"جارٍ النشر...",
+  write:"اكتب شيئًا لمجتمع روشن...",
+  photoVideo:"صورة أو فيديو",createStory:"إنشاء قصة",
+  noPosts:"لا توجد منشورات بعد. كن أول من يشارك!",
+  like:"👍 إعجاب",liked:"👍 أعجبك",comment:"💬 تعليق",share:"↗ مشاركة",save:"🔖 حفظ",saved:"🔖 تم الحفظ",
+  commentPlaceholder:"اكتب تعليقًا...",send:"إرسال",delete:"حذف",
+  justNow:"الآن",member:"عضو روشن",error:"تعذر نشر المنشور: ",
+  choose:"اكتب شيئًا أو اختر صورة/فيديو.",
+  published:"تم نشر منشورك!",liveAnnouncement:"إعلان مباشر"
+ },
+ Turkish:{
+  create:"Oluştur",post:"Gönderi",story:"Hikâye",reel:"Reels",live:"Canlı",note:"Not",
+  createPost:"Gönderi Oluştur",publish:"Paylaş",publishing:"Paylaşılıyor...",
+  write:"ROSHAN topluluğu için bir şeyler yazın...",
+  photoVideo:"Fotoğraf veya Video",createStory:"Hikâye Oluştur",
+  noPosts:"Henüz gönderi yok. İlk paylaşımı siz yapın!",
+  like:"👍 Beğen",liked:"👍 Beğenildi",comment:"💬 Yorum",share:"↗ Paylaş",save:"🔖 Kaydet",saved:"🔖 Kaydedildi",
+  commentPlaceholder:"Yorum yazın...",send:"Gönder",delete:"Sil",
+  justNow:"Şimdi",member:"ROSHAN Üyesi",error:"Gönderi paylaşılamadı: ",
+  choose:"Bir şey yazın veya fotoğraf/video seçin.",
+  published:"Gönderiniz paylaşıldı!",liveAnnouncement:"CANLI DUYURU"
+ }
+};
+
+function t(key){
+ return translations[currentLanguage]?.[key]||translations.English[key]||key;
+}
+
+function applyLanguage(language){
+ currentLanguage=translations[language]?language:"English";
+ const rtl=["Urdu","Pashto","Arabic"].includes(currentLanguage);
+
+ document.documentElement.lang={
+  English:"en",Urdu:"ur",Pashto:"ps",Arabic:"ar",Turkish:"tr"
+ }[currentLanguage];
+ document.body.dir=rtl?"rtl":"ltr";
+
+ document.querySelectorAll("[data-en]").forEach(item=>{
+  const key=currentLanguage==="Urdu"?"ur":
+   currentLanguage==="Pashto"?"ps":
+   currentLanguage==="Arabic"?"ar":
+   currentLanguage==="Turkish"?"tr":"en";
+  if(item.dataset[key])item.textContent=item.dataset[key];
+ });
+
+ el("postText").placeholder=t("write");
+ el("fileLabel").textContent=t("photoVideo");
+ renderPosts();
+ renderStories();
+}
 
 function showComposer(mode="Post"){
  currentMode=mode;
  el("composer").style.display="block";
- el("composerTitle").textContent="Create "+mode;
+ el("composerTitle").textContent=t("createPost")+" · "+t(mode.toLowerCase());
  el("postText").value="";
  el("postFile").value="";
  el("postStatus").textContent="";
  el("postFile").style.display="block";
  el("fileLabel").style.display="block";
  el("postFile").accept="image/*,video/*";
- el("publishButton").textContent="Publish "+(mode==="Live"?"Live Announcement":mode);
- el("postText").placeholder=
-  mode==="Note"?"Write a short note...":
-  mode==="Story"?"Write something for your story...":
-  mode==="Reel"?"Add a caption for your reel...":
-  mode==="Live"?"Write your live announcement...":
-  "What's on your mind?";
+ el("publishButton").textContent=t("publish")+" "+t(mode.toLowerCase());
+ el("postText").placeholder=t("write");
 
  if(mode==="Note"||mode==="Live"){
   el("postFile").style.display="none";
   el("fileLabel").style.display="none";
  }
  if(mode==="Reel")el("postFile").accept="video/*";
- if(mode==="Story")el("postFile").accept="image/*,video/*";
 
  el("createMenu").style.display="none";
  el("settingsMenu").style.display="none";
@@ -243,13 +366,14 @@ onAuthStateChanged(auth,async user=>{
  if(!user){window.location.replace("login.html");return;}
  currentUser=user;
  el("myPhoto").src=user.photoURL||"";
- el("myPhoto").onerror=()=>{el("myPhoto").style.display="none";};
 
  try{
   const snap=await getDoc(doc(db,"profiles",user.uid));
   if(snap.exists()){
    const profile=snap.data();
    if(profile.profileURL)el("myPhoto").src=profile.profileURL;
+   const language=profile.settings?.language||"English";
+   applyLanguage(language);
   }
  }catch(error){console.error("Profile:",error);}
 
@@ -279,13 +403,13 @@ el("publishButton").addEventListener("click",async()=>{
  const file=el("postFile").files[0];
 
  if(!text&&!file){
-  el("postStatus").textContent="Please write something or select a photo/video.";
+  el("postStatus").textContent=t("choose");
   return;
  }
 
  const button=el("publishButton");
  button.disabled=true;
- el("postStatus").textContent="Publishing...";
+ el("postStatus").textContent=t("publishing");
 
  try{
   let mediaURL="",mediaType="";
@@ -295,7 +419,7 @@ el("publishButton").addEventListener("click",async()=>{
    mediaType=result.type;
   }
 
-  let userName=currentUser.displayName||currentUser.email||"ROSHAN Member";
+  let userName=currentUser.displayName||currentUser.email||t("member");
   let userPhoto=currentUser.photoURL||"";
 
   try{
@@ -307,7 +431,7 @@ el("publishButton").addEventListener("click",async()=>{
    }
   }catch(error){console.log(error);}
 
-  const postText=currentMode==="Live"?"📹 LIVE ANNOUNCEMENT\n"+text:text;
+  const postText=currentMode==="Live"? "📹 "+t("liveAnnouncement")+"\n"+text:text;
 
   await addDoc(collection(db,"posts"),{
    userId:currentUser.uid,
@@ -322,12 +446,12 @@ el("publishButton").addEventListener("click",async()=>{
 
   el("postText").value="";
   el("postFile").value="";
-  el("postStatus").textContent="Your "+currentMode+" was published!";
+  el("postStatus").textContent=t("published");
   el("composer").style.display="none";
 
  }catch(error){
   console.error(error);
-  el("postStatus").textContent="Could not publish: "+error.message;
+  el("postStatus").textContent=t("error")+error.message;
  }
 
  button.disabled=false;
@@ -354,7 +478,7 @@ function renderStories(){
 
  const create=document.createElement("div");
  create.className="story create-story";
- create.innerHTML='<div class="plus">＋</div><strong>Create Story</strong>';
+ create.innerHTML='<div class="plus">＋</div><strong>'+t("createStory")+'</strong>';
  create.addEventListener("click",()=>showComposer("Story"));
  stories.append(create);
 
@@ -369,7 +493,7 @@ function renderStories(){
 
   const name=document.createElement("div");
   name.className="story-name";
-  name.textContent=post.userName||"ROSHAN Member";
+  name.textContent=post.userName||t("member");
 
   story.append(img,name);
   story.addEventListener("click",()=>{
@@ -383,10 +507,11 @@ function renderStories(){
 
 function renderPosts(){
  const feed=el("postsFeed");
+ if(!feed)return;
  feed.replaceChildren();
 
  if(!allPosts.length){
-  feed.textContent="No posts yet. Be the first to share!";
+  feed.textContent=t("noPosts");
   return;
  }
 
@@ -407,32 +532,24 @@ function renderPosts(){
   const details=document.createElement("div");
   const name=document.createElement("div");
   name.className="post-name";
-  name.textContent=(post.userName||"ROSHAN Member")+(post.postType&&post.postType!=="Post"?" · "+post.postType:"");
+  name.textContent=(post.userName||t("member"))+(post.postType&&post.postType!=="Post"?" · "+post.postType:"");
 
   const time=document.createElement("div");
   time.className="post-time";
   time.textContent=post.createdAt?.toDate?post.createdAt.toDate().toLocaleString():"Just now";
 
+  const openMemberProfile=()=>{
+   if(post.userId)window.location.href="profile.html?uid="+encodeURIComponent(post.userId);
+  };
 
-// Open member profile when clicking their name or photo
-const openMemberProfile = () => {
-  if (!post.userId) return;
+  avatar.style.cursor="pointer";
+  avatar.addEventListener("click",openMemberProfile);
+  name.style.cursor="pointer";
+  name.addEventListener("click",openMemberProfile);
 
-  window.location.href =
-    "profile.html?uid=" + encodeURIComponent(post.userId);
-};
-
-avatar.style.cursor = "pointer";
-avatar.title = "Open Member Profile";
-avatar.addEventListener("click", openMemberProfile);
-
-name.style.cursor = "pointer";
-name.title = "Open Member Profile";
-name.addEventListener("click", openMemberProfile);
-
-details.append(name,time);
-head.append(avatar,details);
-card.append(head);
+  details.append(name,time);
+  head.append(avatar,details);
+  card.append(head);
 
   if(post.text){
    const content=document.createElement("div");
@@ -474,10 +591,10 @@ card.append(head);
   const shareButton=document.createElement("button");
   const saveButton=document.createElement("button");
 
-  likeButton.textContent="👍 Like";
-  commentButton.textContent="💬 Comment";
-  shareButton.textContent="↗ Share";
-  saveButton.textContent="🔖 Save";
+  likeButton.textContent=t("like");
+  commentButton.textContent=t("comment");
+  shareButton.textContent=t("share");
+  saveButton.textContent=t("save");
 
   actions.append(likeButton,commentButton,shareButton,saveButton);
   card.append(actions);
@@ -491,11 +608,11 @@ card.append(head);
   commentForm.className="comment-form";
 
   const commentInput=document.createElement("input");
-  commentInput.placeholder="Write a comment...";
+  commentInput.placeholder=t("commentPlaceholder");
   commentInput.maxLength=1000;
 
   const sendComment=document.createElement("button");
-  sendComment.textContent="Send";
+  sendComment.textContent=t("send");
 
   commentForm.append(commentInput,sendComment);
   commentsArea.append(commentList,commentForm);
@@ -506,14 +623,14 @@ card.append(head);
   const myLikeRef=doc(db,"posts",id,"likes",currentUser.uid);
 
   onSnapshot(likesRef,snap=>{
-   likeCount.textContent=snap.size+" Likes";
+   likeCount.textContent=snap.size+" "+t("like");
    const liked=snap.docs.some(d=>d.id===currentUser.uid);
    likeButton.classList.toggle("active",liked);
-   likeButton.textContent=liked?"👍 Liked":"👍 Like";
+   likeButton.textContent=liked?t("liked"):t("like");
   },error=>console.error("Likes:",error));
 
   onSnapshot(commentsRef,snap=>{
-   commentCount.textContent=snap.size+" Comments";
+   commentCount.textContent=snap.size+" "+t("comment");
    commentList.replaceChildren();
 
    snap.docs.forEach(commentDoc=>{
@@ -523,7 +640,7 @@ card.append(head);
 
     const author=document.createElement("div");
     author.className="comment-author";
-    author.textContent=comment.userName||"ROSHAN Member";
+    author.textContent=comment.userName||t("member");
 
     const body=document.createElement("div");
     body.className="comment-body";
@@ -534,10 +651,10 @@ card.append(head);
     if(comment.userId===currentUser.uid){
      const remove=document.createElement("button");
      remove.className="delete-btn";
-     remove.textContent="Delete comment";
+     remove.textContent=t("delete");
 
      remove.addEventListener("click",async()=>{
-      if(!confirm("Delete your comment?"))return;
+      if(!confirm(t("delete")+"?"))return;
       try{
        await deleteDoc(doc(db,"posts",id,"comments",commentDoc.id));
       }catch(error){alert(error.message);}
@@ -573,7 +690,7 @@ card.append(head);
    try{
     await addDoc(commentsRef,{
      userId:currentUser.uid,
-     userName:currentUser.displayName||currentUser.email||"ROSHAN Member",
+     userName:currentUser.displayName||currentUser.email||t("member"),
      text:value,
      createdAt:serverTimestamp()
     });
@@ -613,25 +730,25 @@ card.append(head);
 
    if(index>=0){
     saved.splice(index,1);
-    saveButton.textContent="🔖 Save";
+    saveButton.textContent=t("save");
    }else{
     saved.push(id);
-    saveButton.textContent="🔖 Saved";
+    saveButton.textContent=t("saved");
    }
 
    localStorage.setItem("roshanSavedPosts",JSON.stringify(saved));
   });
 
   const saved=JSON.parse(localStorage.getItem("roshanSavedPosts")||"[]");
-  if(saved.includes(id))saveButton.textContent="🔖 Saved";
+  if(saved.includes(id))saveButton.textContent=t("saved");
 
   if(post.userId===currentUser.uid){
    const remove=document.createElement("button");
    remove.className="delete-btn";
-   remove.textContent="Delete Post";
+   remove.textContent=t("delete")+" Post";
 
    remove.addEventListener("click",async()=>{
-    if(!confirm("Are you sure you want to delete this post?"))return;
+    if(!confirm(t("delete")+"?"))return;
     try{
      await deleteDoc(doc(db,"posts",id));
     }catch(error){alert(error.message);}
@@ -658,9 +775,7 @@ async function logout(){
  }
 }
 
-el("logoutButton").addEventListener("click",logout);
 el("menuLogout").addEventListener("click",logout);
-
 </script>
 </body>
 </html>
