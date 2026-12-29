@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Friends</title>
+<meta name="theme-color" content="#087b50">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#222}
+header{background:#087b50;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+header a{color:white;text-decoration:none;font-weight:bold}
+.container{max-width:700px;margin:18px auto;padding:12px}
+.card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.member{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:50%;background:#d9f3e5;display:flex;align-items:center;justify-content:center;font-size:22px;color:#087b50;font-weight:bold;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info strong{display:block;overflow-wrap:anywhere}
+.info small{color:#777}
+button{border:0;border-radius:8px;padding:10px 14px;background:#087b50;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.secondary{background:#e8f5ee;color:#087b50}
+h3{color:#087b50}
+#status{color:#666;text-align:center;padding:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>ROSHAN ❤️</h2>
+<a href="home.html">Home</a>
+</header>
+
+<div class="container">
+<h3>👥 Friend Requests</h3>
+<div id="requests"><p id="requestStatus">Loading...</p></div>
+
+<h3>🌍 Discover People</h3>
+<div id="members"><p id="status">Loading members...</p></div>
+
+<h3>🤝 My Friends</h3>
+<div id="myFriends"><p>Loading friends...</p></div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+ getFirestore,collection,doc,getDoc,getDocs,
+ addDoc,updateDoc,query,where,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let profiles=[];
+let sentRequests=[];
+let incomingRequests=[];
+let friendships=[];
+
+const membersBox=document.getElementById("members");
+const requestsBox=document.getElementById("requests");
+const friendsBox=document.getElementById("myFriends");
+
+function safeName(data){
+ return data.name || data.displayName || data.fullName || "ROSHAN Member";
+}
+
+function memberCard(uid,data,button){
+ const name=safeName(data);
+ return `
+ <div class="card">
+  <div class="member">
+   <div class="avatar">${name.charAt(0).toUpperCase()}</div>
+   <div class="info">
+    <strong>${escapeHTML(name)}</strong>
+    <small>${escapeHTML(data.bio || "ROSHAN Community Member")}</small>
+   </div>
+   ${button}
+  </div>
+ </div>`;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function loadAll(){
+ try{
+  const [p,r1,r2,f]=await Promise.all([
+   getDocs(collection(db,"profiles")),
+   getDocs(query(collection(db,"friendRequests"),where("senderId","==",currentUser.uid))),
+   getDocs(query(collection(db,"friendRequests"),where("receiverId","==",currentUser.uid))),
+   getDocs(collection(db,"friendships"))
+  ]);
+
+  profiles=p.docs.filter(x=>x.id!==currentUser.uid)
+   .map(x=>({uid:x.id,data:x.data()}));
+
+  sentRequests=r1.docs.map(x=>({id:x.id,...x.data()}));
+  incomingRequests=r2.docs.map(x=>({id:x.id,...x.data()}));
+  friendships=f.docs.map(x=>({id:x.id,...x.data()}));
+
+  showMembers();
+  showRequests();
+  showFriends();
+ }catch(error){
+  console.error(error);
+  membersBox.innerHTML='<p>Could not load members. Please check Firestore rules.</p>';
+  requestsBox.innerHTML='<p>Could not load friend requests.</p>';
+  friendsBox.innerHTML='<p>Could not load friends.</p>';
+ }
+}
+
+function isFriend(uid){
+ return friendships.some(f=>Array.isArray(f.userIds)&&
+ f.userIds.includes(currentUser.uid)&&f.userIds.includes(uid));
+}
+
+function showMembers(){
+ if(!profiles.length){
+  membersBox.innerHTML="<p>No other members found yet.</p>";
+  return;
+ }
+ membersBox.innerHTML=profiles.map(p=>{
+  let button;
+  if(isFriend(p.uid)){
+   button='<button class="secondary" disabled>Friends ✓</button>';
+  }else if(sentRequests.some(r=>r.receiverId===p.uid&&r.status!=="rejected")){
+   button='<button class="secondary" disabled>Requested</button>';
+  }else{
+   button=`<button onclick="sendRequest('${p.uid}',this)">Add Friend</button>`;
+  }
+  return memberCard(p.uid,p.data,button);
+ }).join("");
+}
+
+function showRequests(){
+ const pending=incomingRequests.filter(r=>r.status==="pending"||!r.status);
+ if(!pending.length){
+  requestsBox.innerHTML="<p>No new friend requests.</p>";
+  return;
+ }
+ requestsBox.innerHTML=pending.map(r=>{
+  const person=profiles.find(p=>p.uid===r.senderId);
+  const name=person?safeName(person.data):"ROSHAN Member";
+  return `
+  <div class="card">
+   <div class="member">
+    <div class="info"><strong>${escapeHTML(name)}</strong><small>Sent you a friend request</small></div>
+    <button onclick="acceptRequest('${r.id}','${r.senderId}',this)">Accept</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function showFriends(){
+ const ids=new Set();
+ friendships.forEach(f=>{
+  if(Array.isArray(f.userIds)&&f.userIds.includes(currentUser.uid)){
+   f.userIds.forEach(id=>{if(id!==currentUser.uid)ids.add(id)});
+  }
+ });
+ const list=[...ids];
+ if(!list.length){
+  friendsBox.innerHTML="<p>You have no friends yet.</p>";
+  return;
+ }
+ friendsBox.innerHTML=list.map(uid=>{
+  const p=profiles.find(x=>x.uid===uid);
+  return memberCard(uid,p?p.data:{},'<button class="secondary" disabled>Friends ✓</button>');
+ }).join("");
+}
+
+window.sendRequest=async function(uid,button){
+ button.disabled=true;
+ try{
+  if(isFriend(uid))return;
+  const existing=sentRequests.find(r=>r.receiverId===uid&&r.status!=="rejected");
+  if(existing){button.textContent="Requested";return;}
+  await addDoc(collection(db,"friendRequests"),{
+   senderId:currentUser.uid,
+   receiverId:uid,
+   status:"pending",
+   createdAt:serverTimestamp()
+  });
+  await loadAll();
+ }catch(error){
+  alert("Could not send request: "+error.message);
+  button.disabled=false;
+ }
+};
+
+window.acceptRequest=async function(requestId,senderId,button){
+ button.disabled=true;
+ try{
+  const requestRef=doc(db,"friendRequests",requestId);
+  const requestSnap=await getDoc(requestRef);
+  if(!requestSnap.exists())throw new Error("Request not found");
+  await updateDoc(requestRef,{status:"accepted"});
+  await addDoc(collection(db,"friendships"),{
+   userIds:[currentUser.uid,senderId],
+   createdAt:serverTimestamp()
+  });
+  await loadAll();
+ }catch(error){
+  alert("Could not accept request: "+error.message);
+  button.disabled=false;
+ }
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+ currentUser=user;
+ await loadAll();
+});
+</script>
+</body>
+</html>
