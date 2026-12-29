@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Reels</title>
+<meta name="theme-color" content="#087b50">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f2f5;font-family:Arial,sans-serif;color:#222}
+header{background:#087b50;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+header a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:650px;margin:15px auto;padding:10px}
+h3{color:#087b50}
+.reel{background:#fff;border-radius:13px;margin:15px 0;overflow:hidden;box-shadow:0 2px 6px #0002}
+.reel video{width:100%;max-height:650px;background:#111;display:block}
+.details{padding:13px}
+.name{font-weight:bold;font-size:17px}
+.caption{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.date{font-size:12px;color:#777;margin-top:5px}
+#status{text-align:center;color:#666;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h2>ROSHAN ❤️</h2>
+<a href="home.html">Home</a>
+</header>
+
+<main>
+<h3>🎬 ROSHAN Reels</h3>
+<div id="reels"><p id="status">Loading Reels...</p></div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+ getFirestore,collection,getDocs,doc,getDoc,query,orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const box=document.getElementById("reels");
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function loadReels(){
+ try{
+  const result=await getDocs(
+   query(collection(db,"posts"),orderBy("createdAt","desc"))
+  );
+
+  const posts=result.docs
+   .map(d=>({id:d.id,...d.data()}))
+   .filter(p=>String(p.postType||"").toLowerCase()==="reel");
+
+  if(!posts.length){
+   box.innerHTML="<p id='status'>No Reels yet. Be the first to share a Reel on ROSHAN!</p>";
+   return;
+  }
+
+  const profileCache={};
+  box.innerHTML="";
+
+  for(const post of posts){
+   let name=post.userName||post.displayName||"ROSHAN Member";
+   const uid=post.userId;
+
+   if(uid&&!post.userName&&!post.displayName){
+    if(!profileCache[uid]){
+     try{
+      const snap=await getDoc(doc(db,"profiles",uid));
+      profileCache[uid]=snap.exists()?
+       (snap.data().name||snap.data().displayName||"ROSHAN Member"):
+       "ROSHAN Member";
+     }catch(e){
+      profileCache[uid]="ROSHAN Member";
+     }
+    }
+    name=profileCache[uid];
+   }
+
+   const videoURL=post.videoURL||post.videoUrl||
+    post.mediaURL||post.mediaUrl||post.fileURL||post.url||"";
+
+   const caption=post.text||post.caption||post.content||"";
+
+   const card=document.createElement("article");
+   card.className="reel";
+
+   if(videoURL){
+    const video=document.createElement("video");
+    video.src=videoURL;
+    video.controls=true;
+    video.playsInline=true;
+    video.preload="metadata";
+    card.appendChild(video);
+   }else{
+    const missing=document.createElement("div");
+    missing.style.cssText="background:#222;color:white;padding:35px;text-align:center";
+    missing.textContent="Video URL is not available for this Reel.";
+    card.appendChild(missing);
+   }
+
+   const details=document.createElement("div");
+   details.className="details";
+
+   const author=document.createElement("div");
+   author.className="name";
+   author.textContent="👤 "+name;
+
+   const text=document.createElement("div");
+   text.className="caption";
+   text.textContent=caption;
+
+   const date=document.createElement("div");
+   date.className="date";
+   if(post.createdAt&&post.createdAt.toDate){
+    date.textContent=post.createdAt.toDate().toLocaleString();
+   }else{
+    date.textContent="ROSHAN Community";
+   }
+
+   details.append(author,text,date);
+   card.appendChild(details);
+   box.appendChild(card);
+  }
+ }catch(error){
+  console.error(error);
+  box.innerHTML="<p id='status'>Could not load Reels. Please check your internet and Firestore rules.</p>";
+ }
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+ loadReels();
+});
+</script>
+</body>
+</html>
