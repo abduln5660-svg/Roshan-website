@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Settings</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f2f5;
+ color:#26332b;
+}
+header{
+ background:#087b50;
+ color:white;
+ padding:16px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+header a{
+ color:white;
+ text-decoration:none;
+ font-size:23px;
+}
+header h2{margin:0;font-size:20px}
+.container{
+ max-width:700px;
+ margin:20px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:18px;
+ border-radius:12px;
+ margin-bottom:15px;
+ box-shadow:0 2px 7px #0000000d;
+}
+h3{
+ margin:0 0 15px;
+ color:#087b50;
+}
+.item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #eee;
+}
+.item:last-child{border-bottom:0}
+.item strong{display:block;font-size:15px}
+.item small{
+ display:block;
+ color:#777;
+ margin-top:5px;
+ line-height:1.4;
+}
+input[type=checkbox]{
+ width:21px;
+ height:21px;
+ accent-color:#087b50;
+ flex-shrink:0;
+}
+select{
+ padding:9px;
+ border:1px solid #ccc;
+ border-radius:7px;
+}
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 16px;
+ font-size:15px;
+ cursor:pointer;
+}
+.save{
+ background:#087b50;
+ color:white;
+ width:100%;
+}
+.action{
+ background:#e8f5ee;
+ color:#087b50;
+}
+.logout{
+ background:#d93025;
+ color:white;
+ width:100%;
+ margin-top:8px;
+}
+#status{
+ text-align:center;
+ color:#087b50;
+ margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="profile.html">←</a>
+<h2>Settings</h2>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Account Settings</h3>
+
+<div class="item">
+<div>
+<strong>Email Address</strong>
+<small id="email">Loading...</small>
+</div>
+</div>
+
+<div class="item">
+<div>
+<strong>Password</strong>
+<small>Change your account password through email.</small>
+</div>
+<button class="action" id="passwordButton">Change</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Privacy Settings</h3>
+
+<div class="item">
+<div>
+<strong>Private Profile Preference</strong>
+<small>Save your preference for a private profile.</small>
+</div>
+<input type="checkbox" id="privateProfile">
+</div>
+
+<div class="item">
+<div>
+<strong>Show Online Status</strong>
+<small>Save your online status preference.</small>
+</div>
+<input type="checkbox" id="onlineStatus" checked>
+</div>
+</div>
+
+<div class="card">
+<h3>Notifications</h3>
+
+<div class="item">
+<div>
+<strong>Friend Requests</strong>
+<small>Friend request notification preference.</small>
+</div>
+<input type="checkbox" id="friendNotifications" checked>
+</div>
+
+<div class="item">
+<div>
+<strong>Comments</strong>
+<small>Comment notification preference.</small>
+</div>
+<input type="checkbox" id="commentNotifications" checked>
+</div>
+
+<div class="item">
+<div>
+<strong>Likes</strong>
+<small>Like notification preference.</small>
+</div>
+<input type="checkbox" id="likeNotifications" checked>
+</div>
+</div>
+
+<div class="card">
+<h3>App Preferences</h3>
+
+<div class="item">
+<div>
+<strong>Language</strong>
+<small>Select your preferred language.</small>
+</div>
+<select id="language">
+<option value="English">English</option>
+<option value="Urdu">Urdu</option>
+</select>
+</div>
+
+<div class="item">
+<div>
+<strong>Dark Mode Preference</strong>
+<small>Save your preferred appearance.</small>
+</div>
+<input type="checkbox" id="darkMode">
+</div>
+
+<div class="item">
+<div>
+<strong>Autoplay Videos</strong>
+<small>Save your video autoplay preference.</small>
+</div>
+<input type="checkbox" id="autoplay" checked>
+</div>
+</div>
+
+<div class="card">
+<h3>Help & Support</h3>
+
+<div class="item">
+<div>
+<strong>About ROSHAN</strong>
+<small>Learn about our community.</small>
+</div>
+<button class="action" onclick="location.href='about.html'">Open</button>
+</div>
+
+<div class="item">
+<div>
+<strong>Contact Support</strong>
+<small>Get help from ROSHAN.</small>
+</div>
+<button class="action" onclick="location.href='contact.html'">Open</button>
+</div>
+</div>
+
+<div class="card">
+<button class="save" id="saveButton">Save Settings</button>
+<p id="status"></p>
+<button class="logout" id="logoutButton">Log Out</button>
+</div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ sendPasswordResetEmail,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const el = id => document.getElementById(id);
+
+let currentUser = null;
+
+function showStatus(message){
+ el("status").textContent = message;
+}
+
+onAuthStateChanged(auth, async user => {
+ if(!user){
+  location.href = "login.html";
+  return;
+ }
+
+ currentUser = user;
+ el("email").textContent = user.email || "No email available";
+
+ try{
+  const ref = doc(db,"profiles",user.uid);
+  const snap = await getDoc(ref);
+
+  if(snap.exists()){
+   const settings = snap.data().settings || {};
+
+   el("privateProfile").checked = settings.privateProfile ?? false;
+   el("onlineStatus").checked = settings.onlineStatus ?? true;
+   el("friendNotifications").checked = settings.friendNotifications ?? true;
+   el("commentNotifications").checked = settings.commentNotifications ?? true;
+   el("likeNotifications").checked = settings.likeNotifications ?? true;
+   el("language").value = settings.language || "English";
+   el("darkMode").checked = settings.darkMode ?? false;
+   el("autoplay").checked = settings.autoplay ?? true;
+  }
+
+ }catch(error){
+  showStatus("Could not load settings: " + error.message);
+ }
+});
+
+el("saveButton").addEventListener("click", async () => {
+ if(!currentUser) return;
+
+ const button = el("saveButton");
+ button.disabled = true;
+ button.textContent = "Saving...";
+
+ const settings = {
+  privateProfile:el("privateProfile").checked,
+  onlineStatus:el("onlineStatus").checked,
+  friendNotifications:el("friendNotifications").checked,
+  commentNotifications:el("commentNotifications").checked,
+  likeNotifications:el("likeNotifications").checked,
+  language:el("language").value,
+  darkMode:el("darkMode").checked,
+  autoplay:el("autoplay").checked
+ };
+
+ try{
+  await setDoc(
+   doc(db,"profiles",currentUser.uid),
+   {settings},
+   {merge:true}
+  );
+
+  showStatus("Settings saved successfully!");
+
+ }catch(error){
+  showStatus("Error: " + error.message);
+ }finally{
+  button.disabled = false;
+  button.textContent = "Save Settings";
+ }
+});
+
+el("passwordButton").addEventListener("click", async () => {
+ if(!currentUser || !currentUser.email) return;
+
+ try{
+  await sendPasswordResetEmail(auth,currentUser.email);
+  showStatus("Password reset email sent. Please check your inbox.");
+ }catch(error){
+  showStatus("Error: " + error.message);
+ }
+});
+
+el("logoutButton").addEventListener("click", async () => {
+ if(!confirm("Are you sure you want to log out?")) return;
+
+ try{
+  await signOut(auth);
+  location.href = "login.html";
+ }catch(error){
+  showStatus("Logout error: " + error.message);
+ }
+});
+</script>
+
+</body>
+</html>
