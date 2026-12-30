@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,6 +102,31 @@ body[dir="rtl"] .menu a,body[dir="rtl"] .menu button{text-align:right}
  .header-buttons button{width:40px;height:40px}
  .post-actions button{font-size:12px}
 }
+
+/* Facebook-style post menu and editor */
+.post-head{position:relative}
+.post-menu-wrap{margin-left:auto;position:relative}
+.post-menu-button{width:38px;height:38px;border-radius:50%;background:#f0f2f1;color:#34443a;font-size:24px}
+.post-menu-popup{display:none;position:absolute;right:0;top:42px;width:190px;background:#fff;border-radius:12px;box-shadow:0 4px 18px #0003;z-index:20;overflow:hidden}
+.post-menu-popup button{display:block;width:100%;padding:13px 15px;text-align:left;background:#fff;color:#222;font-size:14px;border-bottom:1px solid #eee}
+.post-menu-popup button:hover{background:#f2f5f3}
+.post-media-wrap{position:relative}
+.post-overlay-text{position:absolute;left:8%;right:8%;top:45%;transform:translateY(-50%);text-align:center;color:white;font-weight:bold;font-size:26px;text-shadow:0 2px 5px #000;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}
+.editor-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:100;overflow-y:auto;padding:20px 10px}
+.editor-panel{max-width:560px;margin:20px auto;background:white;border-radius:16px;padding:18px;box-shadow:0 8px 30px #0004}
+.editor-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:14px}
+.editor-head h2{margin:0;font-size:20px}
+.editor-close{width:36px;height:36px;border-radius:50%;background:#edf1ef;font-size:20px}
+.editor-label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
+.editor-control{width:100%;border:1px solid #ccd4cf;border-radius:10px;padding:11px;font:inherit;background:white}
+#editPostText{min-height:100px;resize:vertical}
+.editor-preview{width:100%;max-height:270px;object-fit:contain;background:#111;border-radius:10px;margin-top:10px;display:none}
+.editor-row{display:flex;gap:8px;flex-wrap:wrap}
+.editor-row>*{flex:1;min-width:130px}
+.editor-check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+.editor-save{width:100%;margin-top:16px;background:#087b50;color:white;padding:13px;border-radius:10px;font-size:16px;font-weight:bold}
+.editor-hint{font-size:12px;color:#69756e;margin-top:5px}
+
 </style>
 </head>
 
@@ -175,6 +199,69 @@ body[dir="rtl"] .menu a,body[dir="rtl"] .menu button{text-align:right}
 
 </main>
 
+
+<div class="editor-backdrop" id="postEditorBackdrop">
+ <section class="editor-panel">
+  <div class="editor-head">
+   <h2>Edit Post</h2>
+   <button class="editor-close" id="closePostEditor" aria-label="Close">✕</button>
+  </div>
+  <label class="editor-label" for="editPostText">Post text</label>
+  <textarea class="editor-control" id="editPostText" placeholder="What's on your mind?"></textarea>
+
+  <label class="editor-label" for="editPostFile">Change photo or video</label>
+  <input class="editor-control" type="file" id="editPostFile" accept="image/*,video/*">
+  <div class="editor-hint">Image limit: 5 MB. Video limit: 25 MB.</div>
+  <img id="editMediaPreview" class="editor-preview" alt="Media preview">
+  <video id="editVideoPreview" class="editor-preview" controls></video>
+  <label class="editor-check"><input type="checkbox" id="removePostMedia"> Remove current photo/video</label>
+
+  <div class="editor-row">
+   <div>
+    <label class="editor-label" for="editAudience">Audience</label>
+    <select class="editor-control" id="editAudience">
+     <option value="Public">🌎 Public</option>
+     <option value="Friends">👥 Friends</option>
+     <option value="Only Me">🔒 Only Me</option>
+    </select>
+   </div>
+   <div>
+    <label class="editor-label" for="editFeeling">Feeling / Activity</label>
+    <select class="editor-control" id="editFeeling">
+     <option value="">None</option><option>😊 Feeling happy</option><option>❤️ Feeling loved</option>
+     <option>🙏 Feeling thankful</option><option>🎉 Celebrating</option><option>💪 Feeling motivated</option>
+     <option>😢 Feeling sad</option><option>📚 Studying</option><option>✈️ Traveling</option>
+    </select>
+   </div>
+  </div>
+  <label class="editor-label" for="editLocation">Location</label>
+  <input class="editor-control" id="editLocation" type="text" maxlength="120" placeholder="Add a location">
+  <label class="editor-label" for="editTaggedPeople">Tag people (names)</label>
+  <input class="editor-control" id="editTaggedPeople" type="text" maxlength="250" placeholder="Names separated by commas">
+  <div class="editor-row">
+   <div>
+    <label class="editor-label" for="editMediaFilter">Photo / video filter</label>
+    <select class="editor-control" id="editMediaFilter">
+     <option value="none">Original</option><option value="grayscale(1)">Black & White</option>
+     <option value="sepia(.8)">Sepia</option><option value="contrast(1.25) saturate(1.2)">Vivid</option>
+     <option value="brightness(1.15) saturate(.8)">Bright</option>
+    </select>
+   </div>
+   <div>
+    <label class="editor-label" for="editMediaRotation">Rotate media</label>
+    <select class="editor-control" id="editMediaRotation">
+     <option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option>
+    </select>
+   </div>
+  </div>
+  <label class="editor-label" for="editOverlayText">Text on photo / video</label>
+  <input class="editor-control" id="editOverlayText" type="text" maxlength="100" placeholder="Add text over your media">
+  <p class="editor-hint">Filter, rotation and overlay are saved as post display settings. They do not permanently alter the original uploaded file.</p>
+  <p class="status" id="editPostStatus"></p>
+  <button class="editor-save" id="savePostChanges">Save Changes</button>
+ </section>
+</div>
+
 <nav class="bottom-nav">
  <a class="active" href="home.html" aria-label="Home">⌂</a>
  <a href="friends.html" aria-label="Friends">👥</a>
@@ -188,7 +275,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
  getFirestore,doc,getDoc,setDoc,collection,addDoc,
- query,orderBy,onSnapshot,serverTimestamp,deleteDoc
+ query,orderBy,onSnapshot,serverTimestamp,deleteDoc,updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -505,6 +592,114 @@ function renderStories(){
  });
 }
 
+
+let editingPostId=null;
+let editingPostData=null;
+
+function closePostEditor(){
+ el("postEditorBackdrop").style.display="none";
+ editingPostId=null;
+ editingPostData=null;
+ el("editPostFile").value="";
+ el("editMediaPreview").style.display="none";
+ el("editVideoPreview").style.display="none";
+}
+el("closePostEditor").addEventListener("click",closePostEditor);
+el("postEditorBackdrop").addEventListener("click",event=>{
+ if(event.target===el("postEditorBackdrop"))closePostEditor();
+});
+
+function openPostEditor(id,post){
+ if(post.userId!==currentUser.uid){alert("You can only edit your own post.");return;}
+ editingPostId=id;
+ editingPostData=post;
+ el("editPostText").value=post.text||"";
+ el("editAudience").value=post.audience||"Public";
+ el("editFeeling").value=post.feeling||"";
+ el("editLocation").value=post.location||"";
+ el("editTaggedPeople").value=post.taggedPeople||"";
+ el("editMediaFilter").value=post.mediaFilter||"none";
+ el("editMediaRotation").value=String(post.mediaRotation||0);
+ el("editOverlayText").value=post.mediaOverlayText||"";
+ el("removePostMedia").checked=false;
+ el("editPostFile").value="";
+ el("editPostStatus").textContent="";
+ el("editMediaPreview").style.display="none";
+ el("editVideoPreview").style.display="none";
+ if(post.mediaURL){
+  if(post.mediaType==="video"){
+   el("editVideoPreview").src=post.mediaURL;
+   el("editVideoPreview").style.display="block";
+  }else{
+   el("editMediaPreview").src=post.mediaURL;
+   el("editMediaPreview").style.display="block";
+  }
+ }
+ el("postEditorBackdrop").style.display="block";
+}
+
+el("editPostFile").addEventListener("change",()=>{
+ const file=el("editPostFile").files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ if(file.type.startsWith("video/")){
+  el("editMediaPreview").style.display="none";
+  el("editVideoPreview").src=url;
+  el("editVideoPreview").style.display="block";
+ }else{
+  el("editVideoPreview").style.display="none";
+  el("editMediaPreview").src=url;
+  el("editMediaPreview").style.display="block";
+ }
+ el("removePostMedia").checked=false;
+});
+
+el("savePostChanges").addEventListener("click",async()=>{
+ if(!editingPostId||!editingPostData)return;
+ const button=el("savePostChanges");
+ const file=el("editPostFile").files[0];
+ const text=el("editPostText").value.trim();
+ const removeMedia=el("removePostMedia").checked;
+ if(!text&&!file&&!editingPostData.mediaURL&&!removeMedia){
+  el("editPostStatus").textContent="Please add text or media.";
+  return;
+ }
+ button.disabled=true;
+ el("editPostStatus").textContent="Saving changes...";
+ try{
+  let mediaURL=editingPostData.mediaURL||"";
+  let mediaType=editingPostData.mediaType||"";
+  if(file){
+   const uploaded=await uploadFile(file);
+   mediaURL=uploaded.url;
+   mediaType=uploaded.type;
+  }else if(removeMedia){
+   mediaURL="";
+   mediaType="";
+  }
+  await updateDoc(doc(db,"posts",editingPostId),{
+   text,
+   mediaURL,
+   mediaType,
+   audience:el("editAudience").value,
+   feeling:el("editFeeling").value,
+   location:el("editLocation").value.trim(),
+   taggedPeople:el("editTaggedPeople").value.trim(),
+   mediaFilter:el("editMediaFilter").value,
+   mediaRotation:Number(el("editMediaRotation").value),
+   mediaOverlayText:el("editOverlayText").value.trim(),
+   updatedAt:serverTimestamp()
+  });
+  closePostEditor();
+  alert("Post updated successfully!");
+ }catch(error){
+  console.error("Edit post:",error);
+  el("editPostStatus").textContent="Could not save changes: "+error.message;
+ }finally{
+  button.disabled=false;
+ }
+});
+
 function renderPosts(){
  const feed=el("postsFeed");
  if(!feed)return;
@@ -559,21 +754,28 @@ function renderPosts(){
   }
 
   if(post.mediaURL){
+   const mediaWrap=document.createElement("div");
+   mediaWrap.className="post-media-wrap";
+   const media=post.mediaType==="video"?document.createElement("video"):document.createElement("img");
+   media.className="post-media";
+   media.src=post.mediaURL;
    if(post.mediaType==="video"){
-    const video=document.createElement("video");
-    video.className="post-media";
-    video.src=post.mediaURL;
-    video.controls=true;
-    video.preload="metadata";
-    card.append(video);
+    media.controls=true;
+    media.preload="metadata";
    }else{
-    const img=document.createElement("img");
-    img.className="post-media";
-    img.src=post.mediaURL;
-    img.alt="Community post";
-    img.loading="lazy";
-    card.append(img);
+    media.alt="Community post";
+    media.loading="lazy";
    }
+   media.style.filter=post.mediaFilter&&post.mediaFilter!=="none"?post.mediaFilter:"none";
+   media.style.transform="rotate("+(Number(post.mediaRotation)||0)+"deg)";
+   mediaWrap.append(media);
+   if(post.mediaOverlayText){
+    const overlay=document.createElement("div");
+    overlay.className="post-overlay-text";
+    overlay.textContent=post.mediaOverlayText;
+    mediaWrap.append(overlay);
+   }
+   card.append(mediaWrap);
   }
 
   const stats=document.createElement("div");
@@ -742,20 +944,7 @@ function renderPosts(){
   const saved=JSON.parse(localStorage.getItem("roshanSavedPosts")||"[]");
   if(saved.includes(id))saveButton.textContent=t("saved");
 
-  if(post.userId===currentUser.uid){
-   const remove=document.createElement("button");
-   remove.className="delete-btn";
-   remove.textContent=t("delete")+" Post";
-
-   remove.addEventListener("click",async()=>{
-    if(!confirm(t("delete")+"?"))return;
-    try{
-     await deleteDoc(doc(db,"posts",id));
-    }catch(error){alert(error.message);}
-   });
-
-   card.append(remove);
-  }
+  
 
   feed.append(card);
  });
