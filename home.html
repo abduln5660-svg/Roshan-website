@@ -700,6 +700,12 @@ el("savePostChanges").addEventListener("click",async()=>{
  }
 });
 
+document.addEventListener("click",event=>{
+ document.querySelectorAll(".post-menu-popup").forEach(menu=>{
+  if(!menu.parentElement.contains(event.target))menu.style.display="none";
+ });
+});
+
 function renderPosts(){
  const feed=el("postsFeed");
  if(!feed)return;
@@ -744,6 +750,47 @@ function renderPosts(){
 
   details.append(name,time);
   head.append(avatar,details);
+
+  // Facebook-style three-dot menu for the post owner only
+  if(post.userId===currentUser.uid){
+   const menuWrap=document.createElement("div");
+   menuWrap.className="post-menu-wrap";
+   const menuButton=document.createElement("button");
+   menuButton.className="post-menu-button";
+   menuButton.type="button";
+   menuButton.textContent="⋯";
+   menuButton.setAttribute("aria-label","Post options");
+   const popup=document.createElement("div");
+   popup.className="post-menu-popup";
+   const editButton=document.createElement("button");
+   editButton.type="button";
+   editButton.textContent="✏️ Edit Post";
+   editButton.addEventListener("click",()=>{
+    popup.style.display="none";
+    openPostEditor(id,post);
+   });
+   const deleteButton=document.createElement("button");
+   deleteButton.type="button";
+   deleteButton.textContent="🗑️ Delete Post";
+   deleteButton.addEventListener("click",async()=>{
+    popup.style.display="none";
+    if(!confirm("Are you sure you want to delete this post?"))return;
+    deleteButton.disabled=true;
+    try{
+     await deleteDoc(doc(db,"posts",id));
+    }catch(error){
+     deleteButton.disabled=false;
+     alert("Could not delete post: "+error.message);
+    }
+   });
+   popup.append(editButton,deleteButton);
+   menuButton.addEventListener("click",event=>{
+    event.stopPropagation();
+    popup.style.display=popup.style.display==="block"?"none":"block";
+   });
+   menuWrap.append(menuButton,popup);
+   head.append(menuWrap);
+  }
   card.append(head);
 
   if(post.text){
