@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -399,15 +398,7 @@ async function loadReels(){
 
    if(uid===currentUser.uid){
     menuItem("✏️ Edit Reel",async()=>{
-     const newCaption=prompt("Edit Reel caption:",caption);
-     if(newCaption===null)return;
-     try{
-      await updateDoc(doc(db,"posts",post.id),{text:newCaption});
-      captionDiv.textContent=newCaption;
-      alert("Reel updated!");
-     }catch(e){
-      alert("Edit failed: "+e.message);
-     }
+     location.href="edit-reel.html?postId="+encodeURIComponent(post.id);
     });
 
     menuItem("🗑️ Delete Reel",async()=>{
