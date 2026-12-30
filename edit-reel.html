@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Reel Editor</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101410;color:white;font-family:Arial,sans-serif}
+header{height:58px;background:#087b50;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+header strong{font-size:21px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.back{background:#ffffff25;color:white}
+.save{background:#20c878;color:#082b1c}
+.container{max-width:650px;margin:auto;padding:12px}
+.preview{position:relative;background:#000;border-radius:14px;overflow:hidden;height:min(68vh,650px);display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;object-fit:contain}
+#overlayText{position:absolute;left:8%;right:8%;top:45%;text-align:center;font-size:28px;font-weight:bold;text-shadow:2px 2px 5px #000;white-space:pre-wrap;pointer-events:none}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.tool{background:#252c27;color:white;border:1px solid #39433c;padding:12px 4px;font-size:12px}
+.tool.active{background:#087b50}
+.panel{background:#202720;padding:13px;border-radius:12px;margin:10px 0}
+.panel h3{margin:0 0 12px;font-size:16px}
+label{display:block;font-size:13px;margin:12px 0 6px;color:#d6e4d9}
+input,select,textarea{width:100%;padding:11px;border:1px solid #536157;border-radius:8px;background:#101710;color:white;font-size:14px}
+input[type=range]{padding:0}
+.row{display:flex;gap:10px}
+.row>div{flex:1;min-width:0}
+.small{font-size:12px;color:#b9c8bd}
+.actions{display:flex;gap:8px;margin:12px 0}
+.actions button{flex:1}
+.secondary{background:#3a443d;color:white}
+.primary{background:#087b50;color:white}
+#status{font-size:13px;color:#a9e8bf;min-height:20px;margin:10px 0}
+#coverPreview{width:85px;height:120px;object-fit:cover;border-radius:8px;background:#333}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+<header>
+<button class="back" onclick="history.back()">← Back</button>
+<strong>ROSHAN Reel Editor</strong>
+<button class="save" id="saveBtn">Save</button>
+</header>
+
+<main class="container">
+
+<div class="preview">
+<video id="video" playsinline controls></video>
+<div id="overlayText"></div>
+</div>
+
+<div class="actions">
+<button class="secondary" id="playBtn">▶ Play</button>
+<button class="secondary" id="muteBtn">🔇 Mute</button>
+<button class="secondary" id="resetBtn">Reset Preview</button>
+</div>
+
+<div class="tools">
+<button class="tool active" data-panel="trimPanel">✂️ Trim</button>
+<button class="tool" data-panel="adjustPanel">🎨 Adjust</button>
+<button class="tool" data-panel="textPanel">Aa Text</button>
+<button class="tool" data-panel="coverPanel">🖼 Cover</button>
+<button class="tool" data-panel="audioPanel">🎵 Audio</button>
+<button class="tool" data-panel="captionPanel">✏️ Caption</button>
+<button class="tool" data-panel="audiencePanel">🌍 Audience</button>
+<button class="tool" data-panel="replacePanel">📁 Replace</button>
+</div>
+
+<section class="panel" id="trimPanel">
+<h3>✂️ Trim Video</h3>
+<div class="row">
+<div>
+<label>Start time (seconds)</label>
+<input type="number" id="trimStart" min="0" value="0" step="0.1">
+</div>
+<div>
+<label>End time (seconds)</label>
+<input type="number" id="trimEnd" min="0" value="0" step="0.1">
+</div>
+</div>
+<p class="small">Choose the beginning and ending point of your Reel. The exported video will use this range.</p>
+<button class="primary" id="previewTrim">Preview Trim</button>
+</section>
+
+<section class="panel hidden" id="adjustPanel">
+<h3>🎨 Video Adjustments</h3>
+<label>Rotation</label>
+<select id="rotation">
+<option value="0">Normal</option>
+<option value="90">Rotate 90°</option>
+<option value="180">Rotate 180°</option>
+<option value="270">Rotate 270°</option>
+</select>
+<label>Video Speed</label>
+<select id="speed">
+<option value="0.5">0.5x Slow</option>
+<option value="0.75">0.75x</option>
+<option value="1" selected>1x Normal</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x Fast</option>
+</select>
+<label>Filter</label>
+<select id="filter">
+<option value="none">Original</option>
+<option value="grayscale(1)">Black & White</option>
+<option value="sepia(.7)">Vintage</option>
+<option value="brightness(1.2) saturate(1.2)">Bright</option>
+<option value="contrast(1.3) saturate(1.2)">High Contrast</option>
+<option value="saturate(1.8)">Vivid</option>
+</select>
+<label>Video volume</label>
+<input type="range" id="volume" min="0" max="1" step="0.05" value="1">
+</section>
+
+<section class="panel hidden" id="textPanel">
+<h3>📝 Add Text to Reel</h3>
+<label>Your text</label>
+<textarea id="reelText" rows="3" placeholder="Write text on your video..."></textarea>
+<label>Text color</label>
+<select id="textColor">
+<option value="white">White</option>
+<option value="yellow">Yellow</option>
+<option value="red">Red</option>
+<option value="lime">Green</option>
+<option value="cyan">Cyan</option>
+<option value="black">Black</option>
+</select>
+<label>Text size</label>
+<input type="range" id="textSize" min="16" max="55" value="28">
+<label>Text background</label>
+<select id="textBackground">
+<option value="transparent">Transparent</option>
+<option value="rgba(0,0,0,.65)">Black</option>
+<option value="rgba(8,123,80,.85)">Green</option>
+</select>
+</section>
+
+<section class="panel hidden" id="coverPanel">
+<h3>🖼 Reel Cover Photo</h3>
+<div class="row" style="align-items:center">
+<img id="coverPreview" alt="Reel cover preview">
+<div style="flex:1">
+<p class="small">Choose a frame from your video or upload a cover image.</p>
+<button class="primary" id="makeCover">Use Current Frame</button>
+<label for="coverFile">Upload Cover Photo</label>
+<input type="file" id="coverFile" accept="image/*">
+</div>
+</div>
+</section>
+
+<section class="panel hidden" id="audioPanel">
+<h3>🎵 Audio</h3>
+<p class="small">You can select an audio file from your device. Audio mixing is available only when the browser supports the required recording features.</p>
+<label>Select music/audio file</label>
+<input type="file" id="musicFile" accept="audio/*">
+<label>Music volume</label>
+<input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.5">
+<audio id="musicAudio" controls class="hidden"></audio>
+</section>
+
+<section class="panel hidden" id="captionPanel">
+<h3>✏️ Reel Caption</h3>
+<label>Caption and hashtags</label>
+<textarea id="caption" rows="4" placeholder="Write your Reel caption... #ROSHAN"></textarea>
+</section>
+
+<section class="panel hidden" id="audiencePanel">
+<h3>🌍 Who can see your Reel?</h3>
+<select id="audience">
+<option value="Public">Public</option>
+<option value="Friends">Friends</option>
+<option value="Only Me">Only Me</option>
+</select>
+</section>
+
+<section class="panel hidden" id="replacePanel">
+<h3>📁 Replace Video</h3>
+<p class="small">Choose another video to replace the current Reel.</p>
+<input type="file" id="replaceFile" accept="video/*">
+</section>
+
+<div id="status">Loading your Reel...</div>
+<p class="small">Save will upload the edited video and update your Reel post. Keep this page open until saving finishes.</p>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,updateDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const CLOUD_NAME="icwvzool";
+const UPLOAD_PRESET="roshan_profiles";
+
+const video=document.getElementById("video");
+const statusBox=document.getElementById("status");
+const overlay=document.getElementById("overlayText");
+const postId=new URLSearchParams(location.search).get("postId");
+
+let currentUser=null;
+let postData=null;
+let originalURL="";
+let replacementFile=null;
+let coverBlob=null;
+let musicURL="";
+let sourceObjectURL="";
+let musicObjectURL="";
+let originalValues={};
+
+function status(message){statusBox.textContent=message}
+
+function getVideoURL(data){
+ return data.videoURL||data.videoUrl||data.mediaURL||data.mediaUrl||data.fileURL||data.url||"";
+}
+
+function applyPreview(){
+ video.style.transform=`rotate(${document.getElementById("rotation").value}deg)`;
+ video.style.filter=document.getElementById("filter").value;
+ video.playbackRate=Number(document.getElementById("speed").value);
+ video.volume=Number(document.getElementById("volume").value);
+
+ overlay.textContent=document.getElementById("reelText").value;
+ overlay.style.color=document.getElementById("textColor").value;
+ overlay.style.fontSize=document.getElementById("textSize").value+"px";
+ overlay.style.background=document.getElementById("textBackground").value;
+ overlay.style.padding="8px";
+}
+
+["rotation","filter","speed","volume","reelText","textColor","textSize","textBackground"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",applyPreview);
+});
+
+document.querySelectorAll(".tool").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(button.dataset.panel).classList.remove("hidden");
+ });
+});
+
+document.getElementById("playBtn").onclick=()=>{
+ if(video.paused) video.play();
+ else video.pause();
+};
+
+document.getElementById("muteBtn").onclick=()=>{
+ video.muted=!video.muted;
+ document.getElementById("muteBtn").textContent=video.muted?"🔊 Unmute":"🔇 Mute";
+};
+
+document.getElementById("resetBtn").onclick=()=>{
+ document.getElementById("rotation").value=0;
+ document.getElementById("speed").value=1;
+ document.getElementById("filter").value="none";
+ document.getElementById("volume").value=1;
+ document.getElementById("reelText").value="";
+ applyPreview();
+};
+
+video.addEventListener("loadedmetadata",()=>{
+ document.getElementById("trimStart").max=video.duration;
+ document.getElementById("trimEnd").max=video.duration;
+ document.getElementById("trimEnd").value=video.duration;
+});
+
+document.getElementById("previewTrim").onclick=()=>{
+ const start=Number(document.getElementById("trimStart").value);
+ const end=Number(document.getElementById("trimEnd").value);
+ if(end<=start){status("End time must be greater than start time.");return}
+ video.currentTime=start;
+ video.play();
+ video.ontimeupdate=()=>{
+  if(video.currentTime>=end){
+   video.pause();
+   video.ontimeupdate=null;
+  }
+ };
+};
+
+document.getElementById("replaceFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("video/")){status("Please choose a video file.");return}
+ replacementFile=file;
+ if(sourceObjectURL)URL.revokeObjectURL(sourceObjectURL);
+ sourceObjectURL=URL.createObjectURL(file);
+ video.src=sourceObjectURL;
+ video.load();
+ status("Replacement video selected.");
+});
+
+document.getElementById("musicFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(musicObjectURL)URL.revokeObjectURL(musicObjectURL);
+ musicObjectURL=URL.createObjectURL(file);
+ const music=document.getElementById("musicAudio");
+ music.src=musicObjectURL;
+ music.classList.remove("hidden");
+ musicURL=musicObjectURL;
+ status("Audio selected. Music will be included only if browser audio mixing is supported.");
+});
+
+document.getElementById("makeCover").onclick=()=>{
+ if(!video.videoWidth){status("Video is not ready.");return}
+ const canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+ const ctx=canvas.getContext("2d");
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ canvas.toBlob(blob=>{
+  if(!blob){status("Could not create cover image.");return}
+  coverBlob=blob;
+  document.getElementById("coverPreview").src=URL.createObjectURL(blob);
+  status("Cover frame selected.");
+ },"image/jpeg",.9);
+};
+
+document.getElementById("coverFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ coverBlob=file;
+ document.getElementById("coverPreview").src=URL.createObjectURL(file);
+});
+
+async function uploadToCloudinary(file,resourceType){
+ const endpoint=`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`;
+ const form=new FormData();
+ form.append("file",file);
+ form.append("upload_preset",UPLOAD_PRESET);
+ const response=await fetch(endpoint,{method:"POST",body:form});
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error?.message||"Cloudinary upload failed.");
+ return result.secure_url;
+}
+
+async function exportEditedVideo(){
+ if(!video.videoWidth||!video.duration)throw new Error("Video is not ready.");
+
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+  throw new Error("This browser does not support video export. Try Chrome on a computer.");
+ }
+
+ const start=Math.max(0,Number(document.getElementById("trimStart").value)||0);
+ const end=Math.min(video.duration,Number(document.getElementById("trimEnd").value)||video.duration);
+ if(end<=start)throw new Error("Please check the trim start and end times.");
+
+ const rotation=Number(document.getElementById("rotation").value);
+ const speed=Number(document.getElementById("speed").value);
+ const filter=document.getElementById("filter").value;
+ const textValue=document.getElementById("reelText").value;
+ const textColor=document.getElementById("textColor").value;
+ const textSize=Number(document.getElementById("textSize").value);
+ const textBackground=document.getElementById("textBackground").value;
+
+ const canvas=document.createElement("canvas");
+ const sideways=rotation===90||rotation===270;
+ canvas.width=sideways?video.videoHeight:video.videoWidth;
+ canvas.height=sideways?video.videoWidth:video.videoHeight;
+ const ctx=canvas.getContext("2d");
+ const stream=canvas.captureStream(30);
+
+ let sourceStream=null;
+ try{
+  if(video.captureStream)sourceStream=video.captureStream();
+  else if(video.mozCaptureStream)sourceStream=video.mozCaptureStream();
+ }catch(e){}
+
+ if(sourceStream){
+  sourceStream.getAudioTracks().forEach(track=>stream.addTrack(track));
+ }
+
+ const mimeTypes=[
+  "video/webm;codecs=vp9,opus",
+  "video/webm;codecs=vp8,opus",
+  "video/webm"
+ ];
+ const mimeType=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t))||"";
+ const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined);
+ const chunks=[];
+
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+
+ const stopped=new Promise((resolve,reject)=>{
+  recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||"video/webm"}));
+  recorder.onerror=()=>reject(new Error("Video recording failed."));
+ });
+
+ video.pause();
+ video.currentTime=start;
+ await new Promise(resolve=>{
+  if(Math.abs(video.currentTime-start)<0.05)resolve();
+  else video.onseeked=()=>{video.onseeked=null;resolve()};
+ });
+
+ video.playbackRate=speed;
+ video.volume=Number(document.getElementById("volume").value);
+ video.muted=false;
+
+ const draw=()=>{
+  if(video.paused&&video.currentTime<end)return;
+  ctx.save();
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.translate(canvas.width/2,canvas.height/2);
+  ctx.rotate(rotation*Math.PI/180);
+  ctx.filter=filter;
+  ctx.drawImage(video,-video.videoWidth/2,-video.videoHeight/2,video.videoWidth,video.videoHeight);
+  ctx.filter="none";
+
+  if(textValue.trim()){
+   ctx.textAlign="center";
+   ctx.textBaseline="middle";
+   ctx.font=`bold ${textSize}px Arial`;
+   const lines=textValue.split("\n");
+   const lineHeight=textSize*1.3;
+   const boxHeight=lines.length*lineHeight+18;
+   const maxWidth=canvas.width*.85;
+   if(textBackground!=="transparent"){
+    ctx.fillStyle=textBackground;
+    ctx.fillRect(-maxWidth/2,-boxHeight/2,maxWidth,boxHeight);
+   }
+   ctx.fillStyle=textColor;
+   lines.forEach((line,i)=>ctx.fillText(line,0,(i-(lines.length-1)/2)*lineHeight, maxWidth-15));
+  }
+  ctx.restore();
+ };
+
+ const frame=()=>{
+  if(video.currentTime>=end){
+   video.pause();
+   if(recorder.state!=="inactive")recorder.stop();
+   return;
+  }
+  draw();
+  if(recorder.state!=="inactive")requestAnimationFrame(frame);
+ };
+
+ recorder.start(250);
+ draw();
+ await video.play();
+ requestAnimationFrame(frame);
+
+ const blob=await stopped;
+ stream.getTracks().forEach(t=>t.stop());
+ if(sourceStream)sourceStream.getTracks().forEach(t=>t.stop());
+ video.pause();
+ video.playbackRate=1;
+
+ if(blob.size<1000)throw new Error("Exported video is empty. Please try again.");
+ return blob;
+}
+
+async function loadReel(){
+ if(!postId){status("Reel ID is missing. Open Edit Reel from the Reel menu.");return}
+ const snap=await getDoc(doc(db,"posts",postId));
+ if(!snap.exists()){status("Reel not found.");return}
+ postData=snap.data();
+ if(postData.userId!==currentUser.uid){status("You can only edit your own Reel.");document.getElementById("saveBtn").disabled=true;return}
+ originalURL=getVideoURL(postData);
+ if(!originalURL){status("Video URL not found in this Reel.");return}
+ video.crossOrigin="anonymous";
+ video.src=originalURL;
+ video.load();
+ document.getElementById("caption").value=postData.text||postData.caption||"";
+ document.getElementById("audience").value=postData.audience||"Public";
+ status("Reel loaded. Make your changes.");
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.href="login.html";return}
+ currentUser=user;
+ try{await loadReel()}
+ catch(error){status("Could not load Reel: "+error.message)}
+});
+
+document.getElementById("saveBtn").onclick=async()=>{
+ const saveBtn=document.getElementById("saveBtn");
+ if(!currentUser||!postData)return;
+ saveBtn.disabled=true;
+ status("Preparing your Reel... Please wait.");
+
+ try{
+  let videoURL=originalURL;
+
+  const hasEdits=
+   replacementFile||
+   Number(document.getElementById("rotation").value)!==0||
+   Number(document.getElementById("speed").value)!==1||
+   document.getElementById("filter").value!=="none"||
+   document.getElementById("reelText").value.trim()||
+   Number(document.getElementById("trimStart").value)>0||
+   Number(document.getElementById("trimEnd").value)<video.duration;
+
+  if(hasEdits){
+   let editedBlob;
+   if(replacementFile){
+    videoURL=sourceObjectURL;
+   }
+   status("Exporting edited video...");
+   editedBlob=await exportEditedVideo();
+   status("Uploading edited video...");
+   const videoFile=new File([editedBlob],"roshan-edited-reel.webm",{type:editedBlob.type});
+   videoURL=await uploadToCloudinary(videoFile,"video");
+  }
+
+  let coverURL=postData.coverURL||"";
+  if(coverBlob){
+   status("Uploading cover photo...");
+   coverURL=await uploadToCloudinary(coverBlob,"image");
+  }
+
+  status("Saving changes...");
+  const updates={
+   mediaURL:videoURL,
+   videoURL:videoURL,
+   mediaType:"video",
+   text:document.getElementById("caption").value.trim(),
+   audience:document.getElementById("audience").value,
+   updatedAt:new Date()
+  };
+  if(coverURL)updates.coverURL=coverURL;
+
+  await updateDoc(doc(db,"posts",postId),updates);
+  status("Your Reel changes have been saved!");
+  alert("Reel updated successfully!");
+  location.href="reels.html";
+
+ }catch(error){
+  console.error(error);
+  status("Save failed: "+error.message);
+  alert("Could not save Reel: "+error.message);
+ }finally{
+  saveBtn.disabled=false;
+ }
+};
+</script>
+</body>
+</html>
