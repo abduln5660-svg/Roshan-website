@@ -5,40 +5,170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ROSHAN | Reels</title>
-<meta name="theme-color" content="#087b50">
+<meta name="theme-color" content="#000000">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f2f5;font-family:Arial,sans-serif;color:#222}
-header{background:#087b50;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0}
+html,body{
+ margin:0;width:100%;height:100%;
+ font-family:Arial,sans-serif;
+ background:#000;color:#fff;
+ overflow:hidden;
+}
+header{
+ position:fixed;top:0;left:0;right:0;
+ height:55px;z-index:20;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 15px;
+ background:linear-gradient(#0009,transparent);
+}
+header h2{margin:0;font-size:21px}
 header a{color:white;text-decoration:none;font-weight:bold}
-main{max-width:650px;margin:15px auto;padding:10px}
-h3{color:#087b50}
-.reel{background:#fff;border-radius:13px;margin:15px 0;overflow:hidden;box-shadow:0 2px 6px #0002}
-.reel video{width:100%;max-height:650px;background:#111;display:block}
-.details{padding:13px}
-.name{font-weight:bold;font-size:17px}
-.caption{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.date{font-size:12px;color:#777;margin-top:5px}
-#status{text-align:center;color:#666;padding:25px}
+#reels{
+ position:fixed;inset:0;
+ height:100dvh;width:100%;
+ overflow-y:auto;
+ scroll-snap-type:y mandatory;
+ scrollbar-width:none;
+}
+#reels::-webkit-scrollbar{display:none}
+.reel{
+ position:relative;
+ height:100dvh;width:100%;
+ scroll-snap-align:start;
+ scroll-snap-stop:always;
+ background:#000;
+ overflow:hidden;
+}
+.reel video{
+ width:100%;height:100%;
+ object-fit:cover;
+ display:block;background:#000;
+}
+.shade{
+ position:absolute;inset:0;
+ pointer-events:none;
+ background:linear-gradient(
+  to bottom, #0007 0%, transparent 18%,
+  transparent 55%,#000a 100%
+ );
+}
+.side{
+ position:absolute;right:12px;bottom:105px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:22px;z-index:5;
+}
+.action{
+ border:0;background:transparent;color:white;
+ font-size:29px;cursor:pointer;
+ display:flex;flex-direction:column;
+ align-items:center;gap:4px;
+ text-shadow:0 1px 5px #000;
+}
+.action small{font-size:12px;font-weight:bold}
+.action.liked{color:#ff3158}
+.menu-wrap{position:relative}
+.menu{
+ display:none;position:absolute;
+ right:0;bottom:42px;width:185px;
+ background:#fff;color:#222;
+ border-radius:12px;padding:6px;
+ box-shadow:0 3px 18px #0008;
+}
+.menu button{
+ width:100%;padding:12px 10px;
+ border:0;background:white;text-align:left;
+ font-size:14px;border-radius:7px;
+ cursor:pointer;color:#222;
+}
+.menu button:active{background:#eee}
+.info{
+ position:absolute;left:15px;right:85px;
+ bottom:28px;z-index:5;
+ text-shadow:0 1px 5px #000;
+}
+.author{
+ display:flex;align-items:center;gap:9px;
+ font-weight:bold;margin-bottom:10px;
+}
+.author a{color:white;text-decoration:none}
+.avatar{
+ width:37px;height:37px;border-radius:50%;
+ object-fit:cover;background:#555;
+ border:1px solid #fff;
+}
+.caption{
+ font-size:14px;line-height:1.4;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.date{font-size:11px;margin-top:8px;color:#ddd}
+#status{
+ position:fixed;top:50%;left:0;right:0;
+ text-align:center;color:white;padding:20px;
+}
+#commentBox{
+ display:none;position:fixed;z-index:50;
+ left:0;right:0;bottom:0;
+ background:#fff;color:#222;
+ border-radius:18px 18px 0 0;
+ padding:18px;max-height:65vh;
+}
+#commentBox h3{margin:0 0 12px}
+#commentList{max-height:35vh;overflow:auto}
+.comment{padding:9px 0;border-bottom:1px solid #eee}
+.commentForm{display:flex;gap:7px;margin-top:12px}
+.commentForm input{
+ flex:1;min-width:0;padding:12px;
+ border:1px solid #ccc;border-radius:20px;
+}
+.commentForm button{
+ border:0;border-radius:20px;
+ background:#087b50;color:white;padding:0 16px;
+}
+.closeComments{
+ float:right;border:0;background:#eee;
+ border-radius:50%;padding:7px;
+}
+@media(min-width:700px){
+ .reel{max-width:500px;margin:auto}
+ #reels{background:#111}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h2>ROSHAN ❤️</h2>
-<a href="home.html">Home</a>
+<a href="home.html">✕ Close</a>
 </header>
 
-<main>
-<h3>🎬 ROSHAN Reels</h3>
-<div id="reels"><p id="status">Loading Reels...</p></div>
-</main>
+<div id="reels">
+<p id="status">Loading Reels...</p>
+</div>
+
+<div id="commentBox">
+<button class="closeComments" id="closeComments">✕</button>
+<h3>Comments</h3>
+<div id="commentList">Loading...</div>
+<div class="commentForm">
+<input id="commentInput" placeholder="Write a comment...">
+<button id="sendComment">Send</button>
+</div>
+</div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
 import {
- getFirestore,collection,getDocs,doc,getDoc,query,orderBy
+ getFirestore,collection,getDocs,doc,getDoc,
+ query,orderBy,addDoc,deleteDoc,updateDoc,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -56,10 +186,22 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 const box=document.getElementById("reels");
 
+let currentUser=null;
+let activePost=null;
+let activeCommentPost=null;
+
 function safe(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
  }[c]));
+}
+
+function dateText(value){
+ try{
+  if(value?.toDate)return value.toDate().toLocaleString();
+ }catch(e){}
+ return "ROSHAN Community";
 }
 
 async function loadReels(){
@@ -70,32 +212,31 @@ async function loadReels(){
 
   const posts=result.docs
    .map(d=>({id:d.id,...d.data()}))
-   .filter(p=>String(p.postType||"").toLowerCase()==="reel");
+   .filter(p=>
+    String(p.postType||"").toLowerCase()==="reel"
+   );
 
   if(!posts.length){
-   box.innerHTML="<p id='status'>No Reels yet. Be the first to share a Reel on ROSHAN!</p>";
+   box.innerHTML='<p id="status">No Reels yet. Share the first Reel!</p>';
    return;
   }
 
-  const profileCache={};
   box.innerHTML="";
 
   for(const post of posts){
+   const uid=post.userId||"";
    let name=post.userName||post.displayName||"ROSHAN Member";
-   const uid=post.userId;
+   let photo=post.userPhoto||"";
 
-   if(uid&&!post.userName&&!post.displayName){
-    if(!profileCache[uid]){
-     try{
-      const snap=await getDoc(doc(db,"profiles",uid));
-      profileCache[uid]=snap.exists()?
-       (snap.data().name||snap.data().displayName||"ROSHAN Member"):
-       "ROSHAN Member";
-     }catch(e){
-      profileCache[uid]="ROSHAN Member";
+   if(uid){
+    try{
+     const profile=await getDoc(doc(db,"profiles",uid));
+     if(profile.exists()){
+      const p=profile.data();
+      name=p.name||p.displayName||name;
+      photo=photo||p.profileURL||p.photoURL||"";
      }
-    }
-    name=profileCache[uid];
+    }catch(e){}
    }
 
    const videoURL=post.videoURL||post.videoUrl||
@@ -105,55 +246,251 @@ async function loadReels(){
 
    const card=document.createElement("article");
    card.className="reel";
+   card.dataset.id=post.id;
 
-   if(videoURL){
-    const video=document.createElement("video");
-    video.src=videoURL;
-    video.controls=true;
-    video.playsInline=true;
-    video.preload="metadata";
-    card.appendChild(video);
-   }else{
-    const missing=document.createElement("div");
-    missing.style.cssText="background:#222;color:white;padding:35px;text-align:center";
-    missing.textContent="Video URL is not available for this Reel.";
-    card.appendChild(missing);
+   const video=document.createElement("video");
+   video.src=videoURL;
+   video.playsInline=true;
+   video.muted=true;
+   video.loop=true;
+   video.autoplay=true;
+   video.preload="metadata";
+
+   card.appendChild(video);
+
+   const shade=document.createElement("div");
+   shade.className="shade";
+   card.appendChild(shade);
+
+   const side=document.createElement("div");
+   side.className="side";
+
+   const likeBtn=document.createElement("button");
+   likeBtn.className="action";
+   likeBtn.innerHTML='❤️<small>Like</small>';
+
+   const likesRef=collection(db,"posts",post.id,"likes");
+   let liked=false;
+   let likeCount=0;
+
+   try{
+    const likes=await getDocs(likesRef);
+    likeCount=likes.size;
+    liked=likes.docs.some(d=>d.id===currentUser.uid);
+   }catch(e){}
+
+   likeBtn.classList.toggle("liked",liked);
+   likeBtn.innerHTML=`❤️<small>${likeCount} Like</small>`;
+
+   likeBtn.onclick=async()=>{
+    try{
+     const likeDoc=doc(db,"posts",post.id,"likes",currentUser.uid);
+     if(liked){
+      await deleteDoc(likeDoc);
+      liked=false;
+      likeCount=Math.max(0,likeCount-1);
+     }else{
+      await import("https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js")
+       .then(async()=>await addDoc(likesRef,{userId:currentUser.uid}));
+      liked=true;
+      likeCount++;
+     }
+     likeBtn.classList.toggle("liked",liked);
+     likeBtn.innerHTML=`❤️<small>${likeCount} Like</small>`;
+    }catch(e){
+     alert("Could not update Like. Check Firestore rules.");
+    }
+   };
+
+   const commentBtn=document.createElement("button");
+   commentBtn.className="action";
+   commentBtn.innerHTML='💬<small>Comment</small>';
+   commentBtn.onclick=()=>openComments(post.id);
+
+   const shareBtn=document.createElement("button");
+   shareBtn.className="action";
+   shareBtn.innerHTML='↗️<small>Share</small>';
+   shareBtn.onclick=async()=>{
+    const url=location.origin+location.pathname+"#"+post.id;
+    try{
+     await navigator.clipboard.writeText(url);
+     alert("Reel link copied!");
+    }catch(e){
+     prompt("Copy this Reel link:",url);
+    }
+   };
+
+   const menuWrap=document.createElement("div");
+   menuWrap.className="menu-wrap";
+
+   const menuBtn=document.createElement("button");
+   menuBtn.className="action";
+   menuBtn.innerHTML='⋯<small>More</small>';
+
+   const menu=document.createElement("div");
+   menu.className="menu";
+
+   function menuItem(label,handler){
+    const b=document.createElement("button");
+    b.textContent=label;
+    b.onclick=async()=>{
+     menu.style.display="none";
+     await handler();
+    };
+    menu.appendChild(b);
    }
 
-   const details=document.createElement("div");
-   details.className="details";
+   menuItem("Copy Reel Link",async()=>shareBtn.click());
+
+   if(uid===currentUser.uid){
+    menuItem("✏️ Edit Reel",async()=>{
+     const newCaption=prompt("Edit your Reel caption:",caption);
+     if(newCaption===null)return;
+     try{
+      await updateDoc(doc(db,"posts",post.id),{text:newCaption});
+      card.querySelector(".caption").textContent=newCaption;
+      alert("Reel updated!");
+     }catch(e){
+      alert("Could not edit Reel. Check Firestore rules.");
+     }
+    });
+
+    menuItem("🗑️ Delete Reel",async()=>{
+     if(!confirm("Are you sure you want to delete this Reel?"))return;
+     try{
+      await deleteDoc(doc(db,"posts",post.id));
+      card.remove();
+     }catch(e){
+      alert("Could not delete Reel. Check Firestore rules.");
+     }
+    });
+   }
+
+   menuBtn.onclick=()=>{
+    menu.style.display=menu.style.display==="block"?"none":"block";
+   };
+
+   menuWrap.append(menuBtn,menu);
+   side.append(likeBtn,commentBtn,shareBtn,menuWrap);
+
+   const info=document.createElement("div");
+   info.className="info";
 
    const author=document.createElement("div");
-   author.className="name";
-   author.textContent="👤 "+name;
+   author.className="author";
 
-   const text=document.createElement("div");
-   text.className="caption";
-   text.textContent=caption;
+   if(photo){
+    const img=document.createElement("img");
+    img.className="avatar";
+    img.src=photo;
+    img.alt="";
+    author.appendChild(img);
+   }else{
+    const avatar=document.createElement("div");
+    avatar.className="avatar";
+    avatar.style.display="grid";
+    avatar.style.placeItems="center";
+    avatar.textContent="👤";
+    author.appendChild(avatar);
+   }
+
+   const link=document.createElement("a");
+   link.href="profile.html?uid="+encodeURIComponent(uid);
+   link.textContent="@"+name;
+   author.appendChild(link);
+
+   const captionDiv=document.createElement("div");
+   captionDiv.className="caption";
+   captionDiv.textContent=caption;
 
    const date=document.createElement("div");
    date.className="date";
-   if(post.createdAt&&post.createdAt.toDate){
-    date.textContent=post.createdAt.toDate().toLocaleString();
-   }else{
-    date.textContent="ROSHAN Community";
-   }
+   date.textContent=dateText(post.createdAt);
 
-   details.append(author,text,date);
-   card.appendChild(details);
+   info.append(author,captionDiv,date);
+   card.append(side,info);
    box.appendChild(card);
   }
+
+  setupVideoPlayback();
+
  }catch(error){
   console.error(error);
-  box.innerHTML="<p id='status'>Could not load Reels. Please check your internet and Firestore rules.</p>";
+  box.innerHTML='<p id="status">Could not load Reels. Please check internet and Firestore rules.</p>';
  }
 }
+
+function setupVideoPlayback(){
+ const videos=document.querySelectorAll(".reel video");
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   const video=entry.target;
+   if(entry.isIntersecting&&entry.intersectionRatio>=0.7){
+    video.play().catch(()=>{});
+   }else{
+    video.pause();
+   }
+  });
+ },{threshold:[0,0.7,1]});
+ videos.forEach(v=>observer.observe(v));
+}
+
+async function openComments(postId){
+ activeCommentPost=postId;
+ document.getElementById("commentBox").style.display="block";
+ const list=document.getElementById("commentList");
+ list.textContent="Loading...";
+
+ try{
+  const result=await getDocs(
+   query(collection(db,"posts",postId,"comments"),orderBy("createdAt","asc"))
+  );
+  list.innerHTML="";
+  result.forEach(d=>{
+   const c=d.data();
+   const div=document.createElement("div");
+   div.className="comment";
+   div.textContent=(c.userName||"Member")+": "+(c.text||"");
+   list.appendChild(div);
+  });
+  if(!result.size)list.textContent="No comments yet.";
+ }catch(e){
+  list.textContent="Could not load comments.";
+ }
+}
+
+document.getElementById("sendComment").onclick=async()=>{
+ const input=document.getElementById("commentInput");
+ const value=input.value.trim();
+ if(!value||!activeCommentPost)return;
+
+ try{
+  await addDoc(
+   collection(db,"posts",activeCommentPost,"comments"),
+   {
+    userId:currentUser.uid,
+    userName:currentUser.displayName||"ROSHAN Member",
+    text:value,
+    createdAt:serverTimestamp()
+   }
+  );
+  input.value="";
+  await openComments(activeCommentPost);
+ }catch(e){
+  alert("Could not send comment. Check Firestore rules.");
+ }
+};
+
+document.getElementById("closeComments").onclick=()=>{
+ document.getElementById("commentBox").style.display="none";
+};
 
 onAuthStateChanged(auth,user=>{
  if(!user){
   location.href="login.html";
   return;
  }
+ currentUser=user;
  loadReels();
 });
 </script>
