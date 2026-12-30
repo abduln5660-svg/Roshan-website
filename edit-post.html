@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#087b50">
+<title>ROSHAN | Edit Post</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f5;color:#26332b;font-family:Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#087b50;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:14px}header button{background:transparent;color:#fff;font-size:27px;padding:2px 8px;margin:0}header h2{font-size:20px;margin:0}.wrap{max-width:650px;margin:22px auto;padding:0 12px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0001}label{display:block;font-weight:bold;margin:14px 0 7px}textarea{width:100%;min-height:150px;resize:vertical;border:1px solid #ccd7cf;border-radius:10px;padding:13px;font:16px Arial;color:#26332b} .preview{margin-top:14px}.preview img,.preview video{width:100%;max-height:360px;object-fit:contain;background:#111;border-radius:10px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button.action{border:0;border-radius:9px;padding:12px 18px;background:#087b50;color:#fff;font-weight:bold;font-size:15px}button.secondary{background:#e4e6eb;color:#26332b}.status{margin-top:12px;color:#087b50;overflow-wrap:anywhere}.hint{font-size:13px;color:#66736b;line-height:1.5}
+</style></head><body>
+<header><button id="back" aria-label="Go back">←</button><h2>Edit Post</h2></header>
+<main class="wrap"><section class="card"><p id="owner" class="hint">Edit your post below.</p><label for="postText">Post text</label><textarea id="postText" placeholder="Write something..."></textarea><div class="preview" id="mediaPreview"></div><div class="buttons"><button class="action" id="save">Save Changes</button><button class="action secondary" id="cancel">Cancel</button></div><p class="status" id="status"></p></section></main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import{getFirestore,doc,getDoc,updateDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",authDomain:"roshan-2a0e3.firebaseapp.com",projectId:"roshan-2a0e3",storageBucket:"roshan-2a0e3.firebasestorage.app",messagingSenderId:"802734149044",appId:"1:802734149044:web:d17519f8c36dfa783a36e1",measurementId:"G-BLY8LW8BJT"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);const $=id=>document.getElementById(id);const postId=new URLSearchParams(location.search).get("postId");let user=null,postRef=null;
+function goBack(){if(history.length>1)history.back();else location.href="profile.html"}$("back").onclick=goBack;$("cancel").onclick=goBack;
+if(!postId){$("status").textContent="Post ID is missing. Open Edit Post from the post menu.";$("save").disabled=true}
+onAuthStateChanged(auth,async u=>{if(!u){location.replace("login.html");return}user=u;if(!postId)return;try{postRef=doc(db,"posts",postId);const snap=await getDoc(postRef);if(!snap.exists()){throw new Error("This post could not be found.")}const data=snap.data();if(data.userId!==user.uid){throw new Error("You can edit only your own posts.")}$("postText").value=data.text||"";if(data.mediaURL){const media=data.mediaType==="video"?document.createElement("video"):document.createElement("img");media.src=data.mediaURL;if(media.tagName==="VIDEO"){media.controls=true;media.playsInline=true}$("mediaPreview").append(media)} }catch(e){$("status").textContent=e.message;$("save").disabled=true}});
+$("save").onclick=async()=>{if(!postRef||!user)return;const value=$("postText").value.trim();if(!value){$("status").textContent="Please enter some post text.";return}$("save").disabled=true;$("status").textContent="Saving...";try{await updateDoc(postRef,{text:value,updatedAt:serverTimestamp()});$("status").textContent="Post updated successfully.";setTimeout(goBack,700)}catch(e){$("status").textContent="Save failed: "+e.message;$("save").disabled=false}};
+</script></body></html>
