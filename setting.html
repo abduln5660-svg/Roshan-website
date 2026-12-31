@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Settings</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f0f2f5;
+ --card:#fff;
+ --text:#26332b;
+ --muted:#777;
+ --line:#e7e7e7;
+}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+body.dark{
+ --bg:#151a17;
+ --card:#222a25;
+ --text:#f1f5f2;
+ --muted:#b7c0b9;
+ --line:#39433c;
+}
+header{
+ background:#087b50;
+ color:white;
+ padding:16px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:27px;
+ font-weight:bold;
+}
+header h2{margin:0;font-size:21px}
+.container{
+ max-width:720px;
+ margin:20px auto;
+ padding:12px;
+}
+.intro{
+ margin:5px 0 20px;
+ color:var(--muted);
+ line-height:1.6;
+}
+.section-title{
+ font-size:14px;
+ color:var(--muted);
+ margin:22px 5px 10px;
+ text-transform:uppercase;
+ letter-spacing:.5px;
+}
+.card{
+ background:var(--card);
+ border-radius:13px;
+ overflow:hidden;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px #0000000a;
+}
+.item{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:16px;
+ text-decoration:none;
+ color:var(--text);
+ border-bottom:1px solid var(--line);
+}
+.item:last-child{border-bottom:0}
+.item:hover{background:#087b500d}
+.symbol{
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ background:#e5f4ec;
+ color:#087b50;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
+ flex-shrink:0;
+}
+.details{flex:1;min-width:0}
+.details strong{
+ display:block;
+ font-size:15px;
+ margin-bottom:5px;
+}
+.details small{
+ display:block;
+ color:var(--muted);
+ line-height:1.4;
+ font-size:12px;
+}
+.arrow{
+ font-size:23px;
+ color:var(--muted);
+}
+.account{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:16px;
+}
+.avatar{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ background:#e5f4ec;
+ color:#087b50;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+}
+#email{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:5px;
+ overflow-wrap:anywhere;
+}
+.logout{
+ width:100%;
+ border:0;
+ background:#d93025;
+ color:white;
+ padding:15px;
+ border-radius:10px;
+ font-size:16px;
+ cursor:pointer;
+ margin:8px 0 25px;
+}
+#status{
+ text-align:center;
+ color:#087b50;
+ font-size:13px;
+ min-height:20px;
+}
+body[dir="rtl"] .item{flex-direction:row-reverse}
+body[dir="rtl"] .account{flex-direction:row-reverse}
+body[dir="rtl"] .details{text-align:right}
+@media(max-width:480px){
+ .container{margin:10px auto;padding:10px}
+ .item{padding:14px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="back" href="profile.html" aria-label="Back">←</a>
+<h2>Settings & Privacy</h2>
+</header>
+
+<main class="container">
+
+<p class="intro">
+Manage your ROSHAN account, privacy, security and app preferences.
+Your settings will be saved automatically when you change them.
+</p>
+
+<div class="card">
+<div class="account">
+<div class="avatar">👤</div>
+<div class="details">
+<strong>ROSHAN Account</strong>
+<div id="email">Loading account...</div>
+</div>
+</div>
+</div>
+
+<div class="section-title">Account</div>
+<div class="card">
+
+<a class="item" href="account-center.html">
+<div class="symbol">👤</div>
+<div class="details">
+<strong>Account Center</strong>
+<small>Personal information and account details</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="item" href="security-settings.html">
+<div class="symbol">🔐</div>
+<div class="details">
+<strong>Password & Security</strong>
+<small>Password, login and account protection</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+
+<div class="section-title">Your Activity & Privacy</div>
+<div class="card">
+
+<a class="item" href="privacy-settings.html">
+<div class="symbol">🔒</div>
+<div class="details">
+<strong>Privacy</strong>
+<small>Profile privacy and online status</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="item" href="blocking-settings.html">
+<div class="symbol">🚫</div>
+<div class="details">
+<strong>Blocking</strong>
+<small>Manage people you have blocked</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+
+<div class="section-title">Preferences</div>
+<div class="card">
+
+<a class="item" href="notification-settings.html">
+<div class="symbol">🔔</div>
+<div class="details">
+<strong>Notifications</strong>
+<small>Friend requests, comments and likes</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="item" href="language-settings.html">
+<div class="symbol">🌐</div>
+<div class="details">
+<strong>Language</strong>
+<small>English, Urdu, Pashto, Arabic and Turkish</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="item" href="appearance-settings.html">
+<div class="symbol">🎨</div>
+<div class="details">
+<strong>Appearance</strong>
+<small>Dark mode and app appearance</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+
+<div class="section-title">Support</div>
+<div class="card">
+
+<a class="item" href="help-support.html">
+<div class="symbol">❓</div>
+<div class="details">
+<strong>Help & Support</strong>
+<small>Get help and contact ROSHAN</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a class="item" href="about.html">
+<div class="symbol">❤️</div>
+<div class="details">
+<strong>About ROSHAN</strong>
+<small>Learn about our community</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+
+<p id="status"></p>
+
+<button class="logout" id="logoutButton">Log Out</button>
+
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const emailElement=document.getElementById("email");
+const statusElement=document.getElementById("status");
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ emailElement.textContent=user.email||"No email available";
+
+ try{
+  const snap=await getDoc(doc(db,"profiles",user.uid));
+  if(snap.exists()){
+   const settings=snap.data().settings||{};
+
+   document.body.classList.toggle(
+    "dark",
+    settings.darkMode===true
+   );
+
+   const language=settings.language||"English";
+   const codes={
+    English:"en",
+    Urdu:"ur",
+    Pashto:"ps",
+    Arabic:"ar",
+    Turkish:"tr"
+   };
+
+   document.documentElement.lang=codes[language]||"en";
+   document.body.dir=
+    ["Urdu","Pashto","Arabic"].includes(language)
+    ?"rtl":"ltr";
+  }
+ }catch(error){
+  statusElement.textContent="Could not load preferences.";
+ }
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click",async()=>{
+ if(!confirm("Are you sure you want to log out?"))return;
+
+ try{
+  await signOut(auth);
+  location.href="login.html";
+ }catch(error){
+  statusElement.textContent="Logout failed: "+error.message;
+ }
+});
+</script>
+
+</body>
+</html>

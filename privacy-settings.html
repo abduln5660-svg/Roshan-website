@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Privacy Settings</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f0f2f5;
+ --card:#fff;
+ --text:#26332b;
+ --muted:#777;
+ --line:#e8e8e8;
+}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+body.dark{
+ --bg:#151a17;
+ --card:#222a25;
+ --text:#f1f5f2;
+ --muted:#b7c0b9;
+ --line:#39433c;
+}
+header{
+ background:#087b50;
+ color:white;
+ padding:16px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:27px;
+ font-weight:bold;
+}
+header h2{margin:0;font-size:20px}
+.container{
+ max-width:650px;
+ margin:20px auto;
+ padding:12px;
+}
+.intro{
+ color:var(--muted);
+ line-height:1.6;
+ font-size:14px;
+ margin-bottom:20px;
+}
+.card{
+ background:var(--card);
+ border-radius:13px;
+ padding:17px;
+ margin-bottom:15px;
+ box-shadow:0 2px 8px #0000000a;
+}
+h3{
+ color:#087b50;
+ font-size:17px;
+ margin:0 0 8px;
+}
+.description{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+ margin:0 0 14px;
+}
+.item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:15px 0;
+ border-bottom:1px solid var(--line);
+}
+.item:last-child{border-bottom:0}
+.item strong{
+ display:block;
+ font-size:15px;
+}
+.item small{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+ margin-top:5px;
+}
+.switch{
+ position:relative;
+ width:48px;
+ height:27px;
+ flex-shrink:0;
+}
+.switch input{
+ opacity:0;
+ width:0;
+ height:0;
+}
+.track{
+ position:absolute;
+ inset:0;
+ background:#aaa;
+ border-radius:30px;
+ cursor:pointer;
+ transition:.2s;
+}
+.track:before{
+ content:"";
+ position:absolute;
+ width:21px;
+ height:21px;
+ left:3px;
+ top:3px;
+ background:white;
+ border-radius:50%;
+ transition:.2s;
+}
+.switch input:checked+.track{
+ background:#087b50;
+}
+.switch input:checked+.track:before{
+ transform:translateX(21px);
+}
+.switch input:focus-visible+.track{
+ outline:3px solid #80caa5;
+ outline-offset:3px;
+}
+#status{
+ text-align:center;
+ min-height:22px;
+ font-size:13px;
+ color:#087b50;
+ margin-top:15px;
+}
+body[dir="rtl"] .item{
+ flex-direction:row-reverse;
+}
+body[dir="rtl"] .item>div{
+ text-align:right;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="back" href="settings.html" aria-label="Back">←</a>
+<h2>Privacy Settings</h2>
+</header>
+
+<main class="container">
+
+<p class="intro">
+Control your profile privacy and online visibility.
+Your changes are saved automatically.
+</p>
+
+<div class="card">
+
+<h3>Profile Privacy</h3>
+
+<p class="description">
+Choose whether your ROSHAN profile should be private.
+</p>
+
+<div class="item">
+<div>
+<strong>Private Profile</strong>
+<small>
+Turn on to request private-profile visibility.
+The setting is saved to your account.
+</small>
+</div>
+
+<label class="switch">
+<input type="checkbox" id="privateProfile" disabled>
+<span class="track"></span>
+</label>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Online Visibility</h3>
+
+<p class="description">
+Control your online status preference.
+</p>
+
+<div class="item">
+<div>
+<strong>Show Online Status</strong>
+<small>
+Allow your online status to be shown where supported.
+</small>
+</div>
+
+<label class="switch">
+<input type="checkbox" id="onlineStatus" disabled>
+<span class="track"></span>
+</label>
+</div>
+
+</div>
+
+<p id="status">Loading your privacy settings...</p>
+
+</main>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const privateInput=document.getElementById("privateProfile");
+const onlineInput=document.getElementById("onlineStatus");
+const status=document.getElementById("status");
+
+let currentUser=null;
+let ready=false;
+let saveQueue=Promise.resolve();
+let saveVersion=0;
+
+function showStatus(message,color="#087b50"){
+ status.textContent=message;
+ status.style.color=color;
+}
+
+function applyAppearance(settings){
+ document.body.classList.toggle(
+  "dark",
+  settings.darkMode===true
+ );
+
+ const language=settings.language||"English";
+ const rtl=["Urdu","Pashto","Arabic"].includes(language);
+
+ const codes={
+  English:"en",
+  Urdu:"ur",
+  Pashto:"ps",
+  Arabic:"ar",
+  Turkish:"tr"
+ };
+
+ document.documentElement.lang=codes[language]||"en";
+ document.body.dir=rtl?"rtl":"ltr";
+}
+
+async function savePrivacy(){
+ if(!currentUser||!ready)return;
+
+ const version=++saveVersion;
+
+ const values={
+  privateProfile:privateInput.checked,
+  onlineStatus:onlineInput.checked
+ };
+
+ showStatus("Saving...");
+
+ privateInput.disabled=true;
+ onlineInput.disabled=true;
+
+ const operation=async()=>{
+  await setDoc(
+   doc(db,"profiles",currentUser.uid),
+   {
+    settings:{
+     privateProfile:values.privateProfile,
+     onlineStatus:values.onlineStatus
+    }
+   },
+   {merge:true}
+  );
+ };
+
+ saveQueue=saveQueue.then(operation);
+
+ try{
+  await saveQueue;
+
+  if(version===saveVersion){
+   showStatus("✓ Saved automatically");
+  }
+ }catch(error){
+  if(version===saveVersion){
+   showStatus(
+    "Could not save: "+error.message,
+    "#d93025"
+   );
+  }
+ }finally{
+  if(version===saveVersion){
+   privateInput.disabled=false;
+   onlineInput.disabled=false;
+  }
+ }
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+
+ try{
+  const snapshot=await getDoc(
+   doc(db,"profiles",user.uid)
+  );
+
+  const profile=snapshot.exists()?snapshot.data():{};
+  const settings=profile.settings||{};
+
+  privateInput.checked=settings.privateProfile??false;
+  onlineInput.checked=settings.onlineStatus??true;
+
+  applyAppearance(settings);
+
+  ready=true;
+  privateInput.disabled=false;
+  onlineInput.disabled=false;
+
+  showStatus("Your privacy settings are ready.");
+
+ }catch(error){
+  showStatus(
+   "Could not load settings: "+error.message,
+   "#d93025"
+  );
+ }
+});
+
+privateInput.addEventListener("change",savePrivacy);
+onlineInput.addEventListener("change",savePrivacy);
+
+</script>
+
+</body>
+</html>
