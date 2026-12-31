@@ -9,80 +9,29 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f0f2f5;
- color:#26332b;
-}
-header{
- background:#087b50;
- color:white;
- padding:16px;
- display:flex;
- align-items:center;
- gap:15px;
-}
-header a{color:white;text-decoration:none;font-size:22px}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#26332b}
+header{background:#087b50;color:white;padding:16px;display:flex;align-items:center;gap:15px}
+header a{color:white;text-decoration:none;font-size:24px}
 header h2{margin:0;font-size:20px}
-.container{
- max-width:650px;
- margin:20px auto;
- padding:15px;
-}
-.card{
- background:white;
- padding:20px;
- border-radius:12px;
- box-shadow:0 2px 8px #00000012;
-}
+.container{max-width:650px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 2px 8px #00000012}
 h3{margin-top:0}
-label{
- display:block;
- margin:16px 0 7px;
- font-weight:bold;
-}
-input,textarea{
- width:100%;
- padding:12px;
- border:1px solid #ccd5ce;
- border-radius:8px;
- font-size:15px;
-}
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd5ce;border-radius:8px;font-size:15px}
 textarea{min-height:90px;resize:vertical}
-.preview{
- width:100%;
- height:150px;
- object-fit:cover;
- background:#e5eee8;
- border-radius:10px;
- margin-top:10px;
-}
-.profile-preview{
- width:110px;
- height:110px;
- border-radius:50%;
- object-fit:cover;
- background:#e5eee8;
- margin-top:10px;
-}
-button{
- border:0;
- border-radius:8px;
- padding:12px 18px;
- font-size:15px;
- cursor:pointer;
- margin-top:18px;
-}
-.save{background:#087b50;color:white;width:100%}
-.cancel{background:#e5e7eb;color:#26332b;width:100%;margin-top:9px}
-.upload{background:#e8f5ee;color:#087b50}
-#status{margin-top:14px;text-align:center;color:#087b50}
+button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+.photo-section{margin-top:24px;padding-top:20px;border-top:1px solid #eee}
+.photo-button{background:#e8f5ee;color:#087b50;width:100%;margin-top:10px}
+.preview{display:block;width:100%;height:160px;object-fit:cover;background:#e5eee8;border-radius:10px;margin-top:12px}
+.profile-preview{width:115px;height:115px;border-radius:50%;object-fit:cover;background:#e5eee8;margin-top:12px}
+.save{background:#087b50;color:white;width:100%;margin-top:25px}
+.cancel{background:#e5e7eb;color:#26332b;width:100%;margin-top:10px}
+button:disabled{opacity:.6;cursor:not-allowed}
+#status{margin-top:15px;text-align:center;color:#087b50;overflow-wrap:anywhere}
 </style>
 </head>
 
 <body>
-
 <header>
 <a href="profile.html">←</a>
 <h2>Edit Profile</h2>
@@ -105,192 +54,226 @@ button{
 <label for="website">Website</label>
 <input id="website" type="url" placeholder="https://example.com">
 
-<hr style="border:0;border-top:1px solid #eee;margin:25px 0">
-
+<div class="photo-section">
 <h3>Profile Photo</h3>
-<input id="profileFile" type="file" accept="image/*">
-<img id="profilePreview" class="profile-preview" alt="Profile preview">
+<img id="profilePreview" class="profile-preview" src="https://placehold.co/140x140?text=Profile" alt="Profile preview">
+<button class="photo-button" id="profileButton" type="button">📷 Change Profile Photo</button>
+<input id="profileFile" type="file" accept="image/*" hidden>
+</div>
 
-<h3 style="margin-top:25px">Cover Photo</h3>
-<input id="coverFile" type="file" accept="image/*">
-<img id="coverPreview" class="preview" alt="Cover preview">
+<div class="photo-section">
+<h3>Cover Photo</h3>
+<img id="coverPreview" class="preview" src="https://placehold.co/800x250?text=Cover+Photo" alt="Cover preview">
+<button class="photo-button" id="coverButton" type="button">🖼️ Change Cover Photo</button>
+<input id="coverFile" type="file" accept="image/*" hidden>
+</div>
 
 <button class="save" id="saveButton" type="button">Save Changes</button>
 <button class="cancel" type="button" onclick="location.href='profile.html'">Cancel</button>
 
 <p id="status"></p>
-
 </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {
- getAuth,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
- getFirestore,
- doc,
- getDoc,
- setDoc
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,updateProfile}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const firebaseConfig = {
- apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
- authDomain:"roshan-2a0e3.firebaseapp.com",
- projectId:"roshan-2a0e3",
- storageBucket:"roshan-2a0e3.firebasestorage.app",
- messagingSenderId:"802734149044",
- appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
- measurementId:"G-BLY8LW8BJT"
+const firebaseConfig={
+apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+authDomain:"roshan-2a0e3.firebaseapp.com",
+projectId:"roshan-2a0e3",
+storageBucket:"roshan-2a0e3.firebasestorage.app",
+messagingSenderId:"802734149044",
+appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+measurementId:"G-BLY8LW8BJT"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const CLOUD_NAME = "icwvzool";
-const UPLOAD_PRESET = "roshan_profiles";
+const CLOUD_NAME="icwvzool";
+const UPLOAD_PRESET="roshan_profiles";
 
-let currentUser = null;
-let profileURL = "";
-let coverURL = "";
+let currentUser=null;
+let profileURL="";
+let coverURL="";
 
-const el = id => document.getElementById(id);
+const el=id=>document.getElementById(id);
 
 function showStatus(message){
- el("status").textContent = message;
+el("status").textContent=message;
 }
 
 async function uploadImage(file){
- if(!file) return "";
+if(!file)return "";
 
- if(!file.type.startsWith("image/")){
-  throw new Error("Please select an image file.");
- }
-
- if(file.size > 5 * 1024 * 1024){
-  throw new Error("Image must be smaller than 5 MB.");
- }
-
- const data = new FormData();
- data.append("file",file);
- data.append("upload_preset",UPLOAD_PRESET);
-
- const response = await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-  {method:"POST",body:data}
- );
-
- const result = await response.json();
-
- if(!response.ok || !result.secure_url){
-  throw new Error(result.error?.message || "Image upload failed.");
- }
-
- return result.secure_url;
+if(!file.type.startsWith("image/")){
+throw new Error("Please select an image file.");
 }
 
-onAuthStateChanged(auth, async user => {
- if(!user){
-  location.href = "login.html";
-  return;
- }
+if(file.size>5*1024*1024){
+throw new Error("Image must be 5 MB or smaller.");
+}
 
- currentUser = user;
+const data=new FormData();
+data.append("file",file);
+data.append("upload_preset",UPLOAD_PRESET);
 
- try{
-  const profileRef = doc(db,"profiles",user.uid);
-  const snapshot = await getDoc(profileRef);
+const response=await fetch(
+`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+{method:"POST",body:data}
+);
 
-  if(snapshot.exists()){
-   const data = snapshot.data();
+const result=await response.json();
 
-   el("name").value = data.name || "";
-   el("bio").value = data.bio || "";
-   el("location").value = data.location || "";
-   el("website").value = data.website || "";
+if(!response.ok||!result.secure_url){
+throw new Error(result.error?.message||"Image upload failed.");
+}
 
-   profileURL = data.profileURL || "";
-   coverURL = data.coverURL || "";
+return result.secure_url;
+}
 
-   if(profileURL) el("profilePreview").src = profileURL;
-   if(coverURL) el("coverPreview").src = coverURL;
-  }else{
-   el("name").value = user.displayName || "";
-  }
- }catch(error){
-  showStatus("Could not load profile: " + error.message);
- }
+onAuthStateChanged(auth,async user=>{
+if(!user){
+location.href="login.html";
+return;
+}
+
+currentUser=user;
+
+try{
+const snapshot=await getDoc(doc(db,"profiles",user.uid));
+
+if(snapshot.exists()){
+const data=snapshot.data();
+
+el("name").value=data.name||data.displayName||user.displayName||"";
+el("bio").value=data.bio||"";
+el("location").value=data.location||"";
+el("website").value=data.website||"";
+
+profileURL=data.profileURL||data.photoURL||user.photoURL||"";
+coverURL=data.coverURL||"";
+
+if(profileURL)el("profilePreview").src=profileURL;
+if(coverURL)el("coverPreview").src=coverURL;
+}else{
+el("name").value=user.displayName||"";
+if(user.photoURL){
+profileURL=user.photoURL;
+el("profilePreview").src=user.photoURL;
+}
+}
+}catch(error){
+showStatus("Could not load profile: "+error.message);
+}
 });
 
-el("profileFile").addEventListener("change", event => {
- const file = event.target.files[0];
- if(file){
-  el("profilePreview").src = URL.createObjectURL(file);
- }
+el("profileButton").addEventListener("click",()=>{
+el("profileFile").click();
 });
 
-el("coverFile").addEventListener("change", event => {
- const file = event.target.files[0];
- if(file){
-  el("coverPreview").src = URL.createObjectURL(file);
- }
+el("coverButton").addEventListener("click",()=>{
+el("coverFile").click();
 });
 
-el("saveButton").addEventListener("click", async () => {
- if(!currentUser) return;
+el("profileFile").addEventListener("change",event=>{
+const file=event.target.files[0];
+if(file){
+if(file.size>5*1024*1024){
+showStatus("Image must be 5 MB or smaller.");
+event.target.value="";
+return;
+}
+el("profilePreview").src=URL.createObjectURL(file);
+showStatus("Profile photo selected. Press Save Changes to upload.");
+}
+});
 
- const name = el("name").value.trim();
- const bio = el("bio").value.trim();
- const locationText = el("location").value.trim();
- const website = el("website").value.trim();
+el("coverFile").addEventListener("change",event=>{
+const file=event.target.files[0];
+if(file){
+if(file.size>5*1024*1024){
+showStatus("Image must be 5 MB or smaller.");
+event.target.value="";
+return;
+}
+el("coverPreview").src=URL.createObjectURL(file);
+showStatus("Cover photo selected. Press Save Changes to upload.");
+}
+});
 
- if(!name){
-  showStatus("Please enter your name.");
-  return;
- }
+el("saveButton").addEventListener("click",async()=>{
+if(!currentUser)return;
 
- const button = el("saveButton");
- button.disabled = true;
- button.textContent = "Saving...";
- showStatus("Please wait...");
+const name=el("name").value.trim();
+const bio=el("bio").value.trim();
+const locationText=el("location").value.trim();
+const website=el("website").value.trim();
 
- try{
-  const profileFile = el("profileFile").files[0];
-  const coverFile = el("coverFile").files[0];
+if(!name){
+showStatus("Please enter your name.");
+return;
+}
 
-  if(profileFile){
-   profileURL = await uploadImage(profileFile);
-  }
+if(website){
+try{
+new URL(website);
+}catch{
+showStatus("Please enter a valid website URL.");
+return;
+}
+}
 
-  if(coverFile){
-   coverURL = await uploadImage(coverFile);
-  }
+const button=el("saveButton");
+button.disabled=true;
+button.textContent="Saving...";
+showStatus("Please wait...");
 
-  await setDoc(doc(db,"profiles",currentUser.uid),{
-   name,
-   bio,
-   location:locationText,
-   website,
-   profileURL,
-   coverURL,
-   updatedAt:new Date()
-  },{merge:true});
+try{
+const profileFile=el("profileFile").files[0];
+const coverFile=el("coverFile").files[0];
 
-  showStatus("Profile updated successfully!");
-  setTimeout(() => {
-   location.href = "profile.html";
-  },1200);
+if(profileFile){
+profileURL=await uploadImage(profileFile);
+}
 
- }catch(error){
-  showStatus("Error: " + error.message);
-  button.disabled = false;
-  button.textContent = "Save Changes";
- }
+if(coverFile){
+coverURL=await uploadImage(coverFile);
+}
+
+await setDoc(doc(db,"profiles",currentUser.uid),{
+name,
+bio,
+location:locationText,
+website,
+profileURL,
+coverURL,
+updatedAt:new Date()
+},{merge:true});
+
+if(profileURL!== (currentUser.photoURL||"")){
+await updateProfile(currentUser,{displayName:name,photoURL:profileURL});
+}else{
+await updateProfile(currentUser,{displayName:name});
+}
+
+showStatus("Profile updated successfully!");
+
+setTimeout(()=>{
+location.href="profile.html";
+},1200);
+
+}catch(error){
+console.error(error);
+showStatus("Error: "+error.message);
+button.disabled=false;
+button.textContent="Save Changes";
+}
 });
 </script>
-
 </body>
 </html>
