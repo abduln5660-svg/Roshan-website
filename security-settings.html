@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Password & Security</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f0f2f5;--card:#fff;--text:#26332b;
+ --muted:#777;--line:#e8e8e8;
+}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:var(--bg);color:var(--text);
+}
+body.dark{
+ --bg:#151a17;--card:#222a25;
+ --text:#f1f5f2;--muted:#b7c0b9;--line:#39433c;
+}
+header{
+ background:#087b50;color:white;padding:16px;
+ display:flex;align-items:center;gap:15px;
+ position:sticky;top:0;z-index:5;
+}
+.back{color:white;text-decoration:none;font-size:27px;font-weight:bold}
+header h2{margin:0;font-size:20px}
+.container{max-width:650px;margin:20px auto;padding:12px}
+.card{
+ background:var(--card);border-radius:13px;
+ padding:18px;margin-bottom:15px;
+ box-shadow:0 2px 8px #0000000a;
+}
+h3{margin:0 0 12px;color:#087b50;font-size:17px}
+p{color:var(--muted);font-size:13px;line-height:1.6}
+.info{
+ padding:13px 0;border-bottom:1px solid var(--line);
+ font-size:14px;overflow-wrap:anywhere;
+}
+.info:last-child{border-bottom:0}
+.info small{display:block;color:var(--muted);margin-top:5px}
+button{
+ width:100%;padding:13px;border:0;border-radius:9px;
+ background:#087b50;color:white;font-size:15px;
+ cursor:pointer;margin-top:10px;
+}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#e5f4ec;color:#087b50}
+.danger{background:#d93025;color:white}
+#status{min-height:22px;text-align:center;font-size:13px;color:#087b50}
+body[dir="rtl"] .info{text-align:right}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="back" href="settings.html" aria-label="Back">←</a>
+<h2>Password & Security</h2>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h3>🔐 Account Information</h3>
+
+<div class="info">
+<strong>Email Address</strong>
+<small id="email">Loading...</small>
+</div>
+
+<div class="info">
+<strong>Email Verification</strong>
+<small id="verification">Checking...</small>
+</div>
+
+<div class="info">
+<strong>Login Provider</strong>
+<small id="provider">Checking...</small>
+</div>
+
+<button class="secondary" id="refreshButton">
+Refresh Security Information
+</button>
+</div>
+
+<div class="card">
+<h3>🔑 Change Password</h3>
+<p>
+For your security, ROSHAN will send a password reset link to your registered email address. Open that email to choose a new password.
+</p>
+<button id="resetButton">Send Password Reset Email</button>
+</div>
+
+<div class="card">
+<h3>🛡️ Account Protection</h3>
+<p>
+Never share your password or email verification links with anyone. Use a strong password that you do not use on other websites.
+</p>
+<button class="secondary" id="verifyButton">
+Send Email Verification
+</button>
+</div>
+
+<div class="card">
+<h3>🚪 Secure Logout</h3>
+<p>Sign out of your ROSHAN account on this device.</p>
+<button class="danger" id="logoutButton">Log Out</button>
+</div>
+
+<p id="status" aria-live="polite"></p>
+
+</main>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ sendPasswordResetEmail,
+ sendEmailVerification,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const el=id=>document.getElementById(id);
+let currentUser=null;
+
+function status(message,error=false){
+ el("status").textContent=message;
+ el("status").style.color=error?"#d93025":"#087b50";
+}
+
+function setButtonBusy(button,busy,label){
+ button.disabled=busy;
+ if(busy)button.textContent="Please wait...";
+ else button.textContent=label;
+}
+
+function showUserInfo(user){
+ el("email").textContent=user.email||"No email available";
+ el("verification").textContent=
+  user.emailVerified?"✓ Verified":"Not verified";
+
+ const providers=(user.providerData||[])
+  .map(p=>p.providerId)
+  .join(", ");
+
+ el("provider").textContent=providers||"Email / Password";
+}
+
+async function applyAppearance(user){
+ try{
+  const snap=await getDoc(doc(db,"profiles",user.uid));
+  const settings=snap.exists()?snap.data().settings||{}:{};
+
+  document.body.classList.toggle("dark",settings.darkMode===true);
+
+  const language=settings.language||"English";
+  const rtl=["Urdu","Pashto","Arabic"].includes(language);
+
+  document.body.dir=rtl?"rtl":"ltr";
+ }catch(error){
+  console.warn("Appearance preference unavailable.");
+ }
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+ showUserInfo(user);
+ await applyAppearance(user);
+});
+
+el("resetButton").addEventListener("click",async()=>{
+ if(!currentUser||!currentUser.email)return;
+
+ const button=el("resetButton");
+ const label="Send Password Reset Email";
+ setButtonBusy(button,true,label);
+ status("Sending password reset email...");
+
+ try{
+  await sendPasswordResetEmail(auth,currentUser.email);
+  status("✓ Password reset email sent. Check your inbox.");
+ }catch(error){
+  status("Error: "+error.message,true);
+ }finally{
+  setButtonBusy(button,false,label);
+ }
+});
+
+el("verifyButton").addEventListener("click",async()=>{
+ if(!currentUser)return;
+
+ if(currentUser.emailVerified){
+  status("Your email is already verified.");
+  return;
+ }
+
+ const button=el("verifyButton");
+ const label="Send Email Verification";
+ setButtonBusy(button,true,label);
+
+ try{
+  await sendEmailVerification(currentUser);
+  status("✓ Verification email sent. Check your inbox.");
+ }catch(error){
+  status("Error: "+error.message,true);
+ }finally{
+  setButtonBusy(button,false,label);
+ }
+});
+
+el("refreshButton").addEventListener("click",async()=>{
+ if(!currentUser)return;
+
+ const button=el("refreshButton");
+ const label="Refresh Security Information";
+ setButtonBusy(button,true,label);
+
+ try{
+  await currentUser.reload();
+  currentUser=auth.currentUser;
+  showUserInfo(currentUser);
+  status("✓ Security information refreshed.");
+ }catch(error){
+  status("Error: "+error.message,true);
+ }finally{
+  setButtonBusy(button,false,label);
+ }
+});
+
+el("logoutButton").addEventListener("click",async()=>{
+ if(!currentUser)return;
+ if(!confirm("Are you sure you want to log out?"))return;
+
+ const button=el("logoutButton");
+ setButtonBusy(button,true,"Log Out");
+
+ try{
+  await signOut(auth);
+  location.href="login.html";
+ }catch(error){
+  status("Logout error: "+error.message,true);
+  setButtonBusy(button,false,"Log Out");
+ }
+});
+
+</script>
+
+</body>
+</html>
