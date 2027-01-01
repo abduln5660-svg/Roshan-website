@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Activity Log</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f2f5;
+ color:#26332b;
+}
+header{
+ background:#087b50;
+ color:white;
+ padding:14px 16px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:25px;
+}
+header h2{margin:0;font-size:20px}
+main{
+ max-width:700px;
+ margin:20px auto;
+ padding:0 12px;
+}
+.intro,.activity{
+ background:white;
+ border-radius:12px;
+ padding:16px;
+ margin-bottom:12px;
+ box-shadow:0 1px 3px #0001;
+}
+.intro h3{margin:0 0 7px}
+.intro p{margin:0;color:#66736b;font-size:14px}
+.activity{
+ display:flex;
+ align-items:flex-start;
+ gap:12px;
+}
+.activity-icon{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#e6f4ed;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
+ flex-shrink:0;
+}
+.activity-text{flex:1}
+.activity-text p{margin:3px 0 7px;line-height:1.4}
+.activity-text small{color:#78847c}
+.empty{
+ background:white;
+ padding:30px 15px;
+ border-radius:12px;
+ text-align:center;
+ color:#69756e;
+}
+#status{
+ text-align:center;
+ padding:15px;
+ color:#68756d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="back" href="profile.html">←</a>
+ <h2>Activity Log</h2>
+</header>
+
+<main>
+ <section class="intro">
+  <h3>Your Activity</h3>
+  <p>Review your recent activity on ROSHAN.</p>
+ </section>
+
+ <div id="status">Loading your activities...</div>
+ <div id="activityList"></div>
+</main>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import { getAuth, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ query,
+ where,
+ getDocs
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const statusBox=document.getElementById("status");
+const activityList=document.getElementById("activityList");
+
+const activityTypes={
+ post_created:{icon:"📝",label:"Created a post"},
+ post_liked:{icon:"❤️",label:"Liked a post"},
+ comment_added:{icon:"💬",label:"Commented on a post"},
+ followed_user:{icon:"👤",label:"Followed a member"},
+ friend_request_sent:{icon:"🤝",label:"Sent a friend request"},
+ friend_request_accepted:{icon:"✅",label:"Accepted a friend request"},
+ post_archived:{icon:"📦",label:"Archived a post"},
+ post_trashed:{icon:"🗑️",label:"Moved a post to Trash"}
+};
+
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+function formatDate(value){
+ if(!value)return "Date unavailable";
+
+ const date=value.toDate
+  ? value.toDate()
+  : new Date(value);
+
+ if(isNaN(date.getTime()))return "Date unavailable";
+
+ return date.toLocaleString();
+}
+
+async function loadActivities(user){
+ try{
+  const q=query(
+   collection(db,"activityLogs"),
+   where("userId","==",user.uid)
+  );
+
+  const snapshot=await getDocs(q);
+
+  if(snapshot.empty){
+   statusBox.style.display="none";
+   activityList.innerHTML=`
+    <div class="empty">
+     <div style="font-size:38px">📋</div>
+     <h3>No activities yet</h3>
+     <p>Your recorded activities will appear here.</p>
+    </div>`;
+   return;
+  }
+
+  const activities=snapshot.docs.map(doc=>doc.data());
+
+  activities.sort((a,b)=>{
+   const dateA=a.createdAt?.toMillis
+    ? a.createdAt.toMillis()
+    : new Date(a.createdAt||0).getTime();
+
+   const dateB=b.createdAt?.toMillis
+    ? b.createdAt.toMillis()
+    : new Date(b.createdAt||0).getTime();
+
+   return dateB-dateA;
+  });
+
+  statusBox.style.display="none";
+
+  activityList.innerHTML=activities.map(item=>{
+   const type=activityTypes[item.type]||{
+    icon:"📌",
+    label:"Activity"
+   };
+
+   const description=item.description||type.label;
+
+   return `
+    <div class="activity">
+     <div class="activity-icon">${type.icon}</div>
+     <div class="activity-text">
+      <p>${safeText(description)}</p>
+      <small>${safeText(formatDate(item.createdAt))}</small>
+     </div>
+    </div>`;
+  }).join("");
+
+ }catch(error){
+  console.error(error);
+  statusBox.textContent=
+   "Unable to load activities. Please check your connection and Firestore rules.";
+ }
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  window.location.href="login.html";
+  return;
+ }
+ loadActivities(user);
+});
+</script>
+
+</body>
+</html>
