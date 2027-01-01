@@ -129,7 +129,63 @@ body[dir="rtl"] .menu a,body[dir="rtl"] .menu button{text-align:right}
 .editor-check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
 .editor-save{width:100%;margin-top:16px;background:#087b50;color:white;padding:13px;border-radius:10px;font-size:16px;font-weight:bold}
 .editor-hint{font-size:12px;color:#69756e;margin-top:5px}
-
+/* ROSHAN Facebook-style confirmation popup */
+.roshan-modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.58);
+ z-index:9999;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.roshan-modal.show{display:flex}
+.roshan-modal-box{
+ width:100%;
+ max-width:390px;
+ background:#fff;
+ border-radius:18px;
+ padding:22px;
+ box-shadow:0 12px 40px #0004;
+ animation:roshanPopup .18s ease-out;
+}
+@keyframes roshanPopup{
+ from{opacity:0;transform:scale(.94)}
+ to{opacity:1;transform:scale(1)}
+}
+.roshan-modal-title{
+ font-size:21px;
+ font-weight:bold;
+ margin:0 0 12px;
+ color:#20252a;
+}
+.roshan-modal-message{
+ font-size:15px;
+ line-height:1.6;
+ color:#606770;
+ margin:0 0 22px;
+}
+.roshan-modal-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:10px;
+}
+.roshan-modal-actions button{
+ min-width:90px;
+ padding:11px 17px;
+ border-radius:9px;
+ font-size:15px;
+ font-weight:bold;
+}
+.roshan-cancel{
+ background:#e4e6eb;
+ color:#20252a;
+}
+.roshan-confirm{
+ background:#d93025;
+ color:white;
+}
 </style>
 </head>
 
@@ -264,7 +320,27 @@ body[dir="rtl"] .menu a,body[dir="rtl"] .menu button{text-align:right}
   <button class="editor-save" id="savePostChanges">Save Changes</button>
  </section>
 </div>
+<div class="roshan-modal" id="roshanConfirmModal">
+ <div class="roshan-modal-box">
+  <h2 class="roshan-modal-title" id="roshanModalTitle">
+   Block Member?
+  </h2>
 
+  <p class="roshan-modal-message" id="roshanModalMessage">
+   Are you sure you want to block this member?
+  </p>
+
+  <div class="roshan-modal-actions">
+   <button type="button" class="roshan-cancel" id="roshanModalCancel">
+    Cancel
+   </button>
+
+   <button type="button" class="roshan-confirm" id="roshanModalConfirm">
+    Block
+   </button>
+  </div>
+ </div>
+</div>
 <nav class="bottom-nav">
  <a class="active" href="home.html" aria-label="Home">⌂</a>
  <a href="friends.html" aria-label="Friends">👥</a>
@@ -278,7 +354,8 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
  getFirestore,doc,getDoc,setDoc,collection,addDoc,
- query,orderBy,onSnapshot,serverTimestamp,deleteDoc,updateDoc
+ query,where,getDocs,orderBy,onSnapshot,
+ serverTimestamp,deleteDoc,updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -304,7 +381,39 @@ let stopPostsListener=null;
 let currentLanguage="English";
 
 const el=id=>document.getElementById(id);
+// Facebook-style ROSHAN confirmation popup
+function roshanConfirm(title,message,confirmText="Confirm"){
+ return new Promise(resolve=>{
+  const modal=el("roshanConfirmModal");
+  const titleElement=el("roshanModalTitle");
+  const messageElement=el("roshanModalMessage");
+  const confirmButton=el("roshanModalConfirm");
+  const cancelButton=el("roshanModalCancel");
 
+  titleElement.textContent=title;
+  messageElement.textContent=message;
+  confirmButton.textContent=confirmText;
+  modal.classList.add("show");
+
+  function finish(result){
+   modal.classList.remove("show");
+   confirmButton.removeEventListener("click",yes);
+   cancelButton.removeEventListener("click",no);
+   modal.removeEventListener("click",outside);
+   resolve(result);
+  }
+
+  function yes(){finish(true)}
+  function no(){finish(false)}
+  function outside(event){
+   if(event.target===modal)finish(false);
+  }
+
+  confirmButton.addEventListener("click",yes);
+  cancelButton.addEventListener("click",no);
+  modal.addEventListener("click",outside);
+ });
+}
 const translations={
  English:{
   create:"Create",post:"Post",story:"Story",reel:"Reel",live:"Live",note:"Note",
@@ -856,7 +965,63 @@ function renderPosts(){
      alert("Report could not be submitted. Firestore rules may need to allow reports. Details: "+error.message);
     }
    });
-   popup.append(hideButton,reportButton);
+  const blockButton=document.createElement("button");
+blockButton.type="button";
+blockButton.className="menu-danger";
+blockButton.textContent="🚫 Block Member";
+
+blockButton.addEventListener("click",async()=>{
+ closeMenu();
+
+ if(!post.userId || post.userId===currentUser.uid){
+  alert("You cannot block your own account.");
+  return;
+ }
+
+ const confirmed=await roshanConfirm(
+  "Block "+(post.userName||"this member")+"?",
+  "They will not be able to interact with you through ROSHAN. You can unblock them later from Settings → Blocking.",
+  "Block"
+ );
+
+ if(!confirmed)return;
+
+ blockButton.disabled=true;
+
+ try{
+  const blockId=currentUser.uid+"_"+post.userId;
+
+  await setDoc(doc(db,"blockedUsers",blockId),{
+   blockerId:currentUser.uid,
+   blockedUserId:post.userId,
+   blockedUserName:post.userName||"ROSHAN Member",
+   blockedUserPhoto:post.userPhoto||"",
+   createdAt:serverTimestamp()
+  });
+
+  blockedMemberIds.add(post.userId);
+
+  allPosts=allPosts.filter(
+   item=>item.data.userId!==post.userId
+  );
+
+  renderStories();
+  renderPosts();
+
+  await roshanConfirm(
+   "Member blocked",
+   "This member has been added to your blocked list.",
+   "OK"
+  );
+
+ }catch(error){
+  console.error("Block member:",error);
+  alert("Unable to block this member: "+error.message);
+  blockButton.disabled=false;
+ }
+});
+
+popup.append(hideButton,reportButton,blockButton);
   }
 
   menuButton.addEventListener("click",event=>{
