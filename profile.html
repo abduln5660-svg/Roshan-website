@@ -22,7 +22,69 @@ header h2{margin:0;font-size:23px}
 .container{max-width:850px;margin:20px auto;padding:10px}
 .card{background:white;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0000000d}
 .cover{height:230px;background:linear-gradient(120deg,#087b50,#54bd83);background-size:cover;background-position:center;border-radius:12px}
-.profile-area{text-align:center;padding:0 12px 15px}
+.profile-area{text-align:center;padding:0 12px 15px}.profile-area{
+  position:relative;
+}
+
+.profile-options-wrap{
+  position:absolute;
+  top:5px;
+  right:5px;
+  z-index:30;
+}
+
+.profile-options-button{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#e4e6eb;
+  color:#26332b;
+  font-size:27px;
+  padding:0;
+  margin:0;
+}
+
+.profile-options-menu{
+  display:none;
+  position:absolute;
+  right:0;
+  top:48px;
+  width:min(290px,80vw);
+  background:white;
+  border-radius:12px;
+  box-shadow:0 5px 22px #0003;
+  padding:7px;
+  text-align:left;
+  z-index:100;
+}
+
+.profile-options-menu.show{
+  display:block;
+}
+
+.profile-options-menu button,
+.profile-options-menu a{
+  display:block;
+  width:100%;
+  background:white;
+  color:#26332b;
+  text-align:left;
+  text-decoration:none;
+  padding:14px 12px;
+  margin:0;
+  border-radius:7px;
+  font-size:15px;
+  font-weight:normal;
+}
+
+.profile-options-menu button:hover,
+.profile-options-menu a:hover{
+  background:#edf5f0;
+}
+
+.profile-options-menu .menu-danger{
+  color:#b83232;
+}
 .avatar{width:135px;height:135px;border-radius:50%;object-fit:cover;border:5px solid white;margin-top:-68px;background:#e5eee8}
 h2,h3{margin:10px 0}
 p{line-height:1.5;color:#66736b}
@@ -119,10 +181,47 @@ alt="Profile">
 </button>
 </div>
 
+<div class="profile-options-wrap">
+  <button
+    type="button"
+    class="profile-options-button"
+    id="profileOptionsButton"
+    aria-label="Profile options">
+    ⋯
+  </button>
+
+  <div class="profile-options-menu" id="profileOptionsMenu">
+
+    <a id="reportProfileLink" href="#">
+      🚩 Report Profile
+    </a>
+
+    <a href="help.html">
+      ❤️ Help this Member
+    </a>
+
+    <button type="button" id="blockMemberOption" class="menu-danger">
+      🚫 Block Member
+    </button>
+
+    <button type="button" id="searchProfileOption">
+      🔍 Search
+    </button>
+
+    <a href="friends.html">
+      👥 Invite Friends
+    </a>
+
+    <button type="button" id="shareProfileOption">
+      🔗 Share Profile
+    </button>
+
+  </div>
+</div>
+
 <div class="actions hidden" id="visitorActions">
-<button id="followButton">Follow</button>
-<button id="friendButton" class="secondary">Add Friend</button>
-<button id="blockButton" class="danger">⋯ More</button>
+  <button id="followButton">Follow</button>
+  <button id="friendButton" class="secondary">Add Friend</button>
 </div>
 <div class="tabs">
 <button onclick="showPosts('Posts')">Posts</button>
@@ -280,7 +379,66 @@ async function blockMember() {
   }
 }
 
-el("blockButton").addEventListener("click", blockMember);
+// Facebook-style profile options menu
+el("profileOptionsButton").addEventListener("click", event => {
+  event.stopPropagation();
+  el("profileOptionsMenu").classList.toggle("show");
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".profile-options-wrap")) {
+    el("profileOptionsMenu").classList.remove("show");
+  }
+});
+
+// Report profile
+el("reportProfileLink").href =
+  "report.html?uid=" + encodeURIComponent(profileUserId);
+
+// Block member
+el("blockMemberOption").addEventListener("click", async () => {
+  el("profileOptionsMenu").classList.remove("show");
+  await blockMember();
+});
+
+// Search profile posts
+el("searchProfileOption").addEventListener("click", () => {
+  el("profileOptionsMenu").classList.remove("show");
+
+  const searchText = prompt("Search this member's posts:");
+
+  if (!searchText || !searchText.trim()) return;
+
+  const term = searchText.trim().toLowerCase();
+  const posts = document.querySelectorAll(".post");
+
+  let found = 0;
+
+  posts.forEach(post => {
+    const matches = post.innerText.toLowerCase().includes(term);
+    post.classList.toggle("hidden", !matches);
+    if (matches) found++;
+  });
+
+  alert(found + " matching post(s) found.");
+});
+
+// Share profile
+el("shareProfileOption").addEventListener("click", async () => {
+  el("profileOptionsMenu").classList.remove("show");
+
+  const profileUrl = new URL(
+    "profile.html?uid=" + encodeURIComponent(profileUserId),
+    location.href
+  ).href;
+
+  try {
+    await navigator.clipboard.writeText(profileUrl);
+    alert("Profile link copied successfully!");
+  } catch (error) {
+    prompt("Copy profile link:", profileUrl);
+  }
+});
 const params=new URLSearchParams(location.search);
 const requestedUid=params.get("uid");
 
