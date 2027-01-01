@@ -19,73 +19,22 @@ header h2{margin:0;font-size:23px}
 .menu a,.menu button{display:block;width:100%;text-align:left;padding:12px;color:#26332b;background:white;text-decoration:none;border-radius:7px;margin:0;font-size:15px;font-weight:bold;border:0}
 .menu a:hover,.menu button:hover{background:#eaf5ef}
 .menu .logout{color:#b83232}
+
 .container{max-width:850px;margin:20px auto;padding:10px}
 .card{background:white;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0000000d}
 .cover{height:230px;background:linear-gradient(120deg,#087b50,#54bd83);background-size:cover;background-position:center;border-radius:12px}
-.profile-area{text-align:center;padding:0 12px 15px}.profile-area{
-  position:relative;
-}
-
-.profile-options-wrap{
-  position:absolute;
-  top:5px;
-  right:5px;
-  z-index:30;
-}
-
-.profile-options-button{
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  background:#e4e6eb;
-  color:#26332b;
-  font-size:27px;
-  padding:0;
-  margin:0;
-}
-
-.profile-options-menu{
-  display:none;
-  position:absolute;
-  right:0;
-  top:48px;
-  width:min(290px,80vw);
-  background:white;
-  border-radius:12px;
-  box-shadow:0 5px 22px #0003;
-  padding:7px;
-  text-align:left;
-  z-index:100;
-}
-
-.profile-options-menu.show{
-  display:block;
-}
-
-.profile-options-menu button,
-.profile-options-menu a{
-  display:block;
-  width:100%;
-  background:white;
-  color:#26332b;
-  text-align:left;
-  text-decoration:none;
-  padding:14px 12px;
-  margin:0;
-  border-radius:7px;
-  font-size:15px;
-  font-weight:normal;
-}
-
-.profile-options-menu button:hover,
-.profile-options-menu a:hover{
-  background:#edf5f0;
-}
-
-.profile-options-menu .menu-danger{
-  color:#b83232;
-}
+.profile-area{position:relative;text-align:center;padding:0 12px 15px}
 .avatar{width:135px;height:135px;border-radius:50%;object-fit:cover;border:5px solid white;margin-top:-68px;background:#e5eee8}
+
+.profile-options-wrap{position:absolute;top:5px;right:5px;z-index:30}
+.profile-options-button{width:44px;height:44px;border-radius:50%;background:#e4e6eb;color:#26332b;font-size:27px;padding:0;margin:0}
+.profile-options-menu{display:none;position:absolute;right:0;top:48px;width:min(290px,80vw);max-height:70vh;overflow:auto;background:white;border-radius:12px;box-shadow:0 5px 22px #0003;padding:7px;text-align:left;z-index:100}
+.profile-options-menu.show{display:block}
+.profile-options-menu button,.profile-options-menu a{display:block;width:100%;background:white;color:#26332b;text-align:left;text-decoration:none;padding:13px 12px;margin:0;border-radius:7px;font-size:15px;font-weight:normal;border:0}
+.profile-options-menu button:hover,.profile-options-menu a:hover{background:#edf5f0}
+.profile-options-menu .menu-danger{color:#b83232}
+.owner-menu-item.hidden,.visitor-menu-item.hidden{display:none!important}
+
 h2,h3{margin:10px 0}
 p{line-height:1.5;color:#66736b}
 button{border:0;border-radius:8px;padding:11px 17px;margin:5px;background:#087b50;color:white;font-size:14px;font-weight:bold;cursor:pointer}
@@ -98,6 +47,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .tabs{display:flex;justify-content:space-around;border-top:1px solid #eee;padding-top:12px;margin-top:10px}
 .tabs button{background:transparent;color:#087b50;font-size:16px}
 .hidden{display:none!important}
+
 .post{border-top:1px solid #e5e9e6;padding:16px 0;position:relative}
 .post-head{display:flex;align-items:center;gap:10px}
 .post-avatar{width:43px;height:43px;border-radius:50%;object-fit:cover}
@@ -108,7 +58,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .post-menu-button{background:#eef1ef;color:#26332b;border-radius:50%;width:40px;height:40px;padding:0;font-size:24px;margin:0}
 .post-menu{display:none;position:absolute;right:0;top:44px;width:min(270px,78vw);max-height:70vh;overflow:auto;background:white;border-radius:12px;box-shadow:0 5px 22px #0003;padding:7px;z-index:50}
 .post-menu.show{display:block}
-.post-menu button,.post-menu a{display:block;width:100%;margin:0;padding:11px 12px;text-align:left;background:white;color:#26332b;border-radius:7px;text-decoration:none;font-size:14px}
+.post-menu button,.post-menu a{display:block;width:100%;margin:0;padding:11px 12px;text-align:left;background:white;color:#26332b;border-radius:7px;text-decoration:none;font-size:14px;border:0}
 .post-menu button:hover,.post-menu a:hover{background:#edf5f0}
 .post-menu .menu-danger{color:#b83232}
 .post-actions{display:flex;gap:5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0;margin-top:12px}
@@ -135,13 +85,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </head>
 
 <body>
-
 <header>
 <h2>ROSHAN ❤️</h2>
-
 <div class="menu-wrap">
 <button class="menu-btn" id="menuButton" aria-label="Open menu">☰</button>
-
 <div class="menu" id="mainMenu">
 <a href="home.html">🏠 Home</a>
 <a href="dashboard.html">📊 Dashboard</a>
@@ -154,19 +101,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </header>
 
 <div class="container">
-
 <div class="card">
-
 <div class="cover" id="coverPhoto"></div>
 
 <div class="profile-area">
-
-<img id="profilePhoto" class="avatar"
-src="https://placehold.co/140x140?text=Profile"
-alt="Profile">
-
+<img id="profilePhoto" class="avatar" src="https://placehold.co/140x140?text=Profile" alt="Profile">
 <h2 id="displayName">Loading Profile...</h2>
-
 <p id="bioText">Welcome to ROSHAN Community</p>
 
 <div class="stats">
@@ -176,59 +116,46 @@ alt="Profile">
 </div>
 
 <div class="actions hidden" id="ownerActions">
-<button type="button" onclick="location.href='edit-profile.html'">
-✏️ Edit Profile
-</button>
+<button type="button" onclick="location.href='edit-profile.html'">✏️ Edit Profile</button>
 </div>
 
+<!-- Profile three-dot menu -->
 <div class="profile-options-wrap">
-  <button
-    type="button"
-    class="profile-options-button"
-    id="profileOptionsButton"
-    aria-label="Profile options">
-    ⋯
-  </button>
+<button type="button" class="profile-options-button" id="profileOptionsButton" aria-label="Profile options">⋯</button>
 
-  <div class="profile-options-menu" id="profileOptionsMenu">
+<div class="profile-options-menu" id="profileOptionsMenu">
 
-    <a id="reportProfileLink" href="#">
-      🚩 Report Profile
-    </a>
+<!-- Menu shown on your own profile -->
+<div class="owner-menu-item hidden">
+<a href="edit-profile.html">✏️ Edit Profile</a>
+<a href="setting.html">⚙️ Settings</a>
+<button type="button" id="searchProfileOption">🔍 Search Profile</button>
+<button type="button" id="shareProfileOption">🔗 Copy Profile Link</button>
+</div>
 
-    <a href="help.html">
-      ❤️ Help this Member
-    </a>
+<!-- Menu shown on another member's profile -->
+<div class="visitor-menu-item hidden">
+<a id="reportProfileLink" href="#">🚩 Report Profile</a>
+<a href="help.html">❤️ Help this Member</a>
+<button type="button" id="blockMemberOption" class="menu-danger">🚫 Block Member</button>
+<button type="button" id="searchProfileOptionVisitor">🔍 Search Profile</button>
+<a href="friends.html">👥 Invite Friends</a>
+<button type="button" id="shareProfileOptionVisitor">🔗 Copy Profile Link</button>
+</div>
 
-    <button type="button" id="blockMemberOption" class="menu-danger">
-      🚫 Block Member
-    </button>
-
-    <button type="button" id="searchProfileOption">
-      🔍 Search
-    </button>
-
-    <a href="friends.html">
-      👥 Invite Friends
-    </a>
-
-    <button type="button" id="shareProfileOption">
-      🔗 Share Profile
-    </button>
-
-  </div>
+</div>
 </div>
 
 <div class="actions hidden" id="visitorActions">
-  <button id="followButton">Follow</button>
-  <button id="friendButton" class="secondary">Add Friend</button>
+<button id="followButton">Follow</button>
+<button id="friendButton" class="secondary">Add Friend</button>
 </div>
+
 <div class="tabs">
 <button onclick="showPosts('Posts')">Posts</button>
 <button onclick="showPosts('Photos')">Photos</button>
 <button onclick="showPosts('Reels')">Reels</button>
 </div>
-
 </div>
 </div>
 
@@ -241,15 +168,11 @@ alt="Profile">
 <h3 id="postsHeading">Posts</h3>
 <div id="postsFeed">Loading posts...</div>
 </div>
-
 </div>
 
 <script type="module">
-
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-
 import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-
 import{
 getFirestore,doc,getDoc,setDoc,addDoc,collection,
 query,where,getDocs,onSnapshot,serverTimestamp,
@@ -278,255 +201,220 @@ let stopPostsListener=null;
 let stopRequestsListener=null;
 let nestedListeners=[];
 let activeTab="Posts";
-// BLOCKING SYSTEM
-let isBlockedByMe = false;
-let isBlockedByThem = false;
+let isBlockedByMe=false;
+let isBlockedByThem=false;
 
-function blockDocumentId(blockerId, blockedId) {
-  return blockerId + "_" + blockedId;
+const params=new URLSearchParams(location.search);
+const requestedUid=params.get("uid");
+const localKey="roshan_profile_post_preferences_v1";
+
+function blockDocumentId(blockerId,blockedId){
+return blockerId+"_"+blockedId;
 }
 
-async function checkBlockStatus() {
-  const myBlockId = blockDocumentId(
-    currentUser.uid,
-    profileUserId
-  );
+async function checkBlockStatus(){
+const myBlockId=blockDocumentId(currentUser.uid,profileUserId);
+const theirBlockId=blockDocumentId(profileUserId,currentUser.uid);
 
-  const theirBlockId = blockDocumentId(
-    profileUserId,
-    currentUser.uid
-  );
+const[myBlock,theirBlock]=await Promise.all([
+getDoc(doc(db,"blockedUsers",myBlockId)),
+getDoc(doc(db,"blockedUsers",theirBlockId))
+]);
 
-  const [myBlock, theirBlock] = await Promise.all([
-    getDoc(doc(db, "blockedUsers", myBlockId)),
-    getDoc(doc(db, "blockedUsers", theirBlockId))
-  ]);
-
-  isBlockedByMe = myBlock.exists();
-  isBlockedByThem = theirBlock.exists();
-
-  return isBlockedByMe || isBlockedByThem;
+isBlockedByMe=myBlock.exists();
+isBlockedByThem=theirBlock.exists();
+return isBlockedByMe||isBlockedByThem;
 }
 
-async function blockMember() {
-  if (isOwner) return;
+async function blockMember(){
+if(isOwner)return;
 
-  if (!confirm(
-    "Are you sure you want to block this member? They will not be able to interact with you."
-  )) return;
+if(!confirm("Are you sure you want to block this member? They will not be able to interact with you."))return;
 
-  const button = el("blockButton");
-  button.disabled = true;
-  button.textContent = "Blocking...";
+const button=el("blockMemberOption");
+button.disabled=true;
+button.textContent="Blocking...";
 
-  try {
-    const blockId = blockDocumentId(
-      currentUser.uid,
-      profileUserId
-    );
+try{
+const blockId=blockDocumentId(currentUser.uid,profileUserId);
 
-    await setDoc(doc(db, "blockedUsers", blockId), {
-      blockerId: currentUser.uid,
-      blockedUserId: profileUserId,
-      createdAt: serverTimestamp()
-    });
-
-    // Remove your own follow relationship
-    const myFollowId = currentUser.uid + "_" + profileUserId;
-
-    await deleteDoc(
-      doc(db, "follows", myFollowId)
-    ).catch(() => {});
-
-    // Remove friend requests involving these two members
-    const requests = await getDocs(query(
-      collection(db, "friendRequests"),
-      where("senderId", "==", currentUser.uid),
-      where("receiverId", "==", profileUserId)
-    ));
-
-    for (const request of requests.docs) {
-      await deleteDoc(request.ref);
-    }
-
-    const incoming = await getDocs(query(
-      collection(db, "friendRequests"),
-      where("senderId", "==", profileUserId),
-      where("receiverId", "==", currentUser.uid)
-    ));
-
-    for (const request of incoming.docs) {
-      await deleteDoc(request.ref);
-    }
-
-    // Remove existing friendship if present
-    const ids = [currentUser.uid, profileUserId].sort();
-    const friendshipId = ids.join("_");
-
-    await deleteDoc(
-      doc(db, "friendships", friendshipId)
-    ).catch(() => {});
-
-    alert("Member blocked successfully.");
-
-    location.reload();
-
-  } catch (error) {
-    console.error("Block error:", error);
-    alert("Could not block this member: " + error.message);
-    button.disabled = false;
-    button.textContent = "⋯ More";
-  }
-}
-
-// Facebook-style profile options menu
-el("profileOptionsButton").addEventListener("click", event => {
-  event.stopPropagation();
-  el("profileOptionsMenu").classList.toggle("show");
+await setDoc(doc(db,"blockedUsers",blockId),{
+blockerId:currentUser.uid,
+blockedUserId:profileUserId,
+createdAt:serverTimestamp()
 });
 
-document.addEventListener("click", event => {
-  if (!event.target.closest(".profile-options-wrap")) {
-    el("profileOptionsMenu").classList.remove("show");
-  }
+const myFollowId=currentUser.uid+"_"+profileUserId;
+await deleteDoc(doc(db,"follows",myFollowId)).catch(()=>{});
+
+const requests=await getDocs(query(
+collection(db,"friendRequests"),
+where("senderId","==",currentUser.uid),
+where("receiverId","==",profileUserId)
+));
+
+for(const request of requests.docs){
+await deleteDoc(request.ref);
+}
+
+const incoming=await getDocs(query(
+collection(db,"friendRequests"),
+where("senderId","==",profileUserId),
+where("receiverId","==",currentUser.uid)
+));
+
+for(const request of incoming.docs){
+await deleteDoc(request.ref);
+}
+
+const ids=[currentUser.uid,profileUserId].sort();
+await deleteDoc(doc(db,"friendships",ids.join("_"))).catch(()=>{});
+
+alert("Member blocked successfully.");
+location.reload();
+
+}catch(error){
+console.error("Block error:",error);
+alert("Could not block this member: "+error.message);
+button.disabled=false;
+button.textContent="🚫 Block Member";
+}
+}
+
+// Profile menu open/close
+el("profileOptionsButton").addEventListener("click",event=>{
+event.stopPropagation();
+el("profileOptionsMenu").classList.toggle("show");
 });
 
-// Report profile
-el("reportProfileLink").href =
-  "report.html?uid=" + encodeURIComponent(profileUserId);
-
-// Block member
-el("blockMemberOption").addEventListener("click", async () => {
-  el("profileOptionsMenu").classList.remove("show");
-  await blockMember();
+document.addEventListener("click",event=>{
+if(!event.target.closest(".profile-options-wrap")){
+el("profileOptionsMenu").classList.remove("show");
+}
 });
 
 // Search profile posts
-el("searchProfileOption").addEventListener("click", () => {
-  el("profileOptionsMenu").classList.remove("show");
+function openProfileSearch(){
+el("profileOptionsMenu").classList.remove("show");
+const searchText=prompt("Search this member's posts:");
+if(!searchText||!searchText.trim())return;
 
-  const searchText = prompt("Search this member's posts:");
+const term=searchText.trim().toLowerCase();
+const posts=document.querySelectorAll(".post");
+let found=0;
 
-  if (!searchText || !searchText.trim()) return;
-
-  const term = searchText.trim().toLowerCase();
-  const posts = document.querySelectorAll(".post");
-
-  let found = 0;
-
-  posts.forEach(post => {
-    const matches = post.innerText.toLowerCase().includes(term);
-    post.classList.toggle("hidden", !matches);
-    if (matches) found++;
-  });
-
-  alert(found + " matching post(s) found.");
+posts.forEach(post=>{
+const matches=post.innerText.toLowerCase().includes(term);
+post.classList.toggle("hidden",!matches);
+if(matches)found++;
 });
 
-// Share profile
-el("shareProfileOption").addEventListener("click", async () => {
-  el("profileOptionsMenu").classList.remove("show");
+alert(found+" matching post(s) found.");
+}
 
-  const profileUrl = new URL(
-    "profile.html?uid=" + encodeURIComponent(profileUserId),
-    location.href
-  ).href;
+el("searchProfileOption").addEventListener("click",openProfileSearch);
+el("searchProfileOptionVisitor").addEventListener("click",openProfileSearch);
 
-  try {
-    await navigator.clipboard.writeText(profileUrl);
-    alert("Profile link copied successfully!");
-  } catch (error) {
-    prompt("Copy profile link:", profileUrl);
-  }
+// Copy profile link
+async function copyProfileLink(){
+el("profileOptionsMenu").classList.remove("show");
+
+const profileUrl=new URL(
+"profile.html?uid="+encodeURIComponent(profileUserId),
+location.href
+).href;
+
+try{
+await navigator.clipboard.writeText(profileUrl);
+alert("Profile link copied successfully!");
+}catch(error){
+prompt("Copy profile link:",profileUrl);
+}
+}
+
+el("shareProfileOption").addEventListener("click",copyProfileLink);
+el("shareProfileOptionVisitor").addEventListener("click",copyProfileLink);
+
+el("blockMemberOption").addEventListener("click",async()=>{
+el("profileOptionsMenu").classList.remove("show");
+await blockMember();
 });
-const params=new URLSearchParams(location.search);
-const requestedUid=params.get("uid");
-
-const localKey="roshan_profile_post_preferences_v1";
 
 function readPrefs(){
 try{return JSON.parse(localStorage.getItem(localKey)||"{}")}
 catch{return{}}
 }
 
-function writePrefs(v){
-localStorage.setItem(localKey,JSON.stringify(v))
+function writePrefs(value){
+localStorage.setItem(localKey,JSON.stringify(value));
 }
 
 function prefKey(postId){
-return currentUser.uid+"_"+postId
+return currentUser.uid+"_"+postId;
 }
 
 function getPref(postId){
-const p=readPrefs();
-return p[prefKey(postId)]||{}
+const prefs=readPrefs();
+return prefs[prefKey(postId)]||{};
 }
 
 function setPref(postId,patch){
-const p=readPrefs();
-const k=prefKey(postId);
-p[k]={...(p[k]||{}),...patch};
-writePrefs(p)
+const prefs=readPrefs();
+const key=prefKey(postId);
+prefs[key]={...(prefs[key]||{}),...patch};
+writePrefs(prefs);
 }
 
 function closeAllPostMenus(){
-document.querySelectorAll(".post-menu.show").forEach(m=>m.classList.remove("show"))
+document.querySelectorAll(".post-menu.show").forEach(menu=>menu.classList.remove("show"));
 }
 
 el("menuButton").addEventListener("click",()=>{
-el("mainMenu").classList.toggle("show")
+el("mainMenu").classList.toggle("show");
 });
 
 document.addEventListener("click",event=>{
 if(!event.target.closest(".menu-wrap")){
-el("mainMenu").classList.remove("show")
+el("mainMenu").classList.remove("show");
 }
 if(!event.target.closest(".post-top-menu")){
-closeAllPostMenus()
+closeAllPostMenus();
 }
 });
 
 window.showPosts=(tab="Posts")=>{
 activeTab=tab;
 el("postsHeading").textContent=tab;
-startPostsFeed()
+startPostsFeed();
 };
 
 async function loadProfile(){
-
 let data={};
 
 try{
 const snap=await getDoc(doc(db,"profiles",profileUserId));
-if(snap.exists())data=snap.data()
+if(snap.exists())data=snap.data();
 }catch(error){
-console.error("Profile document:",error)
+console.error("Profile document:",error);
 }
 
-const name=
-data.name||
-data.displayName||
-data.fullName||
+const name=data.name||data.displayName||data.fullName||
 (isOwner?(currentUser.displayName||"ROSHAN Member"):"ROSHAN Member");
 
-const photo=
-data.profileURL||
-data.photoURL||
-(isOwner?currentUser.photoURL:"");
+const photo=data.profileURL||data.photoURL||(isOwner?currentUser.photoURL:"");
 
 el("displayName").textContent=name;
 el("bioText").textContent=data.bio||"Welcome to ROSHAN Community";
 el("profilePhoto").src=photo||"https://placehold.co/140x140?text=Profile";
 
 if(data.coverURL){
-el("coverPhoto").style.backgroundImage=`url("${data.coverURL}")`
+el("coverPhoto").style.backgroundImage=`url("${data.coverURL}")`;
 }
 
-await loadCounts()
+await loadCounts();
 }
 
 async function loadCounts(){
-
 const tasks=[
 ["followersCount",()=>getDocs(query(collection(db,"follows"),where("followingId","==",profileUserId)))],
 ["followingCount",()=>getDocs(query(collection(db,"follows"),where("followerId","==",profileUserId)))],
@@ -535,24 +423,23 @@ const tasks=[
 
 for(const[id,run]of tasks){
 try{
-el(id).textContent=(await run()).size
+el(id).textContent=(await run()).size;
 }catch(error){
 console.error(id,error);
-el(id).textContent="—"
+el(id).textContent="—";
 }
 }
 }
 
 async function setupVisitorButtons(){
-
 const followId=currentUser.uid+"_"+profileUserId;
 const followRef=doc(db,"follows",followId);
 
 try{
 const existing=await getDoc(followRef);
-el("followButton").textContent=existing.exists()?"Following":"Follow"
+el("followButton").textContent=existing.exists()?"Following":"Follow";
 }catch(error){
-console.warn("Follow status:",error)
+console.warn("Follow status:",error);
 }
 
 el("followButton").onclick=async()=>{
@@ -564,42 +451,33 @@ const snap=await getDoc(followRef);
 
 if(snap.exists()){
 await deleteDoc(followRef);
-button.textContent="Follow"
+button.textContent="Follow";
 }else{
 await setDoc(followRef,{
 followerId:currentUser.uid,
 followingId:profileUserId,
 createdAt:serverTimestamp()
 });
-button.textContent="Following"
+button.textContent="Following";
 }
-
-await loadCounts()
-
+await loadCounts();
 }catch(error){
-alert("Follow error: "+error.message)
+alert("Follow error: "+error.message);
 }
-
-button.disabled=false
+button.disabled=false;
 };
 
 try{
-
-const outgoingQuery=query(
-collection(db,"friendRequests"),
+const outgoingQuery=query(collection(db,"friendRequests"),
 where("senderId","==",currentUser.uid),
-where("receiverId","==",profileUserId)
-);
+where("receiverId","==",profileUserId));
 
-const incomingQuery=query(
-collection(db,"friendRequests"),
+const incomingQuery=query(collection(db,"friendRequests"),
 where("senderId","==",profileUserId),
-where("receiverId","==",currentUser.uid)
-);
+where("receiverId","==",currentUser.uid));
 
 const[outgoing,incoming]=await Promise.all([
-getDocs(outgoingQuery),
-getDocs(incomingQuery)
+getDocs(outgoingQuery),getDocs(incomingQuery)
 ]);
 
 if(!outgoing.empty){
@@ -607,42 +485,33 @@ const request=outgoing.docs[0];
 const status=request.data().status;
 el("friendButton").textContent=status==="accepted"?"Friends":"Request Sent";
 if(status==="accepted")return;
-
 }else if(!incoming.empty&&incoming.docs[0].data().status==="pending"){
 el("friendButton").textContent="Accept Request";
 el("friendButton").onclick=()=>acceptRequest(incoming.docs[0].id);
 return;
-
 }else{
-el("friendButton").textContent="Add Friend"
+el("friendButton").textContent="Add Friend";
 }
-
 }catch(error){
 console.error("Friend request lookup:",error);
-el("friendButton").textContent="Add Friend"
+el("friendButton").textContent="Add Friend";
 }
 
 el("friendButton").onclick=async()=>{
-
 const button=el("friendButton");
 button.disabled=true;
 
 try{
-
-const q=query(
-collection(db,"friendRequests"),
+const q=query(collection(db,"friendRequests"),
 where("senderId","==",currentUser.uid),
-where("receiverId","==",profileUserId)
-);
+where("receiverId","==",profileUserId));
 
 const existing=await getDocs(q);
 
 if(!existing.empty){
 const request=existing.docs[0];
 button.textContent=request.data().status==="accepted"?"Friends":"Request Sent";
-
 }else{
-
 const requestId=currentUser.uid+"_"+profileUserId;
 
 await setDoc(doc(db,"friendRequests",requestId),{
@@ -653,35 +522,28 @@ status:"pending",
 createdAt:serverTimestamp()
 });
 
-button.textContent="Request Sent"
+button.textContent="Request Sent";
 }
-
 }catch(error){
-alert("Friend request error: "+error.message)
+alert("Friend request error: "+error.message);
 }
-
-button.disabled=false
-}
+button.disabled=false;
+};
 }
 
 async function acceptRequest(requestId){
-
 try{
-
 const ref=doc(db,"friendRequests",requestId);
 const snap=await getDoc(ref);
-
 if(!snap.exists())return;
 
 const data=snap.data();
-
 if(data.receiverId!==currentUser.uid){
 alert("This request is not for your account.");
-return
+return;
 }
 
 await updateDoc(ref,{status:"accepted"});
-
 const ids=[data.senderId,data.receiverId].sort();
 
 await setDoc(doc(db,"friendships",ids.join("_")),{
@@ -691,25 +553,20 @@ createdAt:serverTimestamp()
 
 alert("Friend request accepted!");
 await loadCounts();
-location.reload()
-
+location.reload();
 }catch(error){
-alert("Could not accept request: "+error.message)
+alert("Could not accept request: "+error.message);
 }
 }
 
 function listenForRequests(){
-
 if(stopRequestsListener)stopRequestsListener();
 
-const requestsQuery=query(
-collection(db,"friendRequests"),
+const requestsQuery=query(collection(db,"friendRequests"),
 where("receiverId","==",currentUser.uid),
-where("status","==","pending")
-);
+where("status","==","pending"));
 
 stopRequestsListener=onSnapshot(requestsQuery,snapshot=>{
-
 const panel=el("requestsPanel");
 const list=el("requestsList");
 
@@ -717,7 +574,6 @@ panel.classList.toggle("hidden",snapshot.empty);
 list.replaceChildren();
 
 snapshot.forEach(requestDoc=>{
-
 const data=requestDoc.data();
 const item=document.createElement("div");
 item.className="post";
@@ -732,122 +588,97 @@ accept.onclick=()=>acceptRequest(requestDoc.id);
 const decline=document.createElement("button");
 decline.textContent="Delete";
 decline.className="danger";
-
 decline.onclick=async()=>{
 try{
-await deleteDoc(doc(db,"friendRequests",requestDoc.id))
+await deleteDoc(doc(db,"friendRequests",requestDoc.id));
 }catch(error){
-alert(error.message)
+alert(error.message);
 }
 };
 
 item.append(label,accept,decline);
-list.append(item)
-
-})
-
+list.append(item);
+});
 },error=>{
 console.error("Friend requests:",error);
-el("requestsList").textContent="Could not load requests: "+error.message
-})
+el("requestsList").textContent="Could not load requests: "+error.message;
+});
 }
 
 function addMenuItem(menu,label,handler,danger=false){
+const button=document.createElement("button");
+button.type="button";
+button.textContent=label;
+if(danger)button.classList.add("menu-danger");
 
-const b=document.createElement("button");
-b.type="button";
-b.textContent=label;
-
-if(danger)b.classList.add("menu-danger");
-
-b.addEventListener("click",async()=>{
+button.addEventListener("click",async()=>{
 menu.classList.remove("show");
-await handler()
+await handler();
 });
-
-menu.append(b)
+menu.append(button);
 }
 
 function addMenuLink(menu,label,url){
-
-const a=document.createElement("a");
-a.href=url;
-a.textContent=label;
-menu.append(a)
+const link=document.createElement("a");
+link.href=url;
+link.textContent=label;
+menu.append(link);
 }
 
 async function copyPostLink(postId){
-
 const url=new URL("home.html",location.href);
 url.hash="post-"+postId;
 
 try{
 await navigator.clipboard.writeText(url.href);
-alert("Post link copied!")
+alert("Post link copied!");
 }catch{
-prompt("Copy this post link:",url.href)
+prompt("Copy this post link:",url.href);
 }
 }
 
 async function ownerAction(postId,action){
-
 const ref=doc(db,"posts",postId);
 
 try{
-
 if(action==="delete"){
 if(!confirm("Move this post to Trash?"))return;
-await updateDoc(ref,{
-isTrashed:true,
-trashedAt:serverTimestamp()
-});
-return
+await updateDoc(ref,{isTrashed:true,trashedAt:serverTimestamp()});
+return;
 }
 
 if(action==="archive"){
-await updateDoc(ref,{
-isArchived:true,
-archivedAt:serverTimestamp()
-});
-return
+await updateDoc(ref,{isArchived:true,archivedAt:serverTimestamp()});
+return;
 }
 
 if(action==="pin"){
-const p=await getDoc(ref);
-await updateDoc(ref,{
-isPinned:!(p.data()?.isPinned===true)
-});
-return
+const postSnap=await getDoc(ref);
+await updateDoc(ref,{isPinned:!(postSnap.data()?.isPinned===true)});
+return;
 }
 
 if(action==="comments"){
-const p=await getDoc(ref);
-await updateDoc(ref,{
-commentsDisabled:!(p.data()?.commentsDisabled===true)
-});
-return
+const postSnap=await getDoc(ref);
+await updateDoc(ref,{commentsDisabled:!(postSnap.data()?.commentsDisabled===true)});
+return;
 }
-
 }catch(error){
-alert("Could not update post: "+error.message)
+alert("Could not update post: "+error.message);
 }
 }
 
 function buildPostMenu(menu,postId,post,isMine){
-
 if(isMine){
-
 addMenuLink(menu,"✏️ Edit Post","edit-post.html?postId="+encodeURIComponent(postId));
 
 addMenuItem(menu,"🔖 Save Post",()=>{
 setPref(postId,{saved:true});
-alert("Saved on this device.")
+alert("Saved on this device.");
 });
 
 addMenuLink(menu,"🔒 Edit Privacy","edit-privacy.html?postId="+encodeURIComponent(postId));
-
 addMenuItem(menu,"📦 Move to Archive",()=>ownerAction(postId,"archive"));
-
 addMenuItem(menu,"🗑️ Move to Trash",()=>ownerAction(postId,"delete"),true);
 
 addMenuItem(menu,post.isPinned?"📌 Unpin Post":"📌 Pin Post",()=>ownerAction(postId,"pin"));
@@ -856,41 +687,38 @@ addMenuItem(menu,post.commentsDisabled?"💬 Turn On Commenting":"💬 Turn Off 
 
 addMenuItem(menu,"🔔 Turn Off Notifications",()=>{
 setPref(postId,{notifications:false});
-alert("Post notifications turned off on this device.")
+alert("Post notifications turned off on this device.");
 });
 
 addMenuItem(menu,"🔗 Copy Link",()=>copyPostLink(postId));
-
 }else{
-
 addMenuItem(menu,"🔖 Save Post",()=>{
 setPref(postId,{saved:true});
-alert("Saved on this device.")
+alert("Saved on this device.");
 });
 
 addMenuItem(menu,"🙈 Hide Post",()=>{
 setPref(postId,{hidden:true});
 const card=document.getElementById("post-"+postId);
-if(card)card.remove()
+if(card)card.remove();
 });
 
 addMenuItem(menu,"💤 Snooze Member for 30 days",()=>{
 setPref(postId,{snoozedUntil:Date.now()+30*86400000});
 const card=document.getElementById("post-"+postId);
 if(card)card.remove();
-alert("This member's posts are snoozed on this device for 30 days.")
+alert("This member's posts are snoozed on this device for 30 days.");
 });
 
 addMenuItem(menu,"➖ Unfollow Member",async()=>{
 const followId=currentUser.uid+"_"+post.userId;
-
 if(confirm("Unfollow this member?")){
 try{
 await deleteDoc(doc(db,"follows",followId));
 alert("Unfollowed.");
-await loadCounts()
+await loadCounts();
 }catch(error){
-alert("Unfollow failed: "+error.message)
+alert("Unfollow failed: "+error.message);
 }
 }
 });
@@ -899,24 +727,19 @@ addMenuLink(menu,"🚩 Report Post","report.html?postId="+encodeURIComponent(pos
 
 addMenuItem(menu,"🔔 Turn On Notifications",()=>{
 setPref(postId,{notifications:true});
-alert("Notifications preference saved on this device.")
+alert("Notifications preference saved on this device.");
 });
 
-addMenuItem(menu,"🔗 Copy Link",()=>copyPostLink(postId))
+addMenuItem(menu,"🔗 Copy Link",()=>copyPostLink(postId));
 }
 }
 
 function startPostsFeed(){
-
 if(stopPostsListener)stopPostsListener();
 
-const postsQuery=query(
-collection(db,"posts"),
-where("userId","==",profileUserId)
-);
+const postsQuery=query(collection(db,"posts"),where("userId","==",profileUserId));
 
 stopPostsListener=onSnapshot(postsQuery,snapshot=>{
-
 const feed=el("postsFeed");
 feed.replaceChildren();
 
@@ -924,31 +747,28 @@ nestedListeners.forEach(stop=>stop());
 nestedListeners=[];
 
 let docs=snapshot.docs.sort((a,b)=>
-(b.data().createdAt?.toMillis?.()||0)-
-(a.data().createdAt?.toMillis?.()||0)
+(b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0)
 );
 
 if(activeTab==="Photos"){
-docs=docs.filter(d=>d.data().mediaType==="image")
+docs=docs.filter(d=>d.data().mediaType==="image");
 }
-
 if(activeTab==="Reels"){
-docs=docs.filter(d=>d.data().postType==="Reel"&&d.data().mediaType==="video")
+docs=docs.filter(d=>d.data().postType==="Reel"&&d.data().mediaType==="video");
 }
 
 docs=docs.filter(d=>{
-const p=d.data();
+const post=d.data();
 const prefs=getPref(d.id);
-return !p.isTrashed&&!p.isArchived&&!prefs.hidden&&!(prefs.snoozedUntil>Date.now())
+return !post.isTrashed&&!post.isArchived&&!prefs.hidden&&!(prefs.snoozedUntil>Date.now());
 });
 
 if(docs.length===0){
 feed.textContent=activeTab==="Posts"?"No posts yet.":"No "+activeTab.toLowerCase()+" yet.";
-return
+return;
 }
 
 docs.forEach(postDoc=>{
-
 const post=postDoc.data();
 const postId=postDoc.id;
 
@@ -960,7 +780,7 @@ if(post.isPinned&&isOwner){
 const pin=document.createElement("div");
 pin.className="pinned-label";
 pin.textContent="📌 Pinned post";
-card.append(pin)
+card.append(pin);
 }
 
 const head=document.createElement("div");
@@ -976,12 +796,11 @@ name.className="post-name";
 name.textContent=post.userName||"ROSHAN Member";
 
 const openProfile=()=>{
-location.href="profile.html?uid="+encodeURIComponent(post.userId)
+location.href="profile.html?uid="+encodeURIComponent(post.userId);
 };
 
 avatar.addEventListener("click",openProfile);
 name.addEventListener("click",openProfile);
-
 head.append(avatar,name);
 
 const topMenu=document.createElement("div");
@@ -995,16 +814,15 @@ menuButton.setAttribute("aria-label","Post options");
 
 const menu=document.createElement("div");
 menu.className="post-menu";
-
 const mine=post.userId===currentUser.uid;
 
 buildPostMenu(menu,postId,post,mine);
 
-menuButton.onclick=e=>{
-e.stopPropagation();
+menuButton.onclick=event=>{
+event.stopPropagation();
 const wasOpen=menu.classList.contains("show");
 closeAllPostMenus();
-if(!wasOpen)menu.classList.add("show")
+if(!wasOpen)menu.classList.add("show");
 };
 
 topMenu.append(menuButton,menu);
@@ -1015,28 +833,23 @@ if(post.text){
 const content=document.createElement("div");
 content.className="post-text";
 content.textContent=post.text;
-card.append(content)
+card.append(content);
 }
 
 if(post.mediaURL){
-
 if(post.mediaType==="video"){
-
 const video=document.createElement("video");
 video.className="post-media";
 video.src=post.mediaURL;
 video.controls=true;
 video.playsInline=true;
-card.append(video)
-
+card.append(video);
 }else{
-
 const image=document.createElement("img");
 image.className="post-media";
 image.src=post.mediaURL;
 image.alt="Post image";
-card.append(image)
-
+card.append(image);
 }
 }
 
@@ -1045,7 +858,6 @@ stats.className="post-stats";
 
 const likesText=document.createElement("span");
 const commentsText=document.createElement("span");
-
 stats.append(likesText,document.createTextNode(" · "),commentsText);
 card.append(stats);
 
@@ -1085,27 +897,20 @@ const commentsRef=collection(db,"posts",postId,"comments");
 const myLike=doc(db,"posts",postId,"likes",currentUser.uid);
 
 const stopLike=onSnapshot(likesRef,snap=>{
-
 likesText.textContent=snap.size+" Likes";
-
 const liked=snap.docs.some(d=>d.id===currentUser.uid);
-
 like.textContent=liked?"👍 Liked":"👍 Like";
-like.classList.toggle("active",liked)
-
+like.classList.toggle("active",liked);
 },error=>console.error("Likes:",error));
 
 nestedListeners.push(stopLike);
 
 const stopComments=onSnapshot(commentsRef,snap=>{
-
 commentsText.textContent=snap.size+" Comments";
 commentList.replaceChildren();
 
 snap.forEach(c=>{
-
 const data=c.data();
-
 const item=document.createElement("div");
 item.className="comment-item";
 
@@ -1115,193 +920,165 @@ author.textContent=data.userName||"ROSHAN Member";
 
 const body=document.createElement("div");
 body.textContent=data.text||"";
-
 item.append(author,body);
 
 if(data.userId===currentUser.uid){
-
 const remove=document.createElement("button");
 remove.className="secondary";
 remove.textContent="Delete comment";
-
 remove.onclick=async()=>{
 try{
-await deleteDoc(doc(db,"posts",postId,"comments",c.id))
+await deleteDoc(doc(db,"posts",postId,"comments",c.id));
 }catch(error){
-alert(error.message)
+alert(error.message);
 }
 };
-
-item.append(remove)
+item.append(remove);
 }
-
-commentList.append(item)
-
-})
-
+commentList.append(item);
+});
 },error=>console.error("Comments:",error));
 
 nestedListeners.push(stopComments);
 
 like.onclick=async()=>{
-
 like.disabled=true;
-
 try{
-
 const existing=await getDoc(myLike);
-
 if(existing.exists()){
-await deleteDoc(myLike)
+await deleteDoc(myLike);
 }else{
-await setDoc(myLike,{
-userId:currentUser.uid,
-createdAt:serverTimestamp()
-})
+await setDoc(myLike,{userId:currentUser.uid,createdAt:serverTimestamp()});
 }
-
 }catch(error){
-alert(error.message)
+alert(error.message);
 }
-
-like.disabled=false
+like.disabled=false;
 };
 
 comment.onclick=()=>{
-commentsArea.classList.toggle("hidden")
+commentsArea.classList.toggle("hidden");
 };
 
 async function sendComment(){
-
 const value=commentInput.value.trim();
-
 if(!value||post.commentsDisabled)return;
 
 send.disabled=true;
-
 try{
-
 await addDoc(commentsRef,{
 userId:currentUser.uid,
 userName:currentUser.displayName||"ROSHAN Member",
 text:value,
 createdAt:serverTimestamp()
 });
-
 commentInput.value="";
-
 }catch(error){
-alert(error.message)
+alert(error.message);
 }
-
-send.disabled=false
+send.disabled=false;
 }
 
 send.onclick=sendComment;
-
 commentInput.addEventListener("keydown",event=>{
-if(event.key==="Enter")sendComment()
+if(event.key==="Enter")sendComment();
 });
 
 if(post.commentsDisabled){
 comment.disabled=true;
 comment.textContent="Comments Off";
 commentInput.disabled=true;
-send.disabled=true
+send.disabled=true;
 }
 
 share.onclick=async()=>copyPostLink(postId);
-
-feed.append(card)
-
+feed.append(card);
 });
 
 },error=>{
 el("postsFeed").textContent="Could not load posts: "+error.message;
-console.error("Posts feed:",error)
-})
+console.error("Posts feed:",error);
+});
 }
 
 el("logoutButton").addEventListener("click",async()=>{
-
 try{
 await signOut(auth);
-location.replace("index.html")
+location.replace("index.html");
 }catch(error){
-alert(error.message)
+alert(error.message);
 }
-
 });
 
 onAuthStateChanged(auth,async user=>{
-
 if(!user){
 location.replace("login.html");
-return
+return;
 }
 
 currentUser=user;
 profileUserId=requestedUid||user.uid;
 isOwner=profileUserId===currentUser.uid;
 
+// Show the correct three-dot menu for this profile
+el("profileOptionsMenu").querySelector(".owner-menu-item")
+.classList.toggle("hidden",!isOwner);
+
+el("profileOptionsMenu").querySelector(".visitor-menu-item")
+.classList.toggle("hidden",isOwner);
+
+if(!isOwner){
+el("reportProfileLink").href=
+"report.html?uid="+encodeURIComponent(profileUserId);
+}
+
 el("ownerActions").classList.toggle("hidden",!isOwner);
 el("visitorActions").classList.toggle("hidden",isOwner);
 el("requestsPanel").classList.add("hidden");
 
-try {
+try{
+const blocked=isOwner?false:await checkBlockStatus();
 
-const blocked = isOwner ? false : await checkBlockStatus();
-if (blocked) {
-  el("displayName").textContent = "Profile unavailable";
-  el("bioText").textContent =
-    isBlockedByMe
-      ? "You have blocked this member."
-      : "This profile is not available to you.";
+if(blocked){
+el("profileOptionsWrap")?.classList.add("hidden");
+el("profileOptionsButton").classList.add("hidden");
 
-  el("profilePhoto").src =
-    "https://placehold.co/140x140?text=ROSHAN";
+el("displayName").textContent="Profile unavailable";
+el("bioText").textContent=isBlockedByMe
+?"You have blocked this member."
+:"This profile is not available to you.";
 
-  el("coverPhoto").style.backgroundImage = "none";
+el("profilePhoto").src="https://placehold.co/140x140?text=ROSHAN";
+el("coverPhoto").style.backgroundImage="none";
 
-  el("ownerActions").classList.add("hidden");
-  el("visitorActions").classList.add("hidden");
-  el("requestsPanel").classList.add("hidden");
-  el("postsHeading").textContent = "Posts unavailable";
-  el("postsFeed").textContent =
-    "You cannot view this profile.";
+el("ownerActions").classList.add("hidden");
+el("visitorActions").classList.add("hidden");
+el("requestsPanel").classList.add("hidden");
+el("postsHeading").textContent="Posts unavailable";
+el("postsFeed").textContent="You cannot view this profile.";
 
-  document.querySelector(".stats").classList.add("hidden");
-  document.querySelector(".tabs").classList.add("hidden");
-
-  return;
+document.querySelector(".stats").classList.add("hidden");
+document.querySelector(".tabs").classList.add("hidden");
+return;
 }
 
 await loadProfile();
 
-if (isOwner) {
-  listenForRequests();
-} else {
-  await setupVisitorButtons();
+if(isOwner){
+listenForRequests();
+}else{
+await setupVisitorButtons();
 }
 
 startPostsFeed();
 
 }catch(error){
-
 console.error("ROSHAN PROFILE ERROR:",error);
-
 el("displayName").textContent="Profile Loading Error";
-
-el("bioText").textContent=
-error.code?error.code+" — "+error.message:error.message;
-
-el("postsFeed").textContent=
-"Posts could not load: "+error.message
-
+el("bioText").textContent=error.code?error.code+" — "+error.message:error.message;
+el("postsFeed").textContent="Posts could not load: "+error.message;
 }
-
 });
-
 </script>
 </body>
 </html>
