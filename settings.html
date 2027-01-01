@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +13,7 @@
  --card:#fff;
  --text:#26332b;
  --muted:#777;
- --line:#eee;
+ --line:#e7e7e7;
 }
 body{
  margin:0;
@@ -36,241 +35,275 @@ header{
  display:flex;
  align-items:center;
  gap:15px;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-header a{color:white;text-decoration:none;font-size:23px}
-header h2{margin:0;font-size:20px}
-.container{max-width:700px;margin:20px auto;padding:12px}
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:27px;
+ font-weight:bold;
+}
+header h2{margin:0;font-size:21px}
+.container{
+ max-width:720px;
+ margin:20px auto;
+ padding:12px;
+}
+.intro{
+ margin:5px 0 20px;
+ color:var(--muted);
+ line-height:1.6;
+}
+.section-title{
+ font-size:14px;
+ color:var(--muted);
+ margin:22px 5px 10px;
+ text-transform:uppercase;
+ letter-spacing:.5px;
+}
 .card{
  background:var(--card);
- color:var(--text);
- padding:18px;
- border-radius:12px;
- margin-bottom:15px;
- box-shadow:0 2px 7px #0000000d;
+ border-radius:13px;
+ overflow:hidden;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px #0000000a;
 }
-h3{margin:0 0 15px;color:#087b50}
 .item{
  display:flex;
  align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:13px 0;
+ gap:13px;
+ padding:16px;
+ text-decoration:none;
+ color:var(--text);
  border-bottom:1px solid var(--line);
 }
 .item:last-child{border-bottom:0}
-.item strong{display:block;font-size:15px}
-.item small{
- display:block;
- color:var(--muted);
- margin-top:5px;
- line-height:1.5;
-}
-input[type=checkbox]{
- width:21px;height:21px;
- accent-color:#087b50;
+.item:hover{background:#087b500d}
+.symbol{
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ background:#e5f4ec;
+ color:#087b50;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
  flex-shrink:0;
 }
-select{
- padding:10px;
- border:1px solid #ccc;
- border-radius:7px;
- background:var(--card);
- color:var(--text);
-}
-button{
- border:0;
- border-radius:8px;
- padding:12px 16px;
+.details{flex:1;min-width:0}
+.details strong{
+ display:block;
  font-size:15px;
- cursor:pointer;
+ margin-bottom:5px;
 }
-button:disabled{opacity:.65;cursor:wait}
-.save{background:#087b50;color:white;width:100%}
-.action{background:#e8f5ee;color:#087b50}
-.logout{background:#d93025;color:white;width:100%;margin-top:8px}
-#status{text-align:center;color:#087b50;margin-top:12px}
+.details small{
+ display:block;
+ color:var(--muted);
+ line-height:1.4;
+ font-size:12px;
+}
+.arrow{
+ font-size:23px;
+ color:var(--muted);
+}
+.account{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:16px;
+}
+.avatar{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ background:#e5f4ec;
+ color:#087b50;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+}
+#email{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:5px;
+ overflow-wrap:anywhere;
+}
+.logout{
+ width:100%;
+ border:0;
+ background:#d93025;
+ color:white;
+ padding:15px;
+ border-radius:10px;
+ font-size:16px;
+ cursor:pointer;
+ margin:8px 0 25px;
+}
+#status{
+ text-align:center;
+ color:#087b50;
+ font-size:13px;
+ min-height:20px;
+}
 body[dir="rtl"] .item{flex-direction:row-reverse}
-body[dir="rtl"] .item>div{text-align:right}
-body[dir="rtl"] header{flex-direction:row}
-body[dir="rtl"] select{direction:rtl}
+body[dir="rtl"] .account{flex-direction:row-reverse}
+body[dir="rtl"] .details{text-align:right}
+@media(max-width:480px){
+ .container{margin:10px auto;padding:10px}
+ .item{padding:14px 12px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<a href="profile.html">←</a>
-<h2 data-en="Settings">Settings</h2>
+<a class="back" href="profile.html" aria-label="Back">←</a>
+<h2>Settings & Privacy</h2>
 </header>
 
-<div class="container">
+<main class="container">
+
+<p class="intro">
+Manage your ROSHAN account, privacy, security and app preferences.
+Your settings will be saved automatically when you change them.
+</p>
 
 <div class="card">
-<h3 data-en="Account Settings">Account Settings</h3>
-
-<div class="item">
-<div>
-<strong data-en="Email Address">Email Address</strong>
-<small id="email">Loading...</small>
+<div class="account">
+<div class="avatar">👤</div>
+<div class="details">
+<strong>ROSHAN Account</strong>
+<div id="email">Loading account...</div>
 </div>
-</div>
-
-<div class="item">
-<div>
-<strong data-en="Password">Password</strong>
-<small data-en="Change your account password through email.">
-Change your account password through email.
-</small>
-</div>
-<button class="action" id="passwordButton" data-en="Change">Change</button>
 </div>
 </div>
 
+<div class="section-title">Account</div>
 <div class="card">
-<h3 data-en="Privacy Settings">Privacy Settings</h3>
 
-<div class="item">
-<div>
-<strong data-en="Private Profile Preference">Private Profile Preference</strong>
-<small data-en="Save your preference for a private profile.">
-Save your preference for a private profile.
-</small>
+<a class="item" href="account-center.html">
+<div class="symbol">👤</div>
+<div class="details">
+<strong>Account Center</strong>
+<small>Personal information and account details</small>
 </div>
-<input type="checkbox" id="privateProfile">
-</div>
+<span class="arrow">›</span>
+</a>
 
-<div class="item">
-<div>
-<strong data-en="Show Online Status">Show Online Status</strong>
-<small data-en="Save your online status preference.">
-Save your online status preference.
-</small>
+<a class="item" href="security-settings.html">
+<div class="symbol">🔐</div>
+<div class="details">
+<strong>Password & Security</strong>
+<small>Password, login and account protection</small>
 </div>
-<input type="checkbox" id="onlineStatus">
-</div>
+<span class="arrow">›</span>
+</a>
+
 </div>
 
+<div class="section-title">Your Activity & Privacy</div>
 <div class="card">
-<h3 data-en="Notifications">Notifications</h3>
 
-<div class="item">
-<div>
-<strong data-en="Friend Requests">Friend Requests</strong>
-<small data-en="Friend request notification preference.">
-Friend request notification preference.
-</small>
+<a class="item" href="privacy-settings.html">
+<div class="symbol">🔒</div>
+<div class="details">
+<strong>Privacy</strong>
+<small>Profile privacy and online status</small>
 </div>
-<input type="checkbox" id="friendNotifications">
-</div>
+<span class="arrow">›</span>
+</a>
 
-<div class="item">
-<div>
-<strong data-en="Comments">Comments</strong>
-<small data-en="Comment notification preference.">
-Comment notification preference.
-</small>
+<a class="item" href="blocking-settings.html">
+<div class="symbol">🚫</div>
+<div class="details">
+<strong>Blocking</strong>
+<small>Manage people you have blocked</small>
 </div>
-<input type="checkbox" id="commentNotifications">
-</div>
+<span class="arrow">›</span>
+</a>
 
-<div class="item">
-<div>
-<strong data-en="Likes">Likes</strong>
-<small data-en="Like notification preference.">
-Like notification preference.
-</small>
-</div>
-<input type="checkbox" id="likeNotifications">
-</div>
 </div>
 
+<div class="section-title">Preferences</div>
 <div class="card">
-<h3 data-en="App Preferences">App Preferences</h3>
 
-<div class="item">
-<div>
-<strong data-en="Language">Language</strong>
-<small data-en="Select your preferred language.">
-Select your preferred language.
-</small>
+<a class="item" href="notification-settings.html">
+<div class="symbol">🔔</div>
+<div class="details">
+<strong>Notifications</strong>
+<small>Friend requests, comments and likes</small>
 </div>
-<select id="language">
-<option value="English">English</option>
-<option value="Urdu">اردو</option>
-<option value="Pashto">پښتو</option>
-<option value="Arabic">العربية</option>
-<option value="Turkish">Türkçe</option>
-</select>
-</div>
+<span class="arrow">›</span>
+</a>
 
-<div class="item">
-<div>
-<strong data-en="Dark Mode">Dark Mode</strong>
-<small data-en="Change the appearance of this page.">
-Change the appearance of this page.
-</small>
+<a class="item" href="language-settings.html">
+<div class="symbol">🌐</div>
+<div class="details">
+<strong>Language</strong>
+<small>English, Urdu, Pashto, Arabic and Turkish</small>
 </div>
-<input type="checkbox" id="darkMode">
-</div>
+<span class="arrow">›</span>
+</a>
 
-<div class="item">
-<div>
-<strong data-en="Autoplay Videos">Autoplay Videos</strong>
-<small data-en="Save your video autoplay preference.">
-Save your video autoplay preference.
-</small>
+<a class="item" href="appearance-settings.html">
+<div class="symbol">🎨</div>
+<div class="details">
+<strong>Appearance</strong>
+<small>Dark mode and app appearance</small>
 </div>
-<input type="checkbox" id="autoplay">
-</div>
+<span class="arrow">›</span>
+</a>
+
 </div>
 
+<div class="section-title">Support</div>
 <div class="card">
-<h3 data-en="Help & Support">Help & Support</h3>
 
-<div class="item">
-<div>
-<strong data-en="About ROSHAN">About ROSHAN</strong>
-<small data-en="Learn about our community.">
-Learn about our community.
-</small>
+<a class="item" href="help-support.html">
+<div class="symbol">❓</div>
+<div class="details">
+<strong>Help & Support</strong>
+<small>Get help and contact ROSHAN</small>
 </div>
-<button class="action" onclick="location.href='about.html'" data-en="Open">Open</button>
-</div>
+<span class="arrow">›</span>
+</a>
 
-<div class="item">
-<div>
-<strong data-en="Contact Support">Contact Support</strong>
-<small data-en="Get help from ROSHAN.">
-Get help from ROSHAN.
-</small>
+<a class="item" href="about.html">
+<div class="symbol">❤️</div>
+<div class="details">
+<strong>About ROSHAN</strong>
+<small>Learn about our community</small>
 </div>
-<button class="action" onclick="location.href='contact.html'" data-en="Open">Open</button>
-</div>
+<span class="arrow">›</span>
+</a>
+
 </div>
 
-<div class="card">
-<button class="save" id="saveButton" data-en="Save Settings">Save Settings</button>
 <p id="status"></p>
-<button class="logout" id="logoutButton" data-en="Log Out">Log Out</button>
-</div>
 
-</div>
+<button class="logout" id="logoutButton">Log Out</button>
+
+</main>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
  getAuth,
  onAuthStateChanged,
- sendPasswordResetEmail,
  signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 import {
  getFirestore,
  doc,
- getDoc,
- setDoc
+ getDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -286,236 +319,9 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const el=id=>document.getElementById(id);
 
-let currentUser=null;
-let currentLanguage="English";
-
-const translations={
-Urdu:{
-"Settings":"ترتیبات",
-"Account Settings":"اکاؤنٹ کی ترتیبات",
-"Email Address":"ای میل ایڈریس",
-"Password":"پاس ورڈ",
-"Change your account password through email.":"ای میل کے ذریعے اپنا پاس ورڈ تبدیل کریں۔",
-"Change":"تبدیل کریں",
-"Privacy Settings":"پرائیویسی کی ترتیبات",
-"Private Profile Preference":"نجی پروفائل کی ترجیح",
-"Save your preference for a private profile.":"نجی پروفائل کی اپنی پسند محفوظ کریں۔",
-"Show Online Status":"آن لائن اسٹیٹس دکھائیں",
-"Save your online status preference.":"آن لائن اسٹیٹس کی اپنی پسند محفوظ کریں۔",
-"Notifications":"اطلاعات",
-"Friend Requests":"دوستی کی درخواستیں",
-"Friend request notification preference.":"دوستی کی درخواستوں کی اطلاع کی ترجیح۔",
-"Comments":"تبصرے",
-"Comment notification preference.":"تبصروں کی اطلاع کی ترجیح۔",
-"Likes":"لائکس",
-"Like notification preference.":"لائکس کی اطلاع کی ترجیح۔",
-"App Preferences":"ایپ کی ترجیحات",
-"Language":"زبان",
-"Select your preferred language.":"اپنی پسندیدہ زبان منتخب کریں۔",
-"Dark Mode":"ڈارک موڈ",
-"Change the appearance of this page.":"اس صفحے کی ظاہری شکل تبدیل کریں۔",
-"Autoplay Videos":"ویڈیوز خود چلائیں",
-"Save your video autoplay preference.":"ویڈیوز خود چلنے کی ترجیح محفوظ کریں۔",
-"Help & Support":"مدد اور معاونت",
-"About ROSHAN":"روشن کے بارے میں",
-"Learn about our community.":"ہماری کمیونٹی کے بارے میں جانیں۔",
-"Contact Support":"رابطہ کریں",
-"Get help from ROSHAN.":"روشن سے مدد حاصل کریں۔",
-"Open":"کھولیں",
-"Save Settings":"ترتیبات محفوظ کریں",
-"Log Out":"لاگ آؤٹ",
-"Saving...":"محفوظ ہو رہا ہے...",
-"Settings saved successfully!":"ترتیبات کامیابی سے محفوظ ہوگئیں!",
-"Password reset email sent.":"پاس ورڈ تبدیل کرنے کا ای میل بھیج دیا گیا ہے۔",
-"Are you sure you want to log out?":"کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟"
-},
-
-Pashto:{
-"Settings":"امستنې",
-"Account Settings":"د حساب امستنې",
-"Email Address":"برېښنالیک پته",
-"Password":"پټ نوم",
-"Change your account password through email.":"د برېښنالیک له لارې خپل پټ نوم بدل کړئ.",
-"Change":"بدلول",
-"Privacy Settings":"د محرمیت امستنې",
-"Private Profile Preference":"د شخصي پروفایل خوښه",
-"Save your preference for a private profile.":"د شخصي پروفایل خوښه خوندي کړئ.",
-"Show Online Status":"آنلاین حالت ښکاره کړئ",
-"Save your online status preference.":"د آنلاین حالت خوښه خوندي کړئ.",
-"Notifications":"خبرتیاوې",
-"Friend Requests":"د ملګرتیا غوښتنې",
-"Friend request notification preference.":"د ملګرتیا غوښتنو خبرتیاوې.",
-"Comments":"تبصرې",
-"Comment notification preference.":"د تبصرو خبرتیاوې.",
-"Likes":"خوښونې",
-"Like notification preference.":"د خوښونو خبرتیاوې.",
-"App Preferences":"د اپلیکیشن خوښې",
-"Language":"ژبه",
-"Select your preferred language.":"خپله خوښه ژبه وټاکئ.",
-"Dark Mode":"تیاره بڼه",
-"Change the appearance of this page.":"د دې پاڼې بڼه بدله کړئ.",
-"Autoplay Videos":"ویډیوګانې په خپله چالانول",
-"Save your video autoplay preference.":"د ویډیوګانو د اتومات چالانېدو خوښه خوندي کړئ.",
-"Help & Support":"مرسته او ملاتړ",
-"About ROSHAN":"د ROSHAN په اړه",
-"Learn about our community.":"زموږ د ټولنې په اړه معلومات ترلاسه کړئ.",
-"Contact Support":"له ملاتړ سره اړیکه",
-"Get help from ROSHAN.":"له ROSHAN څخه مرسته ترلاسه کړئ.",
-"Open":"پرانیستل",
-"Save Settings":"امستنې خوندي کړئ",
-"Log Out":"وتل",
-"Saving...":"خوندي کېږي...",
-"Settings saved successfully!":"امستنې په بریالیتوب خوندي شوې!",
-"Password reset email sent.":"د پټ نوم بدلولو برېښنالیک واستول شو.",
-"Are you sure you want to log out?":"ایا غواړئ له حسابه ووځئ؟"
-},
-
-Arabic:{
-"Settings":"الإعدادات",
-"Account Settings":"إعدادات الحساب",
-"Email Address":"عنوان البريد الإلكتروني",
-"Password":"كلمة المرور",
-"Change your account password through email.":"غيّر كلمة المرور عبر البريد الإلكتروني.",
-"Change":"تغيير",
-"Privacy Settings":"إعدادات الخصوصية",
-"Private Profile Preference":"تفضيل الملف الشخصي الخاص",
-"Save your preference for a private profile.":"احفظ تفضيل الملف الشخصي الخاص.",
-"Show Online Status":"إظهار حالة الاتصال",
-"Save your online status preference.":"احفظ تفضيل حالة الاتصال.",
-"Notifications":"الإشعارات",
-"Friend Requests":"طلبات الصداقة",
-"Friend request notification preference.":"تفضيل إشعارات طلبات الصداقة.",
-"Comments":"التعليقات",
-"Comment notification preference.":"تفضيل إشعارات التعليقات.",
-"Likes":"الإعجابات",
-"Like notification preference.":"تفضيل إشعارات الإعجاب.",
-"App Preferences":"تفضيلات التطبيق",
-"Language":"اللغة",
-"Select your preferred language.":"اختر لغتك المفضلة.",
-"Dark Mode":"الوضع الداكن",
-"Change the appearance of this page.":"غيّر مظهر هذه الصفحة.",
-"Autoplay Videos":"تشغيل الفيديو تلقائياً",
-"Save your video autoplay preference.":"احفظ تفضيل التشغيل التلقائي للفيديو.",
-"Help & Support":"المساعدة والدعم",
-"About ROSHAN":"حول ROSHAN",
-"Learn about our community.":"تعرف على مجتمعنا.",
-"Contact Support":"اتصل بالدعم",
-"Get help from ROSHAN.":"احصل على المساعدة من ROSHAN.",
-"Open":"فتح",
-"Save Settings":"حفظ الإعدادات",
-"Log Out":"تسجيل الخروج",
-"Saving...":"جارٍ الحفظ...",
-"Settings saved successfully!":"تم حفظ الإعدادات بنجاح!",
-"Password reset email sent.":"تم إرسال بريد إعادة تعيين كلمة المرور.",
-"Are you sure you want to log out?":"هل تريد تسجيل الخروج؟"
-},
-
-Turkish:{
-"Settings":"Ayarlar",
-"Account Settings":"Hesap Ayarları",
-"Email Address":"E-posta Adresi",
-"Password":"Şifre",
-"Change your account password through email.":"Şifrenizi e-posta yoluyla değiştirin.",
-"Change":"Değiştir",
-"Privacy Settings":"Gizlilik Ayarları",
-"Private Profile Preference":"Gizli Profil Tercihi",
-"Save your preference for a private profile.":"Gizli profil tercihinizi kaydedin.",
-"Show Online Status":"Çevrimiçi Durumunu Göster",
-"Save your online status preference.":"Çevrimiçi durum tercihinizi kaydedin.",
-"Notifications":"Bildirimler",
-"Friend Requests":"Arkadaşlık İstekleri",
-"Friend request notification preference.":"Arkadaşlık isteği bildirim tercihi.",
-"Comments":"Yorumlar",
-"Comment notification preference.":"Yorum bildirim tercihi.",
-"Likes":"Beğeniler",
-"Like notification preference.":"Beğeni bildirim tercihi.",
-"App Preferences":"Uygulama Tercihleri",
-"Language":"Dil",
-"Select your preferred language.":"Tercih ettiğiniz dili seçin.",
-"Dark Mode":"Karanlık Mod",
-"Change the appearance of this page.":"Bu sayfanın görünümünü değiştirin.",
-"Autoplay Videos":"Videoları Otomatik Oynat",
-"Save your video autoplay preference.":"Video otomatik oynatma tercihinizi kaydedin.",
-"Help & Support":"Yardım ve Destek",
-"About ROSHAN":"ROSHAN Hakkında",
-"Learn about our community.":"Topluluğumuz hakkında bilgi edinin.",
-"Contact Support":"Destek ile İletişim",
-"Get help from ROSHAN.":"ROSHAN'dan yardım alın.",
-"Open":"Aç",
-"Save Settings":"Ayarları Kaydet",
-"Log Out":"Çıkış Yap",
-"Saving...":"Kaydediliyor...",
-"Settings saved successfully!":"Ayarlar başarıyla kaydedildi!",
-"Password reset email sent.":"Şifre sıfırlama e-postası gönderildi.",
-"Are you sure you want to log out?":"Çıkış yapmak istediğinizden emin misiniz?"
-}
-};
-
-function translate(text){
- if(currentLanguage==="English")return text;
- return translations[currentLanguage]?.[text]||text;
-}
-
-function applyLanguage(language){
- currentLanguage=language;
-
- const rtl=["Urdu","Pashto","Arabic"].includes(language);
-
- const codes={
- English:"en",
- Urdu:"ur",
- Pashto:"ps",
- Arabic:"ar",
- Turkish:"tr"
- };
-
- document.documentElement.lang=codes[language]||"en";
- document.body.dir=rtl?"rtl":"ltr";
-
- document.querySelectorAll("[data-en]").forEach(item=>{
-  item.textContent=translate(item.dataset.en);
- });
-
- el("saveButton").textContent=translate("Save Settings");
- el("logoutButton").textContent=translate("Log Out");
-}
-
-function applyDarkMode(enabled){
- document.body.classList.toggle("dark",enabled);
-}
-
-function showStatus(message){
- el("status").textContent=translate(message);
-}
-
-function getSettings(){
- return {
-  privateProfile:el("privateProfile").checked,
-  onlineStatus:el("onlineStatus").checked,
-  friendNotifications:el("friendNotifications").checked,
-  commentNotifications:el("commentNotifications").checked,
-  likeNotifications:el("likeNotifications").checked,
-  language:el("language").value,
-  darkMode:el("darkMode").checked,
-  autoplay:el("autoplay").checked
- };
-}
-
-function loadSettings(settings={}){
- el("privateProfile").checked=settings.privateProfile??false;
- el("onlineStatus").checked=settings.onlineStatus??true;
- el("friendNotifications").checked=settings.friendNotifications??true;
- el("commentNotifications").checked=settings.commentNotifications??true;
- el("likeNotifications").checked=settings.likeNotifications??true;
- el("language").value=settings.language||"English";
- el("darkMode").checked=settings.darkMode??false;
- el("autoplay").checked=settings.autoplay??true;
-
- applyLanguage(el("language").value);
- applyDarkMode(el("darkMode").checked);
-}
+const emailElement=document.getElementById("email");
+const statusElement=document.getElementById("status");
 
 onAuthStateChanged(auth,async user=>{
  if(!user){
@@ -523,77 +329,46 @@ onAuthStateChanged(auth,async user=>{
   return;
  }
 
- currentUser=user;
- el("email").textContent=user.email||"No email available";
+ emailElement.textContent=user.email||"No email available";
 
  try{
   const snap=await getDoc(doc(db,"profiles",user.uid));
-
   if(snap.exists()){
-   loadSettings(snap.data().settings||{});
-  }else{
-   loadSettings();
+   const settings=snap.data().settings||{};
+
+   document.body.classList.toggle(
+    "dark",
+    settings.darkMode===true
+   );
+
+   const language=settings.language||"English";
+   const codes={
+    English:"en",
+    Urdu:"ur",
+    Pashto:"ps",
+    Arabic:"ar",
+    Turkish:"tr"
+   };
+
+   document.documentElement.lang=codes[language]||"en";
+   document.body.dir=
+    ["Urdu","Pashto","Arabic"].includes(language)
+    ?"rtl":"ltr";
   }
  }catch(error){
-  showStatus("Could not load settings: "+error.message);
+  statusElement.textContent="Could not load preferences.";
  }
 });
 
-el("language").addEventListener("change",()=>{
- applyLanguage(el("language").value);
-});
-
-el("darkMode").addEventListener("change",()=>{
- applyDarkMode(el("darkMode").checked);
-});
-
-el("saveButton").addEventListener("click",async()=>{
- if(!currentUser)return;
-
- const button=el("saveButton");
- button.disabled=true;
- button.textContent=translate("Saving...");
-
- try{
-  const settings=getSettings();
-
-  await setDoc(
-   doc(db,"profiles",currentUser.uid),
-   {settings},
-   {merge:true}
-  );
-
-  applyLanguage(settings.language);
-  applyDarkMode(settings.darkMode);
-  showStatus("Settings saved successfully!");
-
- }catch(error){
-  showStatus("Error: "+error.message);
- }finally{
-  button.disabled=false;
-  applyLanguage(el("language").value);
- }
-});
-
-el("passwordButton").addEventListener("click",async()=>{
- if(!currentUser||!currentUser.email)return;
-
- try{
-  await sendPasswordResetEmail(auth,currentUser.email);
-  showStatus("Password reset email sent.");
- }catch(error){
-  showStatus("Error: "+error.message);
- }
-});
-
-el("logoutButton").addEventListener("click",async()=>{
- if(!confirm(translate("Are you sure you want to log out?")))return;
+document.getElementById("logoutButton")
+.addEventListener("click",async()=>{
+ if(!confirm("Are you sure you want to log out?"))return;
 
  try{
   await signOut(auth);
   location.href="login.html";
  }catch(error){
-  showStatus("Logout error: "+error.message);
+  statusElement.textContent="Logout failed: "+error.message;
  }
 });
 </script>
