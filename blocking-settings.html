@@ -9,12 +9,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f0f2f5;
  color:#20252a;
 }
+
 header{
  background:#087b50;
  color:white;
@@ -23,18 +25,22 @@ header{
  align-items:center;
  gap:14px;
 }
+
 .back{
  color:white;
  text-decoration:none;
  font-size:25px;
  font-weight:bold;
 }
+
 header h2{margin:0;font-size:20px}
+
 .container{
  max-width:650px;
  margin:20px auto;
  padding:12px;
 }
+
 .card{
  background:white;
  border-radius:12px;
@@ -42,12 +48,15 @@ header h2{margin:0;font-size:20px}
  margin-bottom:15px;
  box-shadow:0 1px 4px #0001;
 }
+
 .card h3{margin:0 0 8px}
+
 .info{
  color:#65676b;
  font-size:14px;
  line-height:1.5;
 }
+
 .member{
  display:flex;
  align-items:center;
@@ -55,7 +64,9 @@ header h2{margin:0;font-size:20px}
  padding:13px 0;
  border-bottom:1px solid #eee;
 }
+
 .member:last-child{border-bottom:0}
+
 .avatar{
  width:48px;
  height:48px;
@@ -64,19 +75,23 @@ header h2{margin:0;font-size:20px}
  background:#e4e6eb;
  flex-shrink:0;
 }
+
 .member-info{
  flex:1;
  min-width:0;
 }
+
 .member-name{
  font-weight:bold;
  overflow-wrap:anywhere;
 }
+
 .member-id{
  color:#777;
  font-size:12px;
  margin-top:4px;
 }
+
 button{
  border:0;
  border-radius:7px;
@@ -84,18 +99,117 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
+
 .unblock{
  background:#e4e6eb;
  color:#20252a;
 }
-.unblock:disabled{opacity:.5;cursor:not-allowed}
+
+.unblock:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
 .status{
  text-align:center;
  color:#65676b;
  padding:20px 5px;
 }
+
 .error{color:#c62828}
-.empty{padding:25px 5px;text-align:center;color:#65676b}
+
+.empty{
+ padding:25px 5px;
+ text-align:center;
+ color:#65676b;
+}
+
+/* FACEBOOK STYLE CONFIRMATION MODAL */
+
+.modal-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.55);
+ z-index:1000;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+
+.modal-overlay.show{
+ display:flex;
+}
+
+.modal{
+ width:100%;
+ max-width:420px;
+ background:white;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 8px 35px #0004;
+ animation:modalAppear .2s ease;
+}
+
+@keyframes modalAppear{
+ from{transform:scale(.94);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+.modal-header{
+ padding:18px;
+ border-bottom:1px solid #e4e6eb;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.modal-header h3{
+ margin:0;
+ font-size:20px;
+}
+
+.close-modal{
+ background:transparent;
+ color:#65676b;
+ font-size:23px;
+ padding:2px 7px;
+}
+
+.modal-body{
+ padding:20px 18px;
+ color:#65676b;
+ line-height:1.5;
+ font-size:15px;
+}
+
+.modal-footer{
+ display:flex;
+ justify-content:flex-end;
+ gap:10px;
+ padding:12px 18px 18px;
+}
+
+.cancel-btn{
+ background:#e4e6eb;
+ color:#20252a;
+}
+
+.confirm-btn{
+ background:#087b50;
+ color:white;
+ min-width:95px;
+}
+
+.confirm-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+@media(max-width:500px){
+ .container{padding:9px}
+ .card{padding:14px}
+}
 </style>
 </head>
 
@@ -118,9 +232,38 @@ button{
 
  <div class="card">
   <h3>Your blocked list</h3>
-  <div id="blockedList" class="status">Loading blocked members...</div>
+  <div id="blockedList" class="status">
+   Loading blocked members...
+  </div>
  </div>
 
+</div>
+
+<!-- CUSTOM CONFIRMATION POPUP -->
+
+<div class="modal-overlay" id="confirmModal">
+ <div class="modal">
+
+  <div class="modal-header">
+   <h3>Unblock member?</h3>
+   <button class="close-modal" id="closeModal" type="button">×</button>
+  </div>
+
+  <div class="modal-body" id="modalMessage">
+   Are you sure you want to unblock this member?
+  </div>
+
+  <div class="modal-footer">
+   <button class="cancel-btn" id="cancelUnblock" type="button">
+    Cancel
+   </button>
+
+   <button class="confirm-btn" id="confirmUnblock" type="button">
+    Unblock
+   </button>
+  </div>
+
+ </div>
 </div>
 
 <script type="module">
@@ -157,14 +300,102 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const list = document.getElementById("blockedList");
+const modal = document.getElementById("confirmModal");
+const modalMessage = document.getElementById("modalMessage");
+const confirmButton = document.getElementById("confirmUnblock");
 
-onAuthStateChanged(auth, async user => {
+let selectedBlockId = null;
+let selectedRow = null;
+let currentUserId = null;
+
+function openModal(blockId,row,name){
+
+ selectedBlockId = blockId;
+ selectedRow = row;
+
+ modalMessage.textContent =
+  "Are you sure you want to unblock " +
+  name +
+  "? They may be able to interact with you again through ROSHAN.";
+
+ confirmButton.disabled = false;
+ confirmButton.textContent = "Unblock";
+
+ modal.classList.add("show");
+}
+
+function closeModal(){
+
+ modal.classList.remove("show");
+ selectedBlockId = null;
+ selectedRow = null;
+
+}
+
+document.getElementById("closeModal").onclick = closeModal;
+document.getElementById("cancelUnblock").onclick = closeModal;
+
+modal.addEventListener("click",event=>{
+ if(event.target === modal){
+  closeModal();
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key === "Escape"){
+  closeModal();
+ }
+});
+
+confirmButton.addEventListener("click",async()=>{
+
+ if(!selectedBlockId || !selectedRow) return;
+
+ const blockId = selectedBlockId;
+ const row = selectedRow;
+
+ confirmButton.disabled = true;
+ confirmButton.textContent = "Please wait...";
+
+ try{
+
+  await deleteDoc(
+   doc(db,"blockedUsers",blockId)
+  );
+
+  closeModal();
+
+  row.remove();
+
+  if(!list.querySelector(".member")){
+   list.className = "empty";
+   list.textContent = "You haven't blocked anyone yet.";
+  }
+
+ }catch(error){
+
+  console.error("Unblock error:",error);
+
+  confirmButton.disabled = false;
+  confirmButton.textContent = "Unblock";
+
+  modalMessage.textContent =
+   "Unable to unblock this member. Please try again.";
+
+ }
+});
+
+onAuthStateChanged(auth,async user=>{
+
  if(!user){
   location.href = "login.html";
   return;
  }
 
+ currentUserId = user.uid;
+
  await loadBlockedUsers(user.uid);
+
 });
 
 async function loadBlockedUsers(uid){
@@ -181,7 +412,7 @@ async function loadBlockedUsers(uid){
 
   const snapshot = await getDocs(q);
 
-  list.innerHTML = "";
+  list.replaceChildren();
 
   if(snapshot.empty){
    list.className = "empty";
@@ -196,26 +427,43 @@ async function loadBlockedUsers(uid){
 
    if(!blockedUid) continue;
 
-   let memberName = "ROSHAN Member";
-   let photo = "";
+   let memberName =
+    data.blockedUserName || "ROSHAN Member";
 
-   try{
-    const profileSnap = await getDoc(
-     doc(db,"profiles",blockedUid)
-    );
+   let photo = data.blockedUserPhoto || "";
 
-    if(profileSnap.exists()){
-     const profile = profileSnap.data();
-     memberName =
-      profile.name ||
-      profile.fullName ||
-      profile.displayName ||
-      memberName;
+   // Use saved profile details if available.
+   // A blocked profile may not be readable under Firestore rules.
 
-     photo = profile.profileURL || profile.photoURL || "";
+   if(!memberName || memberName === "ROSHAN Member"){
+
+    try{
+
+     const profileSnap = await getDoc(
+      doc(db,"profiles",blockedUid)
+     );
+
+     if(profileSnap.exists()){
+
+      const profile = profileSnap.data();
+
+      memberName =
+       profile.name ||
+       profile.fullName ||
+       profile.displayName ||
+       memberName;
+
+      photo =
+       profile.profileURL ||
+       profile.photoURL ||
+       photo;
+
+     }
+
+    }catch(error){
+     console.log("Blocked profile is not readable:",error);
     }
-   }catch(error){
-    console.log("Profile loading error:",error);
+
    }
 
    const row = document.createElement("div");
@@ -225,12 +473,13 @@ async function loadBlockedUsers(uid){
    avatar.className = "avatar";
    avatar.alt = "Member photo";
 
-   if(photo){
-    avatar.src = photo;
-   }else{
+   avatar.src = photo ||
+    "https://ui-avatars.com/api/?name=ROSHAN&background=e4e6eb&color=333";
+
+   avatar.onerror = ()=>{
     avatar.src =
      "https://ui-avatars.com/api/?name=ROSHAN&background=e4e6eb&color=333";
-   }
+   };
 
    const details = document.createElement("div");
    details.className = "member-info";
@@ -248,53 +497,36 @@ async function loadBlockedUsers(uid){
    const button = document.createElement("button");
    button.className = "unblock";
    button.textContent = "Unblock";
+   button.type = "button";
 
-   button.addEventListener("click", async () => {
-
-    const confirmed = confirm(
-     "Are you sure you want to unblock this member?"
+   button.addEventListener("click",()=>{
+    openModal(
+     blockedDoc.id,
+     row,
+     memberName
     );
-
-    if(!confirmed) return;
-
-    button.disabled = true;
-    button.textContent = "Please wait...";
-
-    try{
-
-     await deleteDoc(
-      doc(db,"blockedUsers",blockedDoc.id)
-     );
-
-     row.remove();
-
-     if(!list.querySelector(".member")){
-      list.className = "empty";
-      list.textContent = "You haven't blocked anyone yet.";
-     }
-
-    }catch(error){
-
-     console.error(error);
-     alert("Unable to unblock this member. Please try again.");
-
-     button.disabled = false;
-     button.textContent = "Unblock";
-    }
-
    });
 
    row.append(avatar,details,button);
    list.appendChild(row);
+
+  }
+
+  if(!list.querySelector(".member")){
+   list.className = "empty";
+   list.textContent = "You haven't blocked anyone yet.";
   }
 
  }catch(error){
 
-  console.error(error);
+  console.error("Blocked list error:",error);
+
   list.className = "status error";
   list.textContent =
    "Unable to load blocked members. Please check your internet connection and Firestore permissions.";
+
  }
+
 }
 
 </script>
