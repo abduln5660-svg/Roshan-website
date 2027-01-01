@@ -179,7 +179,108 @@ let stopPostsListener=null;
 let stopRequestsListener=null;
 let nestedListeners=[];
 let activeTab="Posts";
+// BLOCKING SYSTEM
+let isBlockedByMe = false;
+let isBlockedByThem = false;
 
+function blockDocumentId(blockerId, blockedId) {
+  return blockerId + "_" + blockedId;
+}
+
+async function checkBlockStatus() {
+  const myBlockId = blockDocumentId(
+    currentUser.uid,
+    profileUserId
+  );
+
+  const theirBlockId = blockDocumentId(
+    profileUserId,
+    currentUser.uid
+  );
+
+  const [myBlock, theirBlock] = await Promise.all([
+    getDoc(doc(db, "blockedUsers", myBlockId)),
+    getDoc(doc(db, "blockedUsers", theirBlockId))
+  ]);
+
+  isBlockedByMe = myBlock.exists();
+  isBlockedByThem = theirBlock.exists();
+
+  return isBlockedByMe || isBlockedByThem;
+}
+
+async function blockMember() {
+  if (isOwner) return;
+
+  if (!confirm(
+    "Are you sure you want to block this member? They will not be able to interact with you."
+  )) return;
+
+  const button = el("blockButton");
+  button.disabled = true;
+  button.textContent = "Blocking...";
+
+  try {
+    const blockId = blockDocumentId(
+      currentUser.uid,
+      profileUserId
+    );
+
+    await setDoc(doc(db, "blockedUsers", blockId), {
+      blockerId: currentUser.uid,
+      blockedUserId: profileUserId,
+      createdAt: serverTimestamp()
+    });
+
+    // Remove your own follow relationship
+    const myFollowId = currentUser.uid + "_" + profileUserId;
+
+    await deleteDoc(
+      doc(db, "follows", myFollowId)
+    ).catch(() => {});
+
+    // Remove friend requests involving these two members
+    const requests = await getDocs(query(
+      collection(db, "friendRequests"),
+      where("senderId", "==", currentUser.uid),
+      where("receiverId", "==", profileUserId)
+    ));
+
+    for (const request of requests.docs) {
+      await deleteDoc(request.ref);
+    }
+
+    const incoming = await getDocs(query(
+      collection(db, "friendRequests"),
+      where("senderId", "==", profileUserId),
+      where("receiverId", "==", currentUser.uid)
+    ));
+
+    for (const request of incoming.docs) {
+      await deleteDoc(request.ref);
+    }
+
+    // Remove existing friendship if present
+    const ids = [currentUser.uid, profileUserId].sort();
+    const friendshipId = ids.join("_");
+
+    await deleteDoc(
+      doc(db, "friendships", friendshipId)
+    ).catch(() => {});
+
+    alert("Member blocked successfully.");
+
+    location.reload();
+
+  } catch (error) {
+    console.error("Block error:", error);
+    alert("Could not block this member: " + error.message);
+    button.disabled = false;
+    button.textContent = "⋯ More";
+  }
+}
+
+el("blockButton").addEventListener("click", blockMember);
 const params=new URLSearchParams(location.search);
 const requestedUid=params.get("uid");
 
@@ -989,14 +1090,41 @@ el("ownerActions").classList.toggle("hidden",!isOwner);
 el("visitorActions").classList.toggle("hidden",isOwner);
 el("requestsPanel").classList.add("hidden");
 
-try{
+try {
+
+const blocked = await checkBlockStatus();
+
+if (blocked) {
+  el("displayName").textContent = "Profile unavailable";
+  el("bioText").textContent =
+    isBlockedByMe
+      ? "You have blocked this member."
+      : "This profile is not available to you.";
+
+  el("profilePhoto").src =
+    "https://placehold.co/140x140?text=ROSHAN";
+
+  el("coverPhoto").style.backgroundImage = "none";
+
+  el("ownerActions").classList.add("hidden");
+  el("visitorActions").classList.add("hidden");
+  el("requestsPanel").classList.add("hidden");
+  el("postsHeading").textContent = "Posts unavailable";
+  el("postsFeed").textContent =
+    "You cannot view this profile.";
+
+  document.querySelector(".stats").classList.add("hidden");
+  document.querySelector(".tabs").classList.add("hidden");
+
+  return;
+}
 
 await loadProfile();
 
-if(isOwner){
-listenForRequests()
-}else{
-await setupVisitorButtons()
+if (isOwner) {
+  listenForRequests();
+} else {
+  await setupVisitorButtons();
 }
 
 startPostsFeed();
