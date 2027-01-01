@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Account Center</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f2f5;
+ color:#20252a;
+}
+header{
+ background:#087b50;
+ color:white;
+ padding:16px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:28px;
+ font-weight:bold;
+}
+header h2{margin:0;font-size:21px}
+.container{
+ max-width:700px;
+ margin:20px auto;
+ padding:12px;
+}
+.intro{
+ color:#65676b;
+ line-height:1.5;
+ font-size:14px;
+}
+.heading{
+ font-size:17px;
+ margin:25px 5px 12px;
+}
+.card{
+ background:white;
+ border-radius:13px;
+ overflow:hidden;
+ margin-bottom:17px;
+}
+.profile{
+ padding:20px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+.avatar{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:#e5f4ec;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:32px;
+ overflow:hidden;
+ flex-shrink:0;
+}
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.profile-info{min-width:0}
+.profile-info strong{
+ display:block;
+ font-size:18px;
+}
+.profile-info small{
+ display:block;
+ color:#65676b;
+ margin-top:7px;
+ overflow-wrap:anywhere;
+}
+.item{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:16px;
+ text-decoration:none;
+ color:#20252a;
+ border-top:1px solid #e4e6eb;
+}
+.symbol{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#e5f4ec;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
+ flex-shrink:0;
+}
+.details{flex:1;min-width:0}
+.details strong{
+ display:block;
+ font-size:15px;
+ margin-bottom:5px;
+}
+.details small{
+ color:#65676b;
+ font-size:12px;
+ line-height:1.4;
+ overflow-wrap:anywhere;
+}
+.arrow{
+ font-size:24px;
+ color:#65676b;
+}
+.note{
+ background:#e5f4ec;
+ color:#285b43;
+ border-radius:10px;
+ padding:14px;
+ font-size:13px;
+ line-height:1.5;
+}
+.status{
+ text-align:center;
+ color:#087b50;
+ font-size:13px;
+}
+@media(max-width:480px){
+ .container{padding:10px}
+ .profile{padding:16px}
+ .item{padding:14px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="back" href="settings.html">←</a>
+ <h2>Account Center</h2>
+</header>
+
+<main class="container">
+
+ <p class="intro">
+ Manage your personal information and ROSHAN account details.
+ </p>
+
+ <h3 class="heading">Your ROSHAN Account</h3>
+
+ <div class="card">
+  <div class="profile">
+   <div class="avatar" id="avatar">👤</div>
+   <div class="profile-info">
+    <strong id="userName">Loading...</strong>
+    <small id="userEmail">Loading account...</small>
+   </div>
+  </div>
+ </div>
+
+ <h3 class="heading">Personal Details</h3>
+
+ <div class="card">
+
+  <a class="item" href="edit-profile.html">
+   <div class="symbol">👤</div>
+   <div class="details">
+    <strong>Profile Information</strong>
+    <small>Edit your name, profile photo and personal information</small>
+   </div>
+   <span class="arrow">›</span>
+  </a>
+
+  <div class="item">
+   <div class="symbol">📧</div>
+   <div class="details">
+    <strong>Email Address</strong>
+    <small id="emailDetail">Loading...</small>
+   </div>
+  </div>
+
+  <div class="item">
+   <div class="symbol">🆔</div>
+   <div class="details">
+    <strong>Account ID</strong>
+    <small id="accountId">Loading...</small>
+   </div>
+  </div>
+
+ </div>
+
+ <h3 class="heading">Account Security</h3>
+
+ <div class="card">
+
+  <a class="item" href="security-settings.html">
+   <div class="symbol">🔐</div>
+   <div class="details">
+    <strong>Password & Security</strong>
+    <small>Manage your password and account protection</small>
+   </div>
+   <span class="arrow">›</span>
+  </a>
+
+ </div>
+
+ <h3 class="heading">About Your Account</h3>
+
+ <div class="note">
+  ❤️ ROSHAN — Light for Every Human Being.
+  We aim to connect people with education, employment
+  and humanitarian support.
+ </div>
+
+ <p class="status" id="status"></p>
+
+</main>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ const email=user.email||"No email available";
+
+ document.getElementById("userEmail").textContent=email;
+ document.getElementById("emailDetail").textContent=email;
+ document.getElementById("accountId").textContent=user.uid;
+
+ let name=user.displayName||"ROSHAN Member";
+ let photo=user.photoURL||"";
+
+ try{
+
+  const snap=await getDoc(
+   doc(db,"profiles",user.uid)
+  );
+
+  if(snap.exists()){
+
+   const data=snap.data();
+
+   name=data.name||data.userName||data.displayName||name;
+   photo=data.profileURL||data.photoURL||photo;
+
+  }
+
+ }catch(error){
+
+  document.getElementById("status").textContent=
+   "Some profile information could not be loaded.";
+
+ }
+
+ document.getElementById("userName").textContent=name;
+
+ if(photo){
+
+  const avatar=document.getElementById("avatar");
+  const img=document.createElement("img");
+  img.src=photo;
+  img.alt="Profile photo";
+  avatar.replaceChildren(img);
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
