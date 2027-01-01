@@ -1092,8 +1092,7 @@ el("requestsPanel").classList.add("hidden");
 
 try {
 
-const blocked = await checkBlockStatus();
-
+const blocked = isOwner ? false : await checkBlockStatus();
 if (blocked) {
   el("displayName").textContent = "Profile unavailable";
   el("bioText").textContent =
