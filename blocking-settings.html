@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSHAN | Blocking</title>
+<meta name="theme-color" content="#087b50">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f2f5;
+ color:#20252a;
+}
+header{
+ background:#087b50;
+ color:white;
+ padding:14px 16px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:25px;
+ font-weight:bold;
+}
+header h2{margin:0;font-size:20px}
+.container{
+ max-width:650px;
+ margin:20px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:15px;
+ box-shadow:0 1px 4px #0001;
+}
+.card h3{margin:0 0 8px}
+.info{
+ color:#65676b;
+ font-size:14px;
+ line-height:1.5;
+}
+.member{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #eee;
+}
+.member:last-child{border-bottom:0}
+.avatar{
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#e4e6eb;
+ flex-shrink:0;
+}
+.member-info{
+ flex:1;
+ min-width:0;
+}
+.member-name{
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+.member-id{
+ color:#777;
+ font-size:12px;
+ margin-top:4px;
+}
+button{
+ border:0;
+ border-radius:7px;
+ padding:10px 14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.unblock{
+ background:#e4e6eb;
+ color:#20252a;
+}
+.unblock:disabled{opacity:.5;cursor:not-allowed}
+.status{
+ text-align:center;
+ color:#65676b;
+ padding:20px 5px;
+}
+.error{color:#c62828}
+.empty{padding:25px 5px;text-align:center;color:#65676b}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="back" href="settings.html" aria-label="Back">←</a>
+ <h2>Blocking</h2>
+</header>
+
+<div class="container">
+
+ <div class="card">
+  <h3>Blocked people</h3>
+  <div class="info">
+   People you block can't interact with you through ROSHAN.
+   You can unblock someone at any time.
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Your blocked list</h3>
+  <div id="blockedList" class="status">Loading blocked members...</div>
+ </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import { getAuth, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ query,
+ where,
+ getDocs,
+ doc,
+ getDoc,
+ deleteDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyBz6X0yKlm6cebQWr6LCadjL6mxMg6f2yc",
+ authDomain:"roshan-2a0e3.firebaseapp.com",
+ projectId:"roshan-2a0e3",
+ storageBucket:"roshan-2a0e3.firebasestorage.app",
+ messagingSenderId:"802734149044",
+ appId:"1:802734149044:web:d17519f8c36dfa783a36e1",
+ measurementId:"G-BLY8LW8BJT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const list = document.getElementById("blockedList");
+
+onAuthStateChanged(auth, async user => {
+ if(!user){
+  location.href = "login.html";
+  return;
+ }
+
+ await loadBlockedUsers(user.uid);
+});
+
+async function loadBlockedUsers(uid){
+
+ list.className = "status";
+ list.textContent = "Loading blocked members...";
+
+ try{
+
+  const q = query(
+   collection(db,"blockedUsers"),
+   where("blockerId","==",uid)
+  );
+
+  const snapshot = await getDocs(q);
+
+  list.innerHTML = "";
+
+  if(snapshot.empty){
+   list.className = "empty";
+   list.textContent = "You haven't blocked anyone yet.";
+   return;
+  }
+
+  for(const blockedDoc of snapshot.docs){
+
+   const data = blockedDoc.data();
+   const blockedUid = data.blockedUserId;
+
+   if(!blockedUid) continue;
+
+   let memberName = "ROSHAN Member";
+   let photo = "";
+
+   try{
+    const profileSnap = await getDoc(
+     doc(db,"profiles",blockedUid)
+    );
+
+    if(profileSnap.exists()){
+     const profile = profileSnap.data();
+     memberName =
+      profile.name ||
+      profile.fullName ||
+      profile.displayName ||
+      memberName;
+
+     photo = profile.profileURL || profile.photoURL || "";
+    }
+   }catch(error){
+    console.log("Profile loading error:",error);
+   }
+
+   const row = document.createElement("div");
+   row.className = "member";
+
+   const avatar = document.createElement("img");
+   avatar.className = "avatar";
+   avatar.alt = "Member photo";
+
+   if(photo){
+    avatar.src = photo;
+   }else{
+    avatar.src =
+     "https://ui-avatars.com/api/?name=ROSHAN&background=e4e6eb&color=333";
+   }
+
+   const details = document.createElement("div");
+   details.className = "member-info";
+
+   const name = document.createElement("div");
+   name.className = "member-name";
+   name.textContent = memberName;
+
+   const id = document.createElement("div");
+   id.className = "member-id";
+   id.textContent = "Blocked member";
+
+   details.append(name,id);
+
+   const button = document.createElement("button");
+   button.className = "unblock";
+   button.textContent = "Unblock";
+
+   button.addEventListener("click", async () => {
+
+    const confirmed = confirm(
+     "Are you sure you want to unblock this member?"
+    );
+
+    if(!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Please wait...";
+
+    try{
+
+     await deleteDoc(
+      doc(db,"blockedUsers",blockedDoc.id)
+     );
+
+     row.remove();
+
+     if(!list.querySelector(".member")){
+      list.className = "empty";
+      list.textContent = "You haven't blocked anyone yet.";
+     }
+
+    }catch(error){
+
+     console.error(error);
+     alert("Unable to unblock this member. Please try again.");
+
+     button.disabled = false;
+     button.textContent = "Unblock";
+    }
+
+   });
+
+   row.append(avatar,details,button);
+   list.appendChild(row);
+  }
+
+ }catch(error){
+
+  console.error(error);
+  list.className = "status error";
+  list.textContent =
+   "Unable to load blocked members. Please check your internet connection and Firestore permissions.";
+ }
+}
+
+</script>
+
+</body>
+</html>
